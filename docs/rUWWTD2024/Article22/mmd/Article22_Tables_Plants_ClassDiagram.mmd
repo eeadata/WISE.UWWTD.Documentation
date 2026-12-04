@@ -6,23 +6,11 @@ config:
   theme: neutral
 ---
 classDiagram
-direction TB
+direction LR
 
-class Agglomeration {
-    + thematicIdIdentifier: wiseIdentifier [1]
-    + generatedLoad: integer [1]
-    + loadCollected: Percentage [1]
-    + loadIndividualSystems: Percentage [1]
-    + loadNotCollected: Percentage [1]
-    + individualSystemsRegistry: YesNo [0..1]
-    + managementPlanObligation: YesNo [1]
-    + collectingSystemType: SewerSystemType [1]
-    + combinedSystemShare: Percentage [0..1]
-    + referencePeriod: range [1]
-    + remarks: string1000 [0..1]
-}
 class UWWTP {
     + thematicIdIdentifier: wiseIdentifier [1]
+    + thematicIdIdentifierScheme: IdentifierScheme [1]
     + capacity: integer [1]
     + collectingSystemConnection: CollectingSystemConnection [1]
     + loadEntering: integer [1]
@@ -73,42 +61,17 @@ class UWWTP {
     + referencePeriod: range [1]
     + remarks: string1000 [0..1]
 }
-class DischargePoint {
-    + thematicIdIdentifier: wiseIdentifier [1]
-    + volumeShare: Percentage [0..1]
-    + irrigation: YesNo [0..1]
-    + lessSensitiveAreaCode: wiseIdentifier [1]
-    + nutrientSensitiveAreaCode: wiseIdentifier [0..1]
-    + micropollutantRiskAreaCode: wiseIdentifier [0..1]
-    + receivingAreaType: ReceivingArea [1]
-    + referencePeriod: range [1]
-    + waterBodyCode: wiseIdentifier [0..1]
-    + sensitiveAreaCode: wiseIdentifier [0..1]
-    + remarks: string1000 [0..1]
-}
-class AgglomerationUWWTP {
-    + euUWWTPCode: wiseIdentifier [1]
-    + euAgglomerationCode: wiseIdentifier [1]
-    + loadEnteringShare: Percentage [1]
-}
-class MSSummary {
-    + individualSystemsJustificationNeeded: YesNo [1]
-    + individualSystemsJustification: url [0..1]
-    + accessToSanitation: string [0..1]
-    + remarks: string1000 [0..1]
+
+class SpatialUWWTP["UWWTP · spatial points"] {
+    <<spatial points>>
+    + thematicIdIdentifier: wiseIdentifier
+    + thematicIdIdentifierScheme = euUWWTPCode
 }
 
-namespace SpatialPointsDataflow {
-    class SpatialAgglomeration["Agglomeration (spatial points)"]
-    class SpatialUWWTP["UWWTP (spatial points)"]
-    class SpatialDischargePoint["DischargePoint (spatial points)"]
-}
-
-Agglomeration ..> SpatialAgglomeration : thematicIdIdentifier
 UWWTP ..> SpatialUWWTP : thematicIdIdentifier
-DischargePoint ..> SpatialDischargePoint : thematicIdIdentifier
-AgglomerationUWWTP ..> SpatialAgglomeration : euAgglomerationCode
-AgglomerationUWWTP ..> SpatialUWWTP : euUWWTPCode
 
-classDef default fill:white,stroke:#000;
+cssClass "SpatialUWWTP" spatial
+
+classDef default fill:#ffffff,stroke:#1f4e79,stroke-width:1px;
+classDef spatial fill:#e8f3ea,stroke:#2f7d4a,stroke-width:1.5px;
 classDef forFixing fill:white,stroke:#f00;

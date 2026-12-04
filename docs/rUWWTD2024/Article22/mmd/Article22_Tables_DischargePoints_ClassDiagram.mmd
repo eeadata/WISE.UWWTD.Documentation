@@ -1,0 +1,38 @@
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+  layout: dagre
+  theme: neutral
+---
+classDiagram
+direction LR
+
+class DischargePoint {
+    + thematicIdIdentifier: wiseIdentifier [1]
+    + thematicIdIdentifierScheme: IdentifierScheme [1]
+    + volumeShare: Percentage [0..1]
+    + irrigation: YesNo [0..1]
+    + lessSensitiveAreaCode: wiseIdentifier [1]
+    + nutrientSensitiveAreaCode: wiseIdentifier [0..1]
+    + micropollutantRiskAreaCode: wiseIdentifier [0..1]
+    + receivingAreaType: ReceivingArea [1]
+    + referencePeriod: range [1]
+    + waterBodyCode: wiseIdentifier [0..1]
+    + sensitiveAreaCode: wiseIdentifier [0..1]
+    + remarks: string1000 [0..1]
+}
+
+class SpatialDischargePoint["DischargePoint · spatial points"] {
+    <<spatial points>>
+    + thematicIdIdentifier: wiseIdentifier
+    + thematicIdIdentifierScheme = euDischargePointCode
+}
+
+DischargePoint ..> SpatialDischargePoint : thematicIdIdentifier
+
+cssClass "SpatialDischargePoint" spatial
+
+classDef default fill:#ffffff,stroke:#1f4e79,stroke-width:1px;
+classDef spatial fill:#e8f3ea,stroke:#2f7d4a,stroke-width:1.5px;
+classDef forFixing fill:white,stroke:#f00;

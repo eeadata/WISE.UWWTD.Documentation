@@ -1,0 +1,39 @@
+---
+config:
+  theme: neutral
+  flowchart:
+    curve: basis
+    nodeSpacing: 20
+    rankSpacing: 90
+---
+flowchart LR
+  subgraph art22["Article 22 field"]
+    direction TB
+    a1["<b>Agglomeration</b><br/>thematicIdIdentifier"]
+    au["<b>AgglomerationUWWTP</b><br/>euAgglomerationCode<br/>euUWWTPCode"]
+    u1["<b>UWWTP</b><br/>thematicIdIdentifier"]
+    d1["<b>DischargePoint</b><br/>thematicIdIdentifier"]
+  end
+
+  subgraph sp["Spatial points object"]
+    direction TB
+    spA["<b>Agglomeration</b><br/>thematicIdIdentifier<br/>scheme <i>euAgglomerationCode</i>"]
+    spU["<b>UWWTP</b><br/>thematicIdIdentifier<br/>scheme <i>euUWWTPCode</i>"]
+    spD["<b>DischargePoint</b><br/>thematicIdIdentifier<br/>scheme <i>euDischargePointCode</i>"]
+  end
+
+  a1 -- "euAgglomerationCode" --> spA
+  au -- "euAgglomerationCode" --> spA
+  u1 -- "euUWWTPCode" --> spU
+  au -- "euUWWTPCode" --> spU
+  d1 -- "euDischargePointCode" --> spD
+
+  classDef field fill:#ffffff,stroke:#1f4e79,color:#1a1a1a;
+  classDef plant fill:#e8f3ea,stroke:#2f7d4a,stroke-width:2px,color:#1a1a1a;
+  class a1,au,u1,d1 field;
+  class spA,spU,spD plant;
+  style art22 fill:#eef4fb,stroke:#1f4e79
+  style sp fill:#f4faf5,stroke:#2f7d4a
+  linkStyle 0,1 stroke:#1f4e79,stroke-width:2px
+  linkStyle 2,3 stroke:#2f7d4a,stroke-width:2px
+  linkStyle 4 stroke:#5b6c75,stroke-width:2px

@@ -50,6 +50,13 @@ figure[id^="spatialpoints-example-"] .mermaid-container > pre > svg {
     width: auto;
 }
 
+/* The Article 22 table diagrams include the UWWTP table, with about 50 fields:
+   at the fixed height it is unreadable, so they take the height that their
+   width gives them. */
+figure[id^="article22-tables-"] .mermaid-container > pre > svg {
+    height: auto;
+}
+
 /* The button to the data explorer in the top bar (_templates/explorer-navbar.html) */
 .explorer-navbar-link {
   border: 1px solid var(--pst-color-primary);

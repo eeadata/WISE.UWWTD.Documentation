@@ -1,0 +1,59 @@
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+  layout: dagre
+  theme: neutral
+---
+classDiagram
+direction LR
+
+class Agglomeration {
+    + thematicIdIdentifier: wiseIdentifier [1]
+    + thematicIdIdentifierScheme: IdentifierScheme [1]
+    + generatedLoad: integer [1]
+    + loadCollected: Percentage [1]
+    + loadIndividualSystems: Percentage [0..1]
+    + loadNotCollected: Percentage [1]
+    + individualSystemsRegistry: YesNo [0..1]
+    + managementPlanObligation: YesNo [1]
+    + collectingSystemType: SewerSystemType [1]
+    + combinedSystemShare: Percentage [0..1]
+    + referencePeriod: range [1]
+    + remarks: string1000 [0..1]
+}
+
+class AgglomerationUWWTP {
+    + euUWWTPCode: wiseIdentifier [1]
+    + euAgglomerationCode: wiseIdentifier [1]
+    + loadEnteringShare: Percentage [1]
+}
+
+class MSSummary {
+    + individualSystemsJustificationNeeded: YesNo [1]
+    + individualSystemsJustification: url [0..1]
+    + accessToSanitation: string [0..1]
+    + remarks: string1000 [0..1]
+}
+
+class SpatialAgglomeration["Agglomeration · spatial points"] {
+    <<spatial points>>
+    + thematicIdIdentifier: wiseIdentifier
+    + thematicIdIdentifierScheme = euAgglomerationCode
+}
+
+class SpatialUWWTP["UWWTP · spatial points"] {
+    <<spatial points>>
+    + thematicIdIdentifier: wiseIdentifier
+    + thematicIdIdentifierScheme = euUWWTPCode
+}
+
+Agglomeration ..> SpatialAgglomeration : thematicIdIdentifier
+AgglomerationUWWTP ..> SpatialAgglomeration : euAgglomerationCode
+AgglomerationUWWTP ..> SpatialUWWTP : euUWWTPCode
+
+cssClass "SpatialAgglomeration,SpatialUWWTP" spatial
+
+classDef default fill:#ffffff,stroke:#1f4e79,stroke-width:1px;
+classDef spatial fill:#e8f3ea,stroke:#2f7d4a,stroke-width:1.5px;
+classDef forFixing fill:white,stroke:#f00;

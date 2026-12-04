@@ -33,8 +33,8 @@ flowchart LR
   Spatial["Spatial points<br/>code, name, location"]
   MeasureFinancing -- "measureCode" --> Measure
   Measure -- "euUWWTPCode, euAgglomerationCode" --> Spatial
-  UWWTP -- "thematicIdIdentifier" --> Spatial
-  Agglomeration -- "thematicIdIdentifier" --> Spatial
+  UWWTP -- "euUWWTPCode" --> Spatial
+  Agglomeration -- "euAgglomerationCode" --> Spatial
 ```
 
 ## Where to report each measure

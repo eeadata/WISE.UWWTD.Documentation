@@ -10,14 +10,15 @@ not here ({ref}`art23-oi-measure-model`).
 
 **Table status:** Conditional. Required for each agglomeration listed in the
 `euAgglomerationCode` of a measure in {ref}`art23-measure`.
-**Rows:** one row per agglomeration. `thematicIdIdentifier` is the primary key.
+**Rows:** one row per agglomeration. `euAgglomerationCode` is the primary key.
 
 The table gives the state of each listed agglomeration: its status, its expected load, and the
-expected shares of that load collected and addressed through individual systems. Each row refers
-to an agglomeration in the {ref}`sp-agglomeration` table of the {ref}`spatial-points` dataflow,
-by its `thematicIdIdentifier`. The agglomeration's name and location are reported there, not here.
-An agglomeration reported for the first time is reported there first, and its code must have been
-accepted before this table can refer to it ({ref}`sp-references`).
+expected shares of that load collected and addressed through individual systems. Each row refers to
+an agglomeration in the {ref}`sp-agglomeration` table of the {ref}`spatial-points` dataflow, by its
+code: `euAgglomerationCode` equals the `thematicIdIdentifier` there. The agglomeration's name and
+location are reported there, not here. An agglomeration reported for the first time is reported
+there first, and its code must have been accepted before this table can refer to it
+({ref}`sp-references`).
 
 The draft lists agglomerations that are currently non-compliant, face upcoming deadlines, or are
 at risk of future non-compliance, for example because of load increases, insufficient collecting

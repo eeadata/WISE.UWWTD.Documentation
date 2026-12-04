@@ -62,10 +62,11 @@ MORE_THAN_ZERO = [('Article23', 'MeasureFinancing', 'R18',
 # Rules between two tables: (dataflow, check, table, key, table that has at least one row per key)
 AT_LEAST_ONE_ROW = [('Article23', 'RF04', 'Measure', 'measureCode', 'MeasureFinancing')]
 # Article23 fields that hold the code of a spatial points object: (table or '*', field): table
-SPATIAL_LINKS = {('UWWTP', 'thematicIdIdentifier'): 'UWWTP',
-                 ('Agglomeration', 'thematicIdIdentifier'): 'Agglomeration',
-                 ('*', 'euUWWTPCode'): 'UWWTP',
+# The UWWTP and Agglomeration tables of Article 23 have these codes as their key, but the other
+# fields of the same name refer to the spatial points, not to those tables.
+SPATIAL_LINKS = {('*', 'euUWWTPCode'): 'UWWTP',
                  ('*', 'euAgglomerationCode'): 'Agglomeration'}
+SPATIAL_CODES = {notation for _, notation in SPATIAL_LINKS}
 
 
 def codes():
@@ -253,7 +254,8 @@ def validate(dataflow, source, args):
     # Links between tables of the dataflow, as in template.py
     single = [d['primaryKey'] for d in tables.values() if d['primaryKey'] and ' ' not in d['primaryKey']]
     targets = {d['primaryKey']: t for t, d in tables.items()
-               if d['primaryKey'] in single and single.count(d['primaryKey']) == 1}
+               if d['primaryKey'] in single and single.count(d['primaryKey']) == 1
+               and d['primaryKey'] not in SPATIAL_CODES}
     by_type = {'documentCode': 'Document', 'referenceCode': 'Reference'}
     for table, records in data.items():
         for f in fields[table]:
@@ -383,7 +385,7 @@ def check():
         if t == 'Derogation':
             rows[0]['reasonReference'] = 'XX0009'         # no such reference
         if t == 'UWWTP':
-            rows[0]['thematicIdIdentifier'] = 'FR0001'    # not of the country
+            rows[0]['euUWWTPCode'] = 'FR0001'    # not of the country
 
     expected = ['Measure.measureName: Required, empty', "Measure.costStatus: 'nonsense' is not a code",
                 'Measure row 3: same key', "MeasureFinancing.measureCode: 'XX0002' is not a measureCode",
@@ -393,7 +395,7 @@ def check():
                 "SelfAssessment.article3Compliance2000andAbove: '110': not a number from 0 to 100",
                 "Contact.email: 'nobody': not an e-mail address",
                 "Derogation.reasonReference: 'XX0009' is not a referenceCode",
-                "UWWTP.thematicIdIdentifier: 'FR0001': does not start with XX"]
+                "UWWTP.euUWWTPCode: 'FR0001': does not start with XX"]
     with tempfile.TemporaryDirectory() as tmp:
         for dataflow in ('Article23', 'SpatialPoints'):
             write(Path(tmp) / dataflow, dataflow)

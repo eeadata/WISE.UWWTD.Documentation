@@ -128,7 +128,7 @@ reported once, in the UWWTP and Agglomeration tables, not on either measure.
 :::{list-table} UWWTP
 :header-rows: 1
 
-* - thematicIdIdentifier
+* - euUWWTPCode
   - status
   - expectedLoad
   - expectedCapacity
@@ -141,7 +141,7 @@ reported once, in the UWWTP and Agglomeration tables, not on either measure.
 :::{list-table} Agglomeration
 :header-rows: 1
 
-* - thematicIdIdentifier
+* - euAgglomerationCode
   - status
   - expectedLoad
 * - `AGG0007`
@@ -281,7 +281,7 @@ gives the expected split of the load between the two.
 :::{list-table} Agglomeration
 :header-rows: 1
 
-* - thematicIdIdentifier
+* - euAgglomerationCode
   - status
   - expectedLoad
   - expectedLoadCollected

@@ -128,9 +128,12 @@ def build(dataflow, path):
     types = {t['type']: t for t in read(SCHEMA / 'types.csv')}
     external_lengths = {'Language': 3, 'ZoneType': 0}
     # A field that holds the single-field key of another table refers to that table. A key name
-    # shared by several tables, such as thematicIdIdentifier, says nothing about which one.
+    # shared by several tables, such as thematicIdIdentifier, says nothing about which one. The
+    # codes of spatial points objects, the key of the Article 23 UWWTP and Agglomeration tables,
+    # refer to the spatial points dataflow wherever else they are used, not to those tables.
     single = [d['primaryKey'] for d in tables.values() if d['primaryKey'] and ' ' not in d['primaryKey']]
-    keys = {d['primaryKey']: t for t, d in tables.items() if d['primaryKey'] in single and single.count(d['primaryKey']) == 1}
+    keys = {d['primaryKey']: t for t, d in tables.items() if d['primaryKey'] in single and single.count(d['primaryKey']) == 1
+            and d['primaryKey'] not in ('euUWWTPCode', 'euAgglomerationCode', 'euDischargePointCode')}
     keys.setdefault('documentCode', 'Document' if 'Document' in tables else None)
     keys.setdefault('referenceCode', 'Reference' if 'Reference' in tables else None)
 

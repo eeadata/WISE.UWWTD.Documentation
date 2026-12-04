@@ -13,8 +13,8 @@ Article23,DescriptiveDataset,Measure,measure-type-and-coverage,8,docs/rUWWTD2024
 Article23,DescriptiveDataset,Measure,status-and-dates,9,docs/rUWWTD2024/Article23/DescriptiveDataset/Measure.md,art23-measure,Measure fields - status and dates,Condition or codelist,24 16 28 12 8 12,measureCode
 Article23,DescriptiveDataset,Measure,cost,10,docs/rUWWTD2024/Article23/DescriptiveDataset/Measure.md,art23-measure,Measure fields - cost,Condition or codelist,26 16 26 12 8 12,measureCode
 Article23,DescriptiveDataset,MeasureFinancing,,11,docs/rUWWTD2024/Article23/DescriptiveDataset/MeasureFinancing.md,art23-measurefinancing,MeasureFinancing fields,Condition or codelist,24 16 26 12 8 14,measureCode fundingSource europeanUnionFundName loanName
-Article23,DescriptiveDataset,UWWTP,,12,docs/rUWWTD2024/Article23/DescriptiveDataset/UWWTP.md,art23-uwwtp,UWWTP fields,Condition or codelist,22 16 26 10 10 16,thematicIdIdentifier
-Article23,DescriptiveDataset,Agglomeration,,13,docs/rUWWTD2024/Article23/DescriptiveDataset/Agglomeration.md,art23-agglomeration,Agglomeration fields,Condition or codelist,24 16 26 10 10 14,thematicIdIdentifier
+Article23,DescriptiveDataset,UWWTP,,12,docs/rUWWTD2024/Article23/DescriptiveDataset/UWWTP.md,art23-uwwtp,UWWTP fields,Condition or codelist,22 16 26 10 10 16,euUWWTPCode
+Article23,DescriptiveDataset,Agglomeration,,13,docs/rUWWTD2024/Article23/DescriptiveDataset/Agglomeration.md,art23-agglomeration,Agglomeration fields,Condition or codelist,24 16 26 10 10 14,euAgglomerationCode
 Article23,DocumentsDataset,dcMetadata,,14,docs/rUWWTD2024/Article23/DocumentsDataset/dcMetadata.md,art23-dcmetadata,dcMetadata fields,Condition,24 18 26 14 8 10,
 Article23,DocumentsDataset,Reference,,15,docs/rUWWTD2024/Article23/DocumentsDataset/Reference.md,art23-reference,Reference fields,Condition,22 18 30 14 8 8,referenceCode
 Article23,DocumentsDataset,Document,,16,docs/rUWWTD2024/Article23/DocumentsDataset/Document.md,art23-document,Document fields,Condition,22 18 30 14 8 8,documentCode

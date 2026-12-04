@@ -302,8 +302,9 @@ as a file uploaded to Reportnet 3.
 treatment plant and agglomeration is identified and located once, in the {ref}`spatial-points`
 dataflow. That dataflow starts from the objects reported under Directive 91/271/EEC, stays open
 for updates, and is first opened together with the Article 23 dataflow. The UWWTP and
-Agglomeration tables refer to it by `thematicIdIdentifier`. A new plant or agglomeration is
-reported there first, and only accepted codes can be referred to ({ref}`sp-references`). The
+Agglomeration tables refer to it by `euUWWTPCode` and `euAgglomerationCode`. A new plant or
+agglomeration is reported there first, and only accepted codes can be referred to
+({ref}`sp-references`). The
 questions on the coordinate reference system and on the point representing an agglomeration are
 dealt with in that dataflow ({ref}`sp-location`).
 

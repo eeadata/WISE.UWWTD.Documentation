@@ -228,10 +228,29 @@ to derive the checks from the legal conditions:
 * {ref}`art23-lessstringenttreatment`: one row per agglomeration, Optional. Less stringent
   treatment is not a deadline extension, and Article 23(1)(e) names only Articles 6(3) and 7(4).
 
+:::{admonition} Proposed, December 2026: complete collecting system
+:class: proposed-change
+
+**Proposed answer, complete collecting system.** Defined in
+{ref}`complete collecting system <art23-complete-collecting-system>`: all wastewater generated in
+the agglomeration is collected and conducted to one or more plants, or addressed by individual
+systems that meet Article 4. One agglomeration per plant is acceptable where it matches the
+definition of Article 2(4) ({ref}`boundary of an agglomeration <art23-agglomeration-boundary>`).
+To confirm with ENV. Replaces the first two questions below. Comments: DE (a3_2CompleteCS,
+a3_2DeadlineExt, aggStatus, aggCode, aggName) and SK (a3_2CompleteCS).
+
+**Still open.**
+
+* Whether a share of the load may remain uncollected: 2 % and 2 000 p.e. under Directive
+  91/271/EEC. In p.e., 2 000 does not suit agglomerations of 1 000 to 1 999 p.e.
+* Whether collection tanks emptied by truck are individual systems.
+:::
+
 **Questions.**
 
 * What counts as a complete collecting system, including where individual systems are used?
-* How are agglomerations served by one plant each treated?
+  *Proposed answer above.*
+* How are agglomerations served by one plant each treated? *Proposed answer above.*
 * Does the cultural heritage maximum of 8 years run from 31 December 2035, or from a deadline
   already extended under Article 3(2) or 6(3)?
 * Does Article 6(4) belong in the Article 23 dataflow, or should the studies be provided to the

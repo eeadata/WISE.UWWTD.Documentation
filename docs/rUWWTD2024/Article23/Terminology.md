@@ -51,6 +51,18 @@ Agglomeration
   activities, is sufficiently concentrated for urban wastewater to be collected and conducted to
   one or more urban wastewater treatment plants or final discharge points (Article 2(4)).
 
+(art23-agglomeration-boundary)=
+:::{admonition} Proposed, December 2026: the boundary of an agglomeration
+:class: proposed-change
+
+Not yet confirmed. An agglomeration is delimited by the concentration of population and economic
+activity, not by the catchment of one treatment plant. One agglomeration per plant is possible
+where it matches this definition. Contiguous built-up areas are not left out of an agglomeration
+only because small plants or collection tanks serve them. An area that does not form an
+agglomeration under this definition is outside the scope of the reporting.
+See {ref}`art23-version-log`.
+:::
+
 Individual system
 : A sanitation facility that collects, stores, treats or disposes of domestic wastewater from
   buildings or parts of buildings not connected to a collecting system (Article 2(28)).
@@ -112,6 +124,25 @@ Derogation
   an extension to preserve cultural heritage under Article 23(1), reported in
   {ref}`art23-culturalheritageextension`; or less stringent treatment under Article 6(4), reported
   in {ref}`art23-lessstringenttreatment`.
+
+(art23-complete-collecting-system)=
+:::{admonition} Proposed, December 2026: complete collecting system
+:class: proposed-change
+
+Not yet confirmed. The collecting system of an agglomeration is complete when all urban
+wastewater generated in the agglomeration is collected and conducted to one or more treatment
+plants, or is addressed by individual systems that meet the conditions of Article 4. A part of
+the agglomeration served by its own collecting system and a small plant is collected.
+
+Not yet decided:
+
+* whether a small share of the load may remain uncollected, as in the assessment under Directive
+  91/271/EEC, where up to 2 % and up to 2 000 p.e. was accepted;
+* whether collection tanks emptied by truck to a treatment plant are individual systems.
+
+Used for `article3_2` in {ref}`art23-derogation` and for the Article 3 shares in
+{ref}`art23-selfassessment`. See {ref}`art23-version-log`.
+:::
 
 (art23-status-values)=
 ## Status values C, NC and PD

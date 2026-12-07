@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/customTable.css?v=ed6b5e55" />
-    <link rel="stylesheet" type="text/css" href="../../_static/customTheme.css?v=4c00f153" />
+    <link rel="stylesheet" type="text/css" href="../../_static/customTheme.css?v=41b9bd01" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -345,6 +345,7 @@
 <li class="toctree-l2"><a class="reference internal" href="Codelists.html">Codelists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ReportingInvestments.html">Reporting measures and costs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VersionLog.html">Version log</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../SpatialPoints/index.html">Spatial points</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -489,6 +490,15 @@
 : An area where the population, expressed in population equivalent, with or without economic
 activities, is sufficiently concentrated for urban wastewater to be collected and conducted to
 one or more urban wastewater treatment plants or final discharge points (Article 2(4)).</p>
+<div class="proposed-change admonition" id="art23-agglomeration-boundary">
+<p class="admonition-title">Proposed, December 2026: the boundary of an agglomeration</p>
+<p>Not yet confirmed. An agglomeration is delimited by the concentration of population and economic
+activity, not by the catchment of one treatment plant. One agglomeration per plant is possible
+where it matches this definition. Contiguous built-up areas are not left out of an agglomeration
+only because small plants or collection tanks serve them. An area that does not form an
+agglomeration under this definition is outside the scope of the reporting.
+See <a class="reference internal" href="VersionLog.html#art23-version-log"><span class="std std-ref">Version log</span></a>.</p>
+</div>
 <p>Individual system
 : A sanitation facility that collects, stores, treats or disposes of domestic wastewater from
 buildings or parts of buildings not connected to a collecting system (Article 2(28)).</p>
@@ -538,6 +548,21 @@ identified (<code class="docutils literal notranslate"><span class="pre">funding
 an extension to preserve cultural heritage under Article 23(1), reported in
 <a class="reference internal" href="DescriptiveDataset/CulturalHeritageExtension.html#art23-culturalheritageextension"><span class="std std-ref">CulturalHeritageExtension</span></a>; or less stringent treatment under Article 6(4), reported
 in <a class="reference internal" href="DescriptiveDataset/LessStringentTreatment.html#art23-lessstringenttreatment"><span class="std std-ref">LessStringentTreatment</span></a>.</p>
+<div class="proposed-change admonition" id="art23-complete-collecting-system">
+<p class="admonition-title">Proposed, December 2026: complete collecting system</p>
+<p>Not yet confirmed. The collecting system of an agglomeration is complete when all urban
+wastewater generated in the agglomeration is collected and conducted to one or more treatment
+plants, or is addressed by individual systems that meet the conditions of Article 4. A part of
+the agglomeration served by its own collecting system and a small plant is collected.</p>
+<p>Not yet decided:</p>
+<ul class="simple">
+<li><p>whether a small share of the load may remain uncollected, as in the assessment under Directive
+91/271/EEC, where up to 2 % and up to 2 000 p.e. was accepted;</p></li>
+<li><p>whether collection tanks emptied by truck to a treatment plant are individual systems.</p></li>
+</ul>
+<p>Used for <code class="docutils literal notranslate"><span class="pre">article3_2</span></code> in <a class="reference internal" href="DescriptiveDataset/Derogation.html#art23-derogation"><span class="std std-ref">Derogation</span></a> and for the Article 3 shares in
+<a class="reference internal" href="DescriptiveDataset/SelfAssessment.html#art23-selfassessment"><span class="std std-ref">SelfAssessment</span></a>. See <a class="reference internal" href="VersionLog.html#art23-version-log"><span class="std std-ref">Version log</span></a>.</p>
+</div>
 </section>
 <section id="art23-status-values">
 <span id="status-values-c-nc-and-pd"></span><h2>Status values C, NC and PD<a class="headerlink" href="#art23-status-values" title="Link to this heading">#</a></h2>
@@ -727,7 +752,7 @@ in the WFD 4th cycle, codelist names have no <code class="docutils literal notra
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-04)
+  (draft, 2026-12-07)
 </p></div>
       
     </div>

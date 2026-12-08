@@ -119,10 +119,25 @@ table CSVs or a filled template database, and follows the rules below. See
   sources, never in `remarks`, `title`, `description` or another reported field. Leave
   `dcMetadata` to the person who reports, except what the source states.
 * A measure is an action the source plans: for named plants or agglomerations, or for the whole
-  country. Do not make measures by applying the obligations of the Directive to a list of plants
-  or agglomerations: their priority, status and period would be the agent's. When the source only
-  names candidates, without those facts, list them on an agent sheet (`_candidates`) for the
-  person, not in `Measure`. `Agglomeration` and `UWWTP` then list only the objects of measures.
+  country. By default, do not make measures by applying the obligations of the Directive to a list
+  of plants or agglomerations: their priority, status and period would be the agent's. When the
+  source only names candidates, without those facts, list them on an agent sheet (`_candidates`)
+  for the person, not in `Measure`. `Agglomeration` and `UWWTP` then list only the objects of
+  measures.
+* **Candidate measures, when the person asks for them.** The person may ask for as much filled as
+  possible. Then make candidate measures by applying a rule the source states (a threshold and a
+  deadline, such as phosphorus removal at plants of 10 000 p.e. and more by 2045) to a register the
+  source gives, and fill their plants and agglomerations:
+  - name the rule and where the source states it in `_review` and the sources, and cite it in
+    `measureReference` through a row of `Reference`;
+  - rate every such row `Check` at best, and `Weak` when the object may already comply or its
+    code is not in the spatial points tables;
+  - take the completion year from the deadline and leave the start year open (`[,2045]`);
+    `implementationStatus` = `planned` where the source says the programme is in preparation;
+  - leave `prioritisation`, `costStatus` and the amounts empty unless the source gives them;
+  - a current value used for an expected one (a current load as `expectedLoad`) is said so in
+    `_review`;
+  - say on `ReadMe` that the measures are candidates, and which may not be needed.
 * Map the source's terms to code list values by their definitions. When no value fits, leave the
   field empty and say why; do not add a code.
 * Record where each value came from (a page, a document, a table of the source) in a working file

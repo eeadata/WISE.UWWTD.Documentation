@@ -227,6 +227,12 @@ as CSV, for `validate.py`, and `--validation` lists the `--json` report of `vali
 workbook back into one CSV per table, the input of `validate.py` and `package.py`. It drops the
 columns starting with `_`, reports a header that is not a field, and undoes what Excel may have
 changed: a date stored as a serial number, a number in scientific notation.
+
+An Article 23 delivery may refer to agglomerations and plants that the spatial points dataflow does
+not have yet. With `"spatial"` in the JSON file, `write` adds a sheet `<Table>Spatial`
+(`AgglomerationSpatial`, `UWWTPSpatial`) for each spatial points table given, after the Article 23
+tables, and `--csv` writes them to `<dir>/SpatialPoints/`. `read` writes those sheets to
+`<dir>/SpatialPoints/`, to be checked and packed as `SpatialPoints`.
 `review.py --check`, run by the workflow, writes a workbook with a row of every table, reads it
 back and compares, and reads a sheet as Excel saves it.
 

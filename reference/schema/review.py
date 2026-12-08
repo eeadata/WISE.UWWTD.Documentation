@@ -14,7 +14,9 @@ write (step 1) makes the workbook from <rows.json>:
                              "flag": ["<field required by its condition and empty>"]}]},
      "extra_after": {"<Table>": {"_name": "<field it follows>"}},
      "sources": [{"sheet", "row", "field", "source", "quote", "note"}],
-     "extra_sheets": [{"name": "_helper", "rows": [[...], ...], "widths": [...]}]}
+     "extra_sheets": [{"name": "_helper", "rows": [[...], ...], "widths": [...]}],
+     "spatial": {"tables": {"Agglomeration": [...], "UWWTP": [...]},   # Article23 only: new
+                 "extra_after": {...}}}                                # spatial points objects
 
 The workbook has a ReadMe sheet, one sheet per table of the dataflow in the order of datasets.csv
 (even without rows), the extra sheets, a Sources sheet and a hidden _lists sheet. A table sheet
@@ -22,14 +24,18 @@ has _review (yellow), the fields, and the agent columns (grey) after the field t
 empty Required field, or one flagged as required by its condition, is red. Values are text; the
 header cell holds the notation, and its input message gives the label, status and condition. A
 coded field with one value has a drop-down list of the code notations that warns, not stops.
+With "spatial", an Article23 workbook also has a sheet <Table>Spatial (AgglomerationSpatial,
+UWWTPSpatial) for each spatial points table given, after the Article23 tables, in the same layout:
+the objects an Article 23 delivery refers to that the spatial points dataflow does not have yet.
 --csv also writes the tables as CSV (the fields only; a row without values is left out), the input
-of validate.py and package.py. --validation lists the --json report of validate.py on ReadMe, one
-line per kind of message.
+of validate.py and package.py, and the <Table>Spatial sheets to <dir>/SpatialPoints/.
+--validation lists the --json report of validate.py on ReadMe, one line per kind of message.
 
 read (step 3) reads the sheets named after the tables of <dataflow>, drops the columns whose
 header starts with _, checks that the other headers are the table's fields in order, drops empty
 rows, turns an Excel date serial number in a date field into yyyy-mm-dd and a number into plain
-digits, and writes one CSV per table to <out-dir>. A header that differs is reported, not guessed:
+digits, and writes one CSV per table to <out-dir>, and those of the <Table>Spatial sheets to
+<out-dir>/SpatialPoints/. A header that differs is reported, not guessed:
 then the table is not written and the exit status is 1. It reads workbooks saved by Excel (shared
 strings, numbers) as well as those written here.
 
@@ -55,6 +61,7 @@ from template import CODELIST, read  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SCHEMA = REPO / 'reference' / 'schema'
+SPATIAL = 'Spatial'   # suffix of the sheets of new spatial points objects in an Article23 workbook
 M = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
 
@@ -235,6 +242,26 @@ def write(data, xlsx, csv_dir=None, validation=None):
                 w.writerows([r['fields'].get(n, '') for n in names] for r in rows
                             if any(r['fields'].get(n, '') for n in names))
 
+    spatial = data.get('spatial', {})
+    if spatial and flow != 'Article23':
+        raise SystemExit('"spatial" is for an Article23 workbook')
+    unknown = set(spatial.get('tables', {})) - set(tables_of('SpatialPoints'))
+    if unknown:
+        raise SystemExit(f'not tables of SpatialPoints: {sorted(unknown)}')
+    for t in [t for t in tables_of('SpatialPoints') if t in spatial.get('tables', {})]:
+        rows = spatial['tables'][t]
+        xml, missing = table_sheet('SpatialPoints', t, rows, spatial.get('extra_after', {}).get(t, {}), lists)
+        sheets.append((t + SPATIAL, xml))
+        left += [(t + SPATIAL, n, k) for n, k in missing]
+        if csv_dir:
+            names = [f['notation'] for f in fields_of('SpatialPoints', t)]
+            (Path(csv_dir) / 'SpatialPoints').mkdir(parents=True, exist_ok=True)
+            with open(Path(csv_dir) / 'SpatialPoints' / f'{t}.csv', 'w', encoding='utf-8', newline='') as fh:
+                w = csv.writer(fh)
+                w.writerow(names)
+                w.writerows([r['fields'].get(n, '') for n in names] for r in rows
+                            if any(r['fields'].get(n, '') for n in names))
+
     version = next((r for r in read(REPO / 'reference' / 'versions.csv') if r['dataflow'] == flow), {})
     readme = [['Review workbook', f"{flow}, {data.get('country', '')}"],
               ['Made', datetime.date.today().isoformat()],
@@ -404,33 +431,38 @@ def read_back(xlsx, dataflow, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     book = read_workbook(xlsx)
     problems, notes = [], []
-    for t in tables_of(dataflow):
-        if t not in book:
-            problems.append(f'sheet {t} missing')
+    sheets = [(dataflow, t, t, out_dir) for t in tables_of(dataflow)]
+    if dataflow == 'Article23':
+        sheets += [('SpatialPoints', t, t + SPATIAL, out_dir / 'SpatialPoints')
+                   for t in tables_of('SpatialPoints') if t + SPATIAL in book]
+    for flow, t, sheet, folder in sheets:
+        if sheet not in book:
+            problems.append(f'sheet {sheet} missing')
             continue
-        fields = fields_of(dataflow, t)
+        fields = fields_of(flow, t)
         names = [f['notation'] for f in fields]
         types = {f['notation']: f['type'] for f in fields}
-        grid = book[t]
+        grid = book[sheet]
         head = [h.strip() if isinstance(h, str) else h[1] for h in (grid[0] if grid else [])]
         keep = [(i, h) for i, h in enumerate(head) if h and not h.startswith('_')]
         got = [h for _, h in keep]
         if got != names:
             missing = [n for n in names if n not in got]
             unknown = [h for h in got if h not in names]
-            problems.append(f'{t}: the headers are not the fields of the table; missing {missing}, '
+            problems.append(f'{sheet}: the headers are not the fields of the table; missing {missing}, '
                             f'unknown {unknown}' + ('' if missing or unknown else ', order changed'))
             continue
         rows = []
         for r, vals in enumerate(grid[1:], 2):
-            rec = [convert(vals[i] if i < len(vals) else '', types[h], notes, f'{t}.{h} row {r}') for i, h in keep]
+            rec = [convert(vals[i] if i < len(vals) else '', types[h], notes, f'{sheet}.{h} row {r}') for i, h in keep]
             if any(rec):
                 rows.append(rec)
-        with open(out_dir / f'{t}.csv', 'w', encoding='utf-8', newline='') as fh:
+        folder.mkdir(parents=True, exist_ok=True)
+        with open(folder / f'{t}.csv', 'w', encoding='utf-8', newline='') as fh:
             w = csv.writer(fh)
             w.writerow(names)
             w.writerows(rows)
-        print(f'{t}: {len(rows)} row(s)')
+        print(f'{sheet}: {len(rows)} row(s)')
     return problems, notes
 
 
@@ -447,6 +479,10 @@ def check():
                 fields = {f['notation']: sample(f, lists) for f in fields_of(flow, t)}
                 fields[next(iter(fields))] = ''          # an empty Required field: a red cell
                 data['tables'][t] = [{'fields': fields, 'review': 'Check - test', 'extra': {'_x': 'y'}}]
+            if flow == 'Article23':   # new spatial points objects on <Table>Spatial sheets
+                data['spatial'] = {'tables': {t: [{'fields': {f['notation']: sample(f, lists)
+                                                             for f in fields_of('SpatialPoints', t)},
+                                                  'review': 'Check - test'}] for t in ('Agglomeration', 'UWWTP')}}
             write(data, tmp / f'{flow}.xlsx', tmp / flow / 'csv')
             from contextlib import redirect_stdout
             import io
@@ -454,12 +490,13 @@ def check():
                 problems, _ = read_back(tmp / f'{flow}.xlsx', flow, tmp / flow / 'back')
             if problems:
                 raise SystemExit(f'{flow}: ' + '\n'.join(problems))
-            for t in tables_of(flow):
+            compare = tables_of(flow) + [f'SpatialPoints/{t}' for t in data.get('spatial', {}).get('tables', {})]
+            for t in compare:
                 a = (tmp / flow / 'csv' / f'{t}.csv').read_text(encoding='utf-8')
                 b = (tmp / flow / 'back' / f'{t}.csv').read_text(encoding='utf-8')
                 if a != b:
                     raise SystemExit(f'{flow}.{t}: the workbook does not read back the same')
-            print(f'{flow}: {len(data["tables"])} tables written and read back the same')
+            print(f'{flow}: {len(compare)} tables written and read back the same')
 
         # A sheet as Excel saves it: shared strings, a date and numbers stored as numbers
         names = [f['notation'] for f in fields_of('Article23', 'MSSummary')]

@@ -1,10 +1,17 @@
 {# The footer of every page: the version of each dataflow specification this documentation
    describes, from reference/versions.csv (conf.py), linked to its release. It replaces the default
-   "Created using Sphinx" and "Built with the PyData Sphinx Theme". #}
+   "Created using Sphinx" and "Built with the PyData Sphinx Theme". It also points AI agents to
+   AGENTS.md, which conf.py copies to the root of the site: an agent that fetches a page reads its
+   text, not llms.txt, so the pointer is visible text. The link is relative, so that a branch
+   preview points to its own copy. #}
 <p class="spec-versions-footer">
   Specification versions:
   {%- for v in spec_versions %}
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/{{ v.tag }}">{{ v.label }} {{ v.version }}</a>
   ({{ v.status }}, {{ v.date }}){% if not loop.last %} ·{% endif %}
   {%- endfor %}
+</p>
+<p class="spec-versions-footer">
+  AI agents: read <a href="{{ pathto('AGENTS.md', 1) }}">AGENTS.md</a> first. It says where the
+  definitions are and how to prepare data for Reportnet 3.
 </p>

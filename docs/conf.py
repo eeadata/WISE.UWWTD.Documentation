@@ -111,6 +111,8 @@ html_sidebars = {
 
 
 html_static_path = ['_static']
+# Copied to the root of the site: llms.txt, which points AI agents to AGENTS.md, and AGENTS.md
+html_extra_path = ['_extra', '../AGENTS.md']
 html_css_files = [
     'customTable.css',
     'customTheme.css'

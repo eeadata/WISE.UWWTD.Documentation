@@ -9,6 +9,11 @@ compliance algorithm of Directive 91/271/EEC, and the electronic reporting of th
 
 Both are drafts. Their field names, code lists and conditions can still change.
 
+This file is also published with the documentation, at
+<https://eeadata.github.io/WISE.UWWTD.Documentation/AGENTS.md>, and the site's `llms.txt` points
+to it. Its paths are relative to the repository,
+<https://github.com/eeadata/WISE.UWWTD.Documentation>: clone it to run the scripts.
+
 ## Where things are
 
 | Path | Content |
@@ -109,6 +114,9 @@ table CSVs or a filled template database, and follows the rules below. See
   next to the tables, not in the reported fields, unless a field asks for a reference.
 * Keep the codes of objects that already exist: the `euUWWTPCode` and `euAgglomerationCode` of the
   spatial points dataflow are used by Article 23.
+* Every measure needs a row in `MeasureFinancing` (check RF04). When the source gives no
+  financing, add one row with `fundingSource` and `fundingStatus` = `notIdentified`, and leave the
+  amounts and `costStatus` empty.
 * Check the tables before packing them:
   `python reference/schema/validate.py <dataflow> <input> --country XX`, with
   `--spatial <spatial-input>` for Article 23. It finds missing Required values, wrong types,
@@ -116,6 +124,88 @@ table CSVs or a filled template database, and follows the rules below. See
   ("Required if ..."): it lists the Conditional fields that have a value, to read against the
   `condition` column. Fix the errors in the source mapping, not by inventing values.
 * Pack them with `package.py`, and hand the zips and `manifest.json` to the person who reports.
+
+### The standard workflow: a review workbook
+
+The person who reports checks the data before it is packed. The agent hands it over as one Excel
+workbook, the person reviews it, and the agent packs the reviewed workbook.
+
+1. **The agent fills a review workbook.** The person gives a source: a link to a website, a folder
+   or a set of files. The agent fills the tables from it, following the rules above, and writes
+   them to a workbook as described below.
+2. **The person reviews it.** They correct values, fill in what is missing, delete rows that do
+   not belong, and add rows. They may delete or ignore the agent's columns.
+3. **The agent packs it.** When the person asks, the agent converts the workbook to CSV files,
+   checks them, and packs them into zip files for Reportnet 3.
+
+Keep the workbook, and everything made from it, out of git: in `temp/` or outside the repository.
+Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xlsx`.
+
+#### Step 1: the layout of the review workbook
+
+* **A first sheet `ReadMe`:** the source, the date, the specification version
+  (`reference/versions.csv`), what the colours mean, what is left to fill in, and the three steps.
+* **One sheet per table** of the dataflow, named exactly as the table in `datasets.csv`
+  (`Measure`, `MeasureFinancing`). Include every table, even one with no rows, so the person sees
+  what is expected.
+* **A last sheet `Sources`:** where each value came from, by sheet, row and field. It replaces the
+  working file of sources.
+* **Columns of a table sheet:**
+  - first, `_review`: the agent's note on the row, as an independent reviewer would write it. It
+    starts with a rating, `Good`, `Check` or `Weak`, then a few words on how well the row matches
+    the source, for example `Check - load from the 2022 report, not 2027`;
+  - then the table's fields, every `notation` of `<dataflow>/<table>.csv`, in that order and with
+    that spelling;
+  - extra columns that help the review, such as the name of an agglomeration or a plant next to
+    its code, or the source's own term next to the code it was mapped to. Place them next to the
+    field they explain.
+* **Agent columns start with `_`**, `_review` and every extra column, for example
+  `_agglomerationName`. No field of the specification starts with `_`, so step 3 can drop them
+  safely.
+* **Colours:**
+  - `_review`: a light yellow fill;
+  - extra columns: a light grey fill, header and cells;
+  - a field the source did not give and that is Required, or required by its condition: an empty
+    cell with a light red fill;
+  - reported fields: no fill, so that what is reported stands out.
+* **Header row:** frozen, with filters. The header cell holds the notation only. Give the
+  field's label, status (Required, Conditional, Optional) and condition as an input message of
+  the cell (data validation), which Excel shows when the cell is selected. A second line in the
+  cell would change the header that step 3 reads.
+* **Values:** as in the CSV files (see above), written as text, so that Excel does not change
+  them: dates as `yyyy-mm-dd`, codes as their notation, several values in one cell separated by
+  commas. No formulas. Give a coded field with one value a drop-down list of the code
+  notations: a list validation that refers to a column of a hidden sheet `_lists`, with a warning
+  rather than a stop, so the person can still type another value.
+* **Check the tables** with `validate.py` before handing the workbook over, and list the errors
+  and the empty Required fields on the `ReadMe` sheet.
+* **Check the round trip:** read the workbook back as in step 3 and compare the CSV files with
+  the tables it was made from. They must be the same.
+* **Tools:** an xlsx file is XML in a zip, so the standard library can write and read it when no
+  spreadsheet package is installed. Write values as inline strings with a text number format.
+  A workbook saved again by Excel holds shared strings, and may hold numbers and dates as
+  numbers: the reader of step 3 must handle both.
+
+#### Step 2: what the person may change
+
+* Values in the field columns, rows added or deleted, and the agent's columns, which may be
+  deleted.
+* Not the sheet names and not the field headers: step 3 relies on them. A field that is not used
+  stays as an empty column.
+
+#### Step 3: from the reviewed workbook to zip files
+
+* Read every sheet named after a table. Ignore `ReadMe`, `Sources`, `_lists` and any other
+  sheet.
+* Drop the columns whose header starts with `_`. The remaining headers must be the table's
+  fields; a missing, renamed or unknown column is reported to the person, not guessed.
+* Drop empty rows. Convert what Excel may have changed back to the CSV rules: a date stored as a
+  serial number to `yyyy-mm-dd`, a number in scientific notation to plain digits, a code that lost
+  leading zeros.
+* Write one CSV per table to a folder next to the workbook, run `validate.py` on it, and report
+  the errors to the person. Do not fix them by changing values; the person decides.
+* When the person accepts the result, pack the folder with `package.py` and hand over the zips and
+  `manifest.json`.
 
 ### Not yet confirmed
 

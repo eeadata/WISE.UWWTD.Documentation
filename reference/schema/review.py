@@ -23,7 +23,8 @@ empty Required field, or one flagged as required by its condition, is red. Value
 header cell holds the notation, and its input message gives the label, status and condition. A
 coded field with one value has a drop-down list of the code notations that warns, not stops.
 --csv also writes the tables as CSV (the fields only; a row without values is left out), the input
-of validate.py and package.py. --validation lists the --json report of validate.py on ReadMe.
+of validate.py and package.py. --validation lists the --json report of validate.py on ReadMe, one
+line per kind of message.
 
 read (step 3) reads the sheets named after the tables of <dataflow>, drops the columns whose
 header starts with _, checks that the other headers are the table's fields in order, drops empty
@@ -259,8 +260,8 @@ def write(data, xlsx, csv_dir=None, validation=None):
         rep = json.loads(Path(validation).read_text(encoding='utf-8'))
         readme += [['', ''], ['Checks (validate.py)', f"{len(rep.get('errors', []))} error(s), "
                                                       f"{len(rep.get('warnings', []))} warning(s)"]]
-        readme += [['error', str(e)] for e in rep.get('errors', [])]
-        readme += [['warning', str(w)] for w in rep.get('warnings', [])]
+        readme += [['error', m] for m in grouped(rep.get('errors', []))]
+        readme += [['warning', m] for m in grouped(rep.get('warnings', []))]
     sheets.insert(0, ('ReadMe', sheet_xml(readme, [[BOLD, WRAP]] * len(readme), [28, 110],
                                           freeze=False, autofilter=False)))
     for h in data.get('extra_sheets', []):
@@ -320,6 +321,15 @@ def write(data, xlsx, csv_dir=None, validation=None):
         z.writestr('xl/styles.xml', styles())
         for i, (_, x) in enumerate(sheets, 1):
             z.writestr(f'xl/worksheets/sheet{i}.xml', x)
+
+
+def grouped(messages):
+    """The messages of validate.py, one line per kind: the rows and values become a count."""
+    counts = {}
+    for m in map(str, messages):
+        key = re.sub(r"'[^']*'", 'a value', re.sub(r' row \d+', '', m))
+        counts[key] = counts.get(key, 0) + 1
+    return [k if n == 1 else f'{k} ({n} cases)' for k, n in counts.items()]
 
 
 # --- Reading --------------------------------------------------------------------------------------

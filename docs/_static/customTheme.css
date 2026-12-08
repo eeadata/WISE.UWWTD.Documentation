@@ -68,3 +68,23 @@ figure[id^="spatialpoints-example-"] .mermaid-container > pre > svg {
   margin: 0;
   font-size: 0.85rem;
 }
+
+/* =========================
+   Proposed changes
+   Text added as a proposal that is not yet confirmed, shown in an
+   admonition with :class: proposed-change and listed in the version log
+   of the dataflow.
+========================= */
+.admonition.proposed-change {
+    border-color: #C77700;
+    background-color: rgba(255, 196, 0, 0.12);
+}
+
+.admonition.proposed-change > .admonition-title {
+    background-color: rgba(255, 196, 0, 0.35);
+    color: var(--pst-color-text-base);
+}
+
+.admonition.proposed-change > .admonition-title::after {
+    color: #C77700;
+}

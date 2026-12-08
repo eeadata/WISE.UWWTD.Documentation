@@ -37,7 +37,7 @@ class MeasureFinancing {
 }
 
 class UWWTP {
-    + thematicIdIdentifier: wiseIdentifier [1]
+    + euUWWTPCode: wiseIdentifier [1]
     + status: PlantAgglomerationStatus [1]
     + expectedLoad: nonNegativeValue [1]
     + expectedCapacity: nonNegativeValue [1]
@@ -45,7 +45,7 @@ class UWWTP {
 }
 
 class Agglomeration {
-    + thematicIdIdentifier: wiseIdentifier [1]
+    + euAgglomerationCode: wiseIdentifier [1]
     + status: PlantAgglomerationStatus [1]
     + expectedLoad: nonNegativeValue [1]
     + expectedLoadCollected: Percentage [0..1]
@@ -68,8 +68,8 @@ class SpatialAgglomeration["Agglomeration · spatial points"] {
 Measure "1" -- "1..n" MeasureFinancing : measureCode
 Measure ..> SpatialUWWTP : euUWWTPCode
 Measure ..> SpatialAgglomeration : euAgglomerationCode
-UWWTP ..> SpatialUWWTP : thematicIdIdentifier
-Agglomeration ..> SpatialAgglomeration : thematicIdIdentifier
+UWWTP ..> SpatialUWWTP : euUWWTPCode
+Agglomeration ..> SpatialAgglomeration : euAgglomerationCode
 
 cssClass "SpatialUWWTP,SpatialAgglomeration" spatial
 

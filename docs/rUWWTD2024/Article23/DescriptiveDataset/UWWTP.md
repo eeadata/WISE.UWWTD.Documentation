@@ -10,13 +10,14 @@ here ({ref}`art23-oi-measure-model`).
 
 **Table status:** Conditional. Required for each treatment plant listed in the `euUWWTPCode` of a
 measure in {ref}`art23-measure`.
-**Rows:** one row per plant. `thematicIdIdentifier` is the primary key.
+**Rows:** one row per plant. `euUWWTPCode` is the primary key.
 
 The table gives the state of each listed treatment plant: its status and its expected load and
 capacity. Each row refers to a treatment plant in the {ref}`sp-uwwtp` table of the
-{ref}`spatial-points` dataflow, by its `thematicIdIdentifier`. The plant's name and location are
-reported there, not here. A plant reported for the first time is reported there first, and its
-code must have been accepted before this table can refer to it ({ref}`sp-references`).
+{ref}`spatial-points` dataflow, by its code: `euUWWTPCode` equals the `thematicIdIdentifier` there.
+The plant's name and location are reported there, not here. A plant reported for the first time is
+reported there first, and its code must have been accepted before this table can refer to it
+({ref}`sp-references`).
 
 The draft lists plants that are currently non-compliant, face upcoming deadlines, or are at risk
 of future non-compliance, for example because of capacity constraints, more stringent

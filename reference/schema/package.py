@@ -12,7 +12,8 @@
 <out-dir> receives one zip per Reportnet 3 dataset of the dataflow that has a filled table
 (Article23_DescriptiveDataset.zip, SpatialPoints.zip...), replacing those of an earlier run, and
 manifest.json, which says what was packed, from which version of the specification, and what is
-left to check.
+left to check. A table without rows, such as a CSV file with only its header, is left out and
+listed in manifest.json under tablesNotIncluded.
 
 Each zip holds one CSV per filled table, named after the table, whose header is exactly the
 table's fields in the order of reference/schema/<dataflow>/<table>.csv. On the way:
@@ -33,7 +34,8 @@ Options:
   --multi-separator S    separator between several values of one field (default ,)
   --srid N               SRID of geometries that carry none: 4258 or 4326
 
---check packs header-only zips of both dataflows in a temporary folder, reads them back, and
+--check packs a one-row table of each table of both dataflows in a temporary folder, with only
+its first column given, reads the zips back, checks that a table without rows is left out, and
 tests the geometry conversion.
 
 Standard library only.
@@ -273,7 +275,10 @@ def pack(dataflow, source, out_dir, args):
             if any(values):
                 out.writerow(values)
                 n += 1
-        written[table], counts[table] = buf.getvalue(), n
+        if n:
+            written[table], counts[table] = buf.getvalue(), n
+        else:
+            problems.warn(table, 'no rows: left out of the zip')
 
     for e in problems.errors:
         print('error:', e, file=sys.stderr)
@@ -330,7 +335,7 @@ def pack(dataflow, source, out_dir, args):
 # --- Self-check -----------------------------------------------------------------------------------
 
 def check():
-    """Pack empty tables of both dataflows, read the zips back, and test the geometry."""
+    """Pack one-row tables of both dataflows, read the zips back, and test the geometry."""
     args = argparse.Namespace(delimiter=',', multi_separator=',', srid=None)
     feature = '{"type":"Feature","geometry":{"type":"Point","coordinates":[10.5,50.25]},' \
               '"properties":{"srid":"4326"}}'
@@ -374,6 +379,16 @@ def check():
                         assert header == expected, (z.name, member)
                         seen.add(t)
             assert seen == set(tables), (dataflow, set(tables) - seen)
+            # A table without rows (a CSV file with only its header) is left out
+            first = read(SCHEMA / dataflow / f'{tables[0]}.csv')[0]['notation']
+            (folder / f'{tables[0]}.csv').write_text(f'{first}\n', encoding='utf-8')
+            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                failed = pack(dataflow, folder, out, args)
+            manifest = json.loads((out / 'manifest.json').read_text(encoding='utf-8'))
+            packed = {t for z in manifest['zips'] for t in z['tables']}
+            left_out = {t for z in manifest['zips'] for t in z['tablesNotIncluded']}
+            if failed or tables[0] in packed or tables[0] not in left_out:
+                raise SystemExit(f'{dataflow}: a table without rows should be left out')
             # An empty template database has nothing to pack
             db = build(dataflow, Path(tmp) / FILES[dataflow])
             with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):

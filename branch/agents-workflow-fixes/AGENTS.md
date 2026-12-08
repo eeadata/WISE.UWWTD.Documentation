@@ -113,7 +113,7 @@ table CSVs or a filled template database, and follows the rules below. See
   even a Required one, and list it for the person who reports.
 * Look for data beyond the pages: a website may hold registers or tables in its downloads or in the
   scripts of its pages. Search for the forms the country's codes take, not only for the country
-  code followed by digits (Czech agglomeration codes are `CZAG554782-01`).
+  code followed by digits: a code may have letters after the country code, as in `XXAG0001-01`.
 * Reported fields hold what the source says, nothing else. The agent's own comments (that a value
   is a proposal, where it came from, what to check) go in `_review`, an agent column or the
   sources, never in `remarks`, `title`, `description` or another reported field. Leave
@@ -150,9 +150,10 @@ table CSVs or a filled template database, and follows the rules below. See
   (<https://github.com/eeadata/WISE.UWWTD.Documentation/releases>): write the country's
   `thematicIdIdentifier` values of `agglomerations.parquet` and `uwwtps.parquet` to
   `Agglomeration.csv` and `UWWTP.csv` of a folder, which is enough for `--spatial`. A conversion
-  that turns the source's code into a spatial points code (Czech plants: `CZ` + the permit number,
-  `/` as `-`, + `U`) may be used where its result is in the spatial points tables; say so in
-  `_review`. Otherwise leave the field empty and give the source's code in an agent column.
+  that turns the source's code into a spatial points code (for example, the country code added in
+  front of a national number, and a character the identifier rules forbid replaced) may be used
+  where its result is in the spatial points tables; say so in `_review`. Otherwise leave the
+  field empty and give the source's code in an agent column.
 * Every measure needs a row in `MeasureFinancing` (check RF04). When the source gives no
   financing, add one row with `fundingSource` and `fundingStatus` = `notIdentified`, and leave the
   amounts and the measure's `costStatus` empty. The tables then fail check R18 (an amount above 0)

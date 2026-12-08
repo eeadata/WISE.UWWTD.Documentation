@@ -12,7 +12,7 @@ uploads. The paths in AGENTS.md are relative to the repository. Its scripts need
 
 ## For agents
 
-- [AGENTS.md](https://eeadata.github.io/WISE.UWWTD.Documentation/AGENTS.md): notes for AI agents
+- [AGENTS.md](AGENTS.md): notes for AI agents
 - [Repository](https://github.com/eeadata/WISE.UWWTD.Documentation): the source of this site,
   with the scripts in reference/schema/ (standard-library Python)
 
@@ -27,6 +27,6 @@ uploads. The paths in AGENTS.md are relative to the repository. Its scripts need
 
 ## Documentation
 
-- [rUWWTD reporting](https://eeadata.github.io/WISE.UWWTD.Documentation/rUWWTD2024/index.html):
+- [rUWWTD reporting](rUWWTD2024/index.html):
   the revised Directive, the spatial points and Article 23 dataflows
-- [Data explorer](https://eeadata.github.io/WISE.UWWTD.Documentation/explorer/index.html)
+- [Data explorer](explorer/index.html)

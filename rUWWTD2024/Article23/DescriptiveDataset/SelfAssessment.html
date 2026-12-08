@@ -26,21 +26,21 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/customTable.css?v=ed6b5e55" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/customTheme.css?v=4c00f153" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/customTheme.css?v=41b9bd01" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -703,6 +703,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l2"><a class="reference internal" href="../Codelists.html">Codelists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ReportingInvestments.html">Reporting measures and costs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../VersionLog.html">Version log</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../SpatialPoints/index.html">Spatial points</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -836,6 +837,13 @@ compliant treatment plants of 150 000 p.e. and above.</p>
 for example <code class="docutils literal notranslate"><span class="pre">85</span></code> when 85 % comply, or <code class="docutils literal notranslate"><span class="pre">100</span></code> when all comply.</p>
 <p>Articles 3 and 6 are assessed separately for the two size bands, because the deadlines differ:
 agglomerations of 2 000 p.e. and above, and agglomerations of 1 000 to 1 999 p.e.</p>
+<div class="proposed-change admonition">
+<p class="admonition-title">Proposed, December 2026: Article 3 shares</p>
+<p>Not yet confirmed. An agglomeration complies with Article 3 when it has a
+<a class="reference internal" href="../Terminology.html#art23-complete-collecting-system"><span class="std std-ref">complete collecting system</span></a>, the same definition as for
+<code class="docutils literal notranslate"><span class="pre">article3_2</span></code> in <a class="reference internal" href="Derogation.html#art23-derogation"><span class="std std-ref">Derogation</span></a>. The definitions of <code class="docutils literal notranslate"><span class="pre">article3Compliance2000andAbove</span></code> and
+<code class="docutils literal notranslate"><span class="pre">article3Compliance1000to1999</span></code> refer to it. See <a class="reference internal" href="../VersionLog.html#art23-version-log"><span class="std std-ref">Version log</span></a>.</p>
+</div>
 <div class="pst-scrollable-table-container"><table class="table" id="id1">
 <caption><span class="caption-number">Table 14 </span><span class="caption-text">SelfAssessment fields</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
 <colgroup>
@@ -858,14 +866,14 @@ agglomerations of 2 000 p.e. and above, and agglomerations of 1 000 to 1 999 p.e
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">article3Compliance2000andAbove</span></code></p></td>
 <td><p>Article 3 compliance, 2 000 p.e. and above</p></td>
-<td><p>Share of agglomerations of 2 000 p.e. and above that comply with Article 3 (collecting systems).</p></td>
+<td><p>Share of agglomerations of 2 000 p.e. and above that comply with Article 3, that is, that have a <a class="reference internal" href="../Terminology.html#art23-complete-collecting-system"><span class="std std-ref">complete collecting system</span></a>.</p></td>
 <td><p>Percentage</p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">article3Compliance1000to1999</span></code></p></td>
 <td><p>Article 3 compliance, 1 000 to 1 999 p.e.</p></td>
-<td><p>Estimated share of agglomerations of 1 000 to 1 999 p.e. that comply with Article 3.</p></td>
+<td><p>Estimated share of agglomerations of 1 000 to 1 999 p.e. that comply with Article 3, that is, that have a <a class="reference internal" href="../Terminology.html#art23-complete-collecting-system"><span class="std std-ref">complete collecting system</span></a>.</p></td>
 <td><p>Percentage</p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
@@ -1014,8 +1022,8 @@ agglomeration data is not stated.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1025,10 +1033,14 @@ agglomeration data is not stated.</p>
         <div class="footer-item">
 <p class="spec-versions-footer">
   Specification versions:
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.0">Spatial points 0.1.0</a>
-  (draft, 2026-11-20) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.2.0">Article 23 0.2.0</a>
-  (draft, 2026-11-27)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
+  (draft, 2026-12-04) ·
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
+  (draft, 2026-12-07)
+</p>
+<p class="spec-versions-footer">
+  AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the
+  definitions are and how to prepare data for Reportnet 3.
 </p></div>
       
     </div>

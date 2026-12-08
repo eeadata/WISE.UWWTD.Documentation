@@ -11,7 +11,8 @@ still change.
 :::
 
 **Specification version:** {specversion}`Article23`. Each version is a release of the repository,
-with its changes, the template database and the CSV files; see {ref}`spec-versions`.
+with its changes, the template database and the CSV files; see {ref}`spec-versions`. The
+{ref}`art23-version-log` lists the changes, and the proposals not yet confirmed.
 
 Article 23 of the revised Urban Wastewater Treatment Directive
 {footcite:p}`urbanWastewaterTreatmentDirectiveRecast` requires each Member State to establish a
@@ -35,6 +36,7 @@ Codelists
 ReportingInvestments
 Examples
 OpenIssues
+VersionLog
 ```
 
 ## Start here

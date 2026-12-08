@@ -26,21 +26,21 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/customTable.css?v=ed6b5e55" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/customTheme.css?v=4c00f153" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/customTheme.css?v=41b9bd01" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -703,6 +703,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l2"><a class="reference internal" href="../Codelists.html">Codelists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ReportingInvestments.html">Reporting measures and costs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../VersionLog.html">Version log</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../SpatialPoints/index.html">Spatial points</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -790,12 +791,13 @@ here.</p>
 </div>
 <p><strong>Table status:</strong> Conditional. Required for each treatment plant listed in the <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> of a
 measure in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>.
-<strong>Rows:</strong> one row per plant. <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> is the primary key.</p>
+<strong>Rows:</strong> one row per plant. <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> is the primary key.</p>
 <p>The table gives the state of each listed treatment plant: its status and its expected load and
 capacity. Each row refers to a treatment plant in the <a class="reference internal" href="../../SpatialPoints/UWWTP.html#sp-uwwtp"><span class="std std-ref">UWWTP</span></a> table of the
-<a class="reference internal" href="../../SpatialPoints/index.html#spatial-points"><span class="std std-ref">Spatial points</span></a> dataflow, by its <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code>. The plant’s name and location are
-reported there, not here. A plant reported for the first time is reported there first, and its
-code must have been accepted before this table can refer to it (<a class="reference internal" href="../../SpatialPoints/index.html#sp-references"><span class="std std-ref">Use by Article 22 and Article 23 reporting</span></a>).</p>
+<a class="reference internal" href="../../SpatialPoints/index.html#spatial-points"><span class="std std-ref">Spatial points</span></a> dataflow, by its code: <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> equals the <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> there.
+The plant’s name and location are reported there, not here. A plant reported for the first time is
+reported there first, and its code must have been accepted before this table can refer to it
+(<a class="reference internal" href="../../SpatialPoints/index.html#sp-references"><span class="std std-ref">Use by Article 22 and Article 23 reporting</span></a>).</p>
 <p>The draft lists plants that are currently non-compliant, face upcoming deadlines, or are at risk
 of future non-compliance, for example because of capacity constraints, more stringent
 requirements from the risk assessment or urban development. Whether compliant plants with planned
@@ -814,7 +816,7 @@ classDiagram
 direction LR
 
 class UWWTP{
-    + thematicIdIdentifier: wiseIdentifier [1]
+    + euUWWTPCode: wiseIdentifier [1]
     + status: PlantAgglomerationStatus [1]
     + expectedLoad: nonNegativeValue [1]
     + expectedCapacity: nonNegativeValue [1]
@@ -852,9 +854,9 @@ Optional ones (<a class="reference internal" href="../Terminology.html#art23-req
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code></p></td>
 <td><p>Plant code</p></td>
-<td><p>Code of the treatment plant, as in the spatial points dataflow. Primary key. Its identifier scheme is always <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code>, the only one used, so the scheme is not reported.</p></td>
+<td><p>Code of the treatment plant. Primary key. It matches the <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> of the treatment plant in the spatial points dataflow, whose scheme is <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code>: the field is named after the scheme, as in the Water Framework Directive reporting.</p></td>
 <td><p>wiseIdentifier</p></td>
 <td><p>Required</p></td>
 <td><p>Accepted code of a treatment plant of the country in <a class="reference internal" href="../../SpatialPoints/UWWTP.html#sp-uwwtp"><span class="std std-ref">UWWTP</span></a></p></td>
@@ -994,8 +996,8 @@ cost.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1005,10 +1007,14 @@ cost.</p></li>
         <div class="footer-item">
 <p class="spec-versions-footer">
   Specification versions:
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.0">Spatial points 0.1.0</a>
-  (draft, 2026-11-20) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.2.0">Article 23 0.2.0</a>
-  (draft, 2026-11-27)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
+  (draft, 2026-12-04) ·
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
+  (draft, 2026-12-07)
+</p>
+<p class="spec-versions-footer">
+  AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the
+  definitions are and how to prepare data for Reportnet 3.
 </p></div>
       
     </div>

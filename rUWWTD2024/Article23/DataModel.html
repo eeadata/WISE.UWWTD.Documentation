@@ -26,21 +26,21 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/customTable.css?v=ed6b5e55" />
-    <link rel="stylesheet" type="text/css" href="../../_static/customTheme.css?v=4c00f153" />
+    <link rel="stylesheet" type="text/css" href="../../_static/customTheme.css?v=41b9bd01" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -703,6 +703,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l2"><a class="reference internal" href="Codelists.html">Codelists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ReportingInvestments.html">Reporting measures and costs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VersionLog.html">Version log</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../SpatialPoints/index.html">Spatial points</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -881,9 +882,9 @@ config:
 flowchart LR
   subgraph art23[&quot;Article 23 field with the code&quot;]
     direction TB
-    u1[&quot;&lt;b&gt;UWWTP&lt;/b&gt;&lt;br/&gt;thematicIdIdentifier&quot;]
+    u1[&quot;&lt;b&gt;UWWTP&lt;/b&gt;&lt;br/&gt;euUWWTPCode&quot;]
     u2[&quot;&lt;b&gt;Measure&lt;/b&gt;&lt;br/&gt;euUWWTPCode&quot;]
-    a1[&quot;&lt;b&gt;Agglomeration&lt;/b&gt;&lt;br/&gt;thematicIdIdentifier&quot;]
+    a1[&quot;&lt;b&gt;Agglomeration&lt;/b&gt;&lt;br/&gt;euAgglomerationCode&quot;]
     a2[&quot;&lt;b&gt;Measure&lt;/b&gt;&lt;br/&gt;euAgglomerationCode&quot;]
     a3[&quot;&lt;b&gt;CulturalHeritageExtension&lt;/b&gt;&lt;br/&gt;euAgglomerationCode&quot;]
     a4[&quot;&lt;b&gt;LessStringentTreatment&lt;/b&gt;&lt;br/&gt;euAgglomerationCode&quot;]
@@ -932,15 +933,13 @@ flowchart LR
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> in <a class="reference internal" href="DescriptiveDataset/UWWTP.html#art23-uwwtp"><span class="std std-ref">UWWTP</span></a>;
-<code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> in <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> in <a class="reference internal" href="DescriptiveDataset/UWWTP.html#art23-uwwtp"><span class="std std-ref">UWWTP</span></a> and <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a></p></td>
 <td><p>The code of a treatment plant</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> of a row of <a class="reference internal" href="../SpatialPoints/UWWTP.html#sp-uwwtp"><span class="std std-ref">UWWTP</span></a> whose <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifierScheme</span></code> is
 <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> in <a class="reference internal" href="DescriptiveDataset/Agglomeration.html#art23-agglomeration"><span class="std std-ref">Agglomeration</span></a>;
-<code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code> in <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>, <a class="reference internal" href="DescriptiveDataset/CulturalHeritageExtension.html#art23-culturalheritageextension"><span class="std std-ref">CulturalHeritageExtension</span></a> and
-<a class="reference internal" href="DescriptiveDataset/LessStringentTreatment.html#art23-lessstringenttreatment"><span class="std std-ref">LessStringentTreatment</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code> in <a class="reference internal" href="DescriptiveDataset/Agglomeration.html#art23-agglomeration"><span class="std std-ref">Agglomeration</span></a>, <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>,
+<a class="reference internal" href="DescriptiveDataset/CulturalHeritageExtension.html#art23-culturalheritageextension"><span class="std std-ref">CulturalHeritageExtension</span></a> and <a class="reference internal" href="DescriptiveDataset/LessStringentTreatment.html#art23-lessstringenttreatment"><span class="std std-ref">LessStringentTreatment</span></a></p></td>
 <td><p>The code of an agglomeration</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> of a row of <a class="reference internal" href="../SpatialPoints/Agglomeration.html#sp-agglomeration"><span class="std std-ref">Agglomeration</span></a> whose <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifierScheme</span></code>
 is <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code></p></td>
@@ -953,9 +952,11 @@ Article 22 reporting is expected to use it</p></td>
 </tbody>
 </table>
 </div>
-<p>In the UWWTP and Agglomeration tables of Article 23 the field keeps the spatial points name,
-<code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code>, and the table says which scheme applies. Elsewhere the field is named
-after its scheme, <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> or <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code>, and a measure may list several codes. A
+<p>In every Article 23 table, the field that holds a code is named after its scheme, <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code>
+or <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code>, so no scheme is reported with it. This follows the Water Framework
+Directive reporting, where the spatial data sets carry <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> and its scheme, and
+the descriptive tables name the code after the object, such as <code class="docutils literal notranslate"><span class="pre">euSurfaceWaterBodyCode</span></code>. In the
+UWWTP and Agglomeration tables the code is the primary key; a measure may list several codes. A
 code must already have been accepted in the spatial points, for the reporting country and the
 right scheme (<a class="reference internal" href="../SpatialPoints/index.html#sp-references"><span class="std std-ref">Use by Article 22 and Article 23 reporting</span></a>). Earlier reporting stays valid when an object later changes or
 is retired. There is no field linking a plant to an agglomeration in Article 23.</p>
@@ -1026,12 +1027,12 @@ of each measure.</p></td>
 status.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="DescriptiveDataset/UWWTP.html#art23-uwwtp"><span class="std std-ref">UWWTP</span></a></p></td>
-<td><p>One per plant (<code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> is the primary key)</p></td>
+<td><p>One per plant (<code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> is the primary key)</p></td>
 <td><p>Conditional: required for each plant concerned by a measure</p></td>
 <td><p>Status, projected load and capacity.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="DescriptiveDataset/Agglomeration.html#art23-agglomeration"><span class="std std-ref">Agglomeration</span></a></p></td>
-<td><p>One per agglomeration (<code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> is the primary key)</p></td>
+<td><p>One per agglomeration (<code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code> is the primary key)</p></td>
 <td><p>Conditional: required for each agglomeration concerned by a measure</p></td>
 <td><p>Status and projected load.</p></td>
 </tr>
@@ -1149,8 +1150,8 @@ status.</p></td>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1160,10 +1161,14 @@ status.</p></td>
         <div class="footer-item">
 <p class="spec-versions-footer">
   Specification versions:
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.0">Spatial points 0.1.0</a>
-  (draft, 2026-11-20) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.2.0">Article 23 0.2.0</a>
-  (draft, 2026-11-27)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
+  (draft, 2026-12-04) ·
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
+  (draft, 2026-12-07)
+</p>
+<p class="spec-versions-footer">
+  AI agents: read <a href="../../AGENTS.md">AGENTS.md</a> first. It says where the
+  definitions are and how to prepare data for Reportnet 3.
 </p></div>
       
     </div>

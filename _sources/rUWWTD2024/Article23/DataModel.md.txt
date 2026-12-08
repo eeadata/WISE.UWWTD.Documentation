@@ -55,14 +55,12 @@ a spatial points object of the expected scheme.
 * - Article 23 field
   - Holds
   - Matched to, in the spatial points
-* - `thematicIdIdentifier` in {ref}`art23-uwwtp`;
-    `euUWWTPCode` in {ref}`art23-measure`
+* - `euUWWTPCode` in {ref}`art23-uwwtp` and {ref}`art23-measure`
   - The code of a treatment plant
   - `thematicIdIdentifier` of a row of {ref}`sp-uwwtp` whose `thematicIdIdentifierScheme` is
     `euUWWTPCode`
-* - `thematicIdIdentifier` in {ref}`art23-agglomeration`;
-    `euAgglomerationCode` in {ref}`art23-measure`, {ref}`art23-culturalheritageextension` and
-    {ref}`art23-lessstringenttreatment`
+* - `euAgglomerationCode` in {ref}`art23-agglomeration`, {ref}`art23-measure`,
+    {ref}`art23-culturalheritageextension` and {ref}`art23-lessstringenttreatment`
   - The code of an agglomeration
   - `thematicIdIdentifier` of a row of {ref}`sp-agglomeration` whose `thematicIdIdentifierScheme`
     is `euAgglomerationCode`
@@ -72,9 +70,11 @@ a spatial points object of the expected scheme.
     Article 22 reporting is expected to use it
 :::
 
-In the UWWTP and Agglomeration tables of Article 23 the field keeps the spatial points name,
-`thematicIdIdentifier`, and the table says which scheme applies. Elsewhere the field is named
-after its scheme, `euUWWTPCode` or `euAgglomerationCode`, and a measure may list several codes. A
+In every Article 23 table, the field that holds a code is named after its scheme, `euUWWTPCode`
+or `euAgglomerationCode`, so no scheme is reported with it. This follows the Water Framework
+Directive reporting, where the spatial data sets carry `thematicIdIdentifier` and its scheme, and
+the descriptive tables name the code after the object, such as `euSurfaceWaterBodyCode`. In the
+UWWTP and Agglomeration tables the code is the primary key; a measure may list several codes. A
 code must already have been accepted in the spatial points, for the reporting country and the
 right scheme ({ref}`sp-references`). Earlier reporting stays valid when an object later changes or
 is retired. There is no field linking a plant to an agglomeration in Article 23.
@@ -129,11 +129,11 @@ is retired. There is no field linking a plant to an agglomeration in Article 23.
   - Capital expenditure of each measure per cycle, by source of financing, with its funding
     status.
 * - {ref}`art23-uwwtp`
-  - One per plant (`thematicIdIdentifier` is the primary key)
+  - One per plant (`euUWWTPCode` is the primary key)
   - Conditional: required for each plant concerned by a measure
   - Status, projected load and capacity.
 * - {ref}`art23-agglomeration`
-  - One per agglomeration (`thematicIdIdentifier` is the primary key)
+  - One per agglomeration (`euAgglomerationCode` is the primary key)
   - Conditional: required for each agglomeration concerned by a measure
   - Status and projected load.
 * - {ref}`art23-dcmetadata` (documents)

@@ -114,6 +114,17 @@ The maximum extension follows from the share meeting the requirement:
 tertiary treatment and those not meeting its requirements both count as not meeting it, as in
 Article 7(4)(a).
 
+:::{admonition} Proposed, December 2026: counting agglomerations for Article 3(2)
+:class: proposed-change
+
+Not yet confirmed. For `article3_2`, an agglomeration meets the requirement when its collecting
+system is complete ({ref}`complete collecting system <art23-complete-collecting-system>`). Each
+agglomeration is counted once, whatever the number of plants serving it, with the boundaries
+reported in the {ref}`spatial-points` dataflow
+({ref}`boundary of an agglomeration <art23-agglomeration-boundary>`). The same definition applies
+to the Article 3 shares in {ref}`art23-selfassessment`. See {ref}`art23-version-log`.
+:::
+
 The number not meeting the requirement is always required when an extension is requested, since
 the Directive lists it as content of the programme. The other numbers are asked for only for the
 chosen criterion: the Commission needs them to calculate the share, and cannot do so from the

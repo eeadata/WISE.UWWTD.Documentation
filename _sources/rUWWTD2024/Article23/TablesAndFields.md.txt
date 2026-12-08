@@ -99,9 +99,9 @@ gives the definition, condition and codelist of every field.
     `millionUnitsOfNationalCurrency`
 * - {ref}`art23-uwwtp`
   - One per plant
-  - `thematicIdIdentifier`, `status`, `expectedLoad`, `expectedCapacity`, `remarks`
+  - `euUWWTPCode`, `status`, `expectedLoad`, `expectedCapacity`, `remarks`
 * - {ref}`art23-agglomeration`
   - One per agglomeration
-  - `thematicIdIdentifier`, `status`, `expectedLoad`, `expectedLoadCollected`,
+  - `euAgglomerationCode`, `status`, `expectedLoad`, `expectedLoadCollected`,
     `expectedLoadIndividualSystems`, `remarks`
 :::

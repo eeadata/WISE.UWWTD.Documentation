@@ -52,13 +52,16 @@ python reference/schema/check.py               # the CSV files agree with each o
 python reference/schema/template.py --check    # the template databases can be built
 python reference/schema/package.py --check     # tables pack into Reportnet 3 zip files
 python reference/schema/validate.py --check    # the checks of filled tables work
+python reference/schema/review.py --check      # the review workbook reads back
 python reference/versioning.py report origin/main
 pip install -r docs/requirements.txt
 sphinx-build -n --keep-going -b html docs _build/html
 ```
 
-The workflow runs the first five and the Sphinx build on every pull request. Run them after a
-change, and fix the warnings the Sphinx build gives on the pages you changed.
+On every pull request the workflow runs the five `--check` commands, `versioning.py check` (which
+fails where `report` shows a change without its version bump) and a Sphinx build. Run them after a
+change. The workflow's Sphinx build does not fail on warnings, so run the stricter build above and
+fix the warnings it gives on the pages you changed.
 
 ## Preparing data for Reportnet 3
 
@@ -108,22 +111,51 @@ table CSVs or a filled template database, and follows the rules below. See
 
 * Take values from the source; do not guess. Leave a field empty when the source does not give it,
   even a Required one, and list it for the person who reports.
+* Look for data beyond the pages: a website may hold registers or tables in its downloads or in the
+  scripts of its pages. Search for the forms the country's codes take, not only for the country
+  code followed by digits: a code may have letters after the country code, as in `XXAG0001-01`.
+* Reported fields hold what the source says, nothing else. The agent's own comments (that a value
+  is a proposal, where it came from, what to check) go in `_review`, an agent column or the
+  sources, never in `remarks`, `title`, `description` or another reported field. Leave
+  `dcMetadata` to the person who reports, except what the source states.
+* A measure is an action the source plans: for named plants or agglomerations, or for the whole
+  country. Do not make measures by applying the obligations of the Directive to a list of plants
+  or agglomerations: their priority, status and period would be the agent's. When the source only
+  names candidates, without those facts, list them on an agent sheet (`_candidates`) for the
+  person, not in `Measure`. `Agglomeration` and `UWWTP` then list only the objects of measures.
 * Map the source's terms to code list values by their definitions. When no value fits, leave the
   field empty and say why; do not add a code.
 * Record where each value came from (a page, a document, a table of the source) in a working file
   next to the tables, not in the reported fields, unless a field asks for a reference.
-* Keep the codes of objects that already exist: the `euUWWTPCode` and `euAgglomerationCode` of the
-  spatial points dataflow are used by Article 23.
+* Use the codes of the spatial points dataflow. In Article 23, `euUWWTPCode` and
+  `euAgglomerationCode` hold the `thematicIdIdentifier` of a plant or agglomeration in the spatial
+  points tables. A code from another source, such as a national register, may differ: a suffix, a
+  separator, another numbering. Check each code with `validate.py --spatial`. Until the Member State
+  has delivered its spatial points, check against the latest `spatialpoints-prefill-*` release
+  (<https://github.com/eeadata/WISE.UWWTD.Documentation/releases>): write the country's
+  `thematicIdIdentifier` values of `agglomerations.parquet` and `uwwtps.parquet` to
+  `Agglomeration.csv` and `UWWTP.csv` of a folder, which is enough for `--spatial`. A conversion
+  that turns the source's code into a spatial points code (for example, the country code added in
+  front of a national number, and a character the identifier rules forbid replaced) may be used
+  where its result is in the spatial points tables; say so in `_review`. Otherwise leave the
+  field empty and give the source's code in an agent column.
 * Every measure needs a row in `MeasureFinancing` (check RF04). When the source gives no
   financing, add one row with `fundingSource` and `fundingStatus` = `notIdentified`, and leave the
-  amounts and `costStatus` empty.
+  amounts and the measure's `costStatus` empty. The tables then fail check R18 (an amount above 0)
+  and `costStatus` (Required): a cost cannot be reported as unknown
+  ([ReportingInvestments](docs/rUWWTD2024/Article23/ReportingInvestments.md)). Do not estimate it:
+  list these fields for the person who reports, who gives an estimate with `costStatus` =
+  `estimated`.
 * Check the tables before packing them:
   `python reference/schema/validate.py <dataflow> <input> --country XX`, with
   `--spatial <spatial-input>` for Article 23. It finds missing Required values, wrong types,
-  unknown codes, repeated keys and broken links between tables. It does not check the conditions
+  unknown codes, repeated keys, broken links between tables, codes not in the spatial points
+  tables, and tables with the wrong number of rows (one row of `MSSummary`, `SelfAssessment` and
+  `dcMetadata`). It does not check the conditions
   ("Required if ..."): it lists the Conditional fields that have a value, to read against the
   `condition` column. Fix the errors in the source mapping, not by inventing values.
 * Pack them with `package.py`, and hand the zips and `manifest.json` to the person who reports.
+  A table without rows is left out of the zips and listed in `manifest.json`.
 
 ### The standard workflow: a review workbook
 
@@ -181,10 +213,11 @@ Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xls
   and the empty Required fields on the `ReadMe` sheet.
 * **Check the round trip:** read the workbook back as in step 3 and compare the CSV files with
   the tables it was made from. They must be the same.
-* **Tools:** an xlsx file is XML in a zip, so the standard library can write and read it when no
-  spreadsheet package is installed. Write values as inline strings with a text number format.
-  A workbook saved again by Excel holds shared strings, and may hold numbers and dates as
-  numbers: the reader of step 3 must handle both.
+* **Tools:** `python reference/schema/review.py write <rows.json> <workbook.xlsx> --csv <dir>`
+  writes the workbook in this layout from a JSON file of the rows, their ratings, the agent columns
+  and the sources (its help gives the layout), and the tables as CSV for `validate.py`; run it again
+  with `--validation <report.json>`, the `--json` report of `validate.py`, to list the errors on
+  `ReadMe`. `review.py read` is step 3. Both use the standard library only.
 
 #### Step 2: what the person may change
 
@@ -200,8 +233,9 @@ Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xls
 * Drop the columns whose header starts with `_`. The remaining headers must be the table's
   fields; a missing, renamed or unknown column is reported to the person, not guessed.
 * Drop empty rows. Convert what Excel may have changed back to the CSV rules: a date stored as a
-  serial number to `yyyy-mm-dd`, a number in scientific notation to plain digits, a code that lost
-  leading zeros.
+  serial number to `yyyy-mm-dd`, a number in scientific notation to plain digits.
+* `python reference/schema/review.py read <workbook.xlsx> <dataflow> <dir>` does these steps. It
+  reads workbooks saved by Excel as well.
 * Write one CSV per table to a folder next to the workbook, run `validate.py` on it, and report
   the errors to the person. Do not fix them by changing values; the person decides.
 * When the person accepts the result, pack the folder with `package.py` and hand over the zips and
@@ -214,7 +248,9 @@ on them. Check it on the portal, and correct this section, before relying on it:
 
 * the field delimiter the portal's import expects for these dataflows (the files above use commas);
 * the separator Reportnet 3 expects between several values of one field;
-* that the portal imports a zip of all the tables of a dataset at once.
+* that the portal imports a zip of all the tables of a dataset at once;
+* what an import does to the tables of a dataset that are not in the zip, and to a table given
+  with its header only (`package.py` leaves such a table out).
 
 ## Writing
 

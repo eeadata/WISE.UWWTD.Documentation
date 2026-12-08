@@ -21,11 +21,14 @@ Errors, which the portal would refuse or its validation would report:
   spatial points tables given;
 * a row breaking a rule of the quality checks that only uses the fields of the row: R18, an
   amount above 0 in at least one of the two expenditure fields of MeasureFinancing;
-* a measure without a row in MeasureFinancing (check RF04).
+* a measure without a row in MeasureFinancing (check RF04);
+* a table with another number of rows than its page says: one row of MSSummary, SelfAssessment and
+  dcMetadata, at least one row of Contact. A table given with only its header counts as no rows.
 
 Warnings: a column renamed for its case, a link or check that cannot be done because its table is
 not given, a value in an Attachment field (files are added on the portal, not in the CSV), the same
-value twice in one field.
+value twice in one field, a table of fixed rows that is not given, and a Derogation table without
+the three rows of the first programme.
 
 Not checked: the other conditions ("Required if ..."), and the ISO 639-2 and ZoneType vocabularies
 beyond the form of their codes. The report lists the conditional fields with a value to look at.
@@ -61,6 +64,14 @@ MORE_THAN_ZERO = [('Article23', 'MeasureFinancing', 'R18',
                    ('totalCapitalExpenditure1stCycle', 'totalCapitalExpenditureAfter1stCycle'))]
 # Rules between two tables: (dataflow, check, table, key, table that has at least one row per key)
 AT_LEAST_ONE_ROW = [('Article23', 'RF04', 'Measure', 'measureCode', 'MeasureFinancing')]
+# Number of rows of a table, from the "Rows" line of its page:
+# (dataflow, table, at least, at most or None, what the page says, error or warning)
+ROW_COUNTS = [('Article23', 'MSSummary', 1, 1, 'one row per Member State', 'error'),
+              ('Article23', 'SelfAssessment', 1, 1, 'one row per Member State', 'error'),
+              ('Article23', 'dcMetadata', 1, 1, 'one record per delivery', 'error'),
+              ('Article23', 'Contact', 1, None, 'a Required table', 'error'),
+              ('Article23', 'Derogation', 3, 3, 'three rows in the first programme, one per provision',
+               'warning')]
 # Article23 fields that hold the code of a spatial points object: (table or '*', field): table
 # The UWWTP and Agglomeration tables of Article 23 have these codes as their key, but the other
 # fields of the same name refer to the spatial points, not to those tables.
@@ -235,6 +246,19 @@ def validate(dataflow, source, args):
                 problems.error(f"{table} row {rec['_row']}",
                                f'{rec[key]!r} has no row in {other} (check {rule})')
 
+    # Number of rows
+    for flow, table, least, most, why, level in ROW_COUNTS:
+        if flow != dataflow:
+            continue
+        if table not in data:
+            problems.warn(table, f'not given: {why}')
+            continue
+        n = len(data[table])
+        if n < least or (most is not None and n > most):
+            want = f'{least}' if least == most else f'at least {least}' if most is None else f'{least} to {most}'
+            (problems.error if level == 'error' else problems.warn)(
+                table, f'{n} row{"" if n == 1 else "s"}; {want} expected ({why})')
+
     # Keys
     keys = {}
     for table, records in data.items():
@@ -382,6 +406,8 @@ def check():
             rows[0]['article3Compliance2000andAbove'] = '110'         # above 100
         if t == 'Contact':
             rows[0]['email'] = 'nobody'                   # not an e-mail address
+        if t == 'dcMetadata':
+            rows.append(dict(rows[0]))                    # one record per delivery
         if t == 'Derogation':
             rows[0]['reasonReference'] = 'XX0009'         # no such reference
         if t == 'UWWTP':
@@ -394,6 +420,7 @@ def check():
                 "Measure row 3: 'XX0001' has no row in MeasureFinancing (check RF04)",
                 "SelfAssessment.article3Compliance2000andAbove: '110': not a number from 0 to 100",
                 "Contact.email: 'nobody': not an e-mail address",
+                'dcMetadata: 2 rows; 1 expected',
                 "Derogation.reasonReference: 'XX0009' is not a referenceCode",
                 "UWWTP.euUWWTPCode: 'FR0001': does not start with XX"]
     with tempfile.TemporaryDirectory() as tmp:

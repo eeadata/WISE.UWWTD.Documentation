@@ -27,6 +27,7 @@ The values of the code lists that fields use are in [reference/codelist](../code
 | `template.py` | Makes an empty template database of a dataflow from these files (see below) |
 | `validate.py` | Checks filled tables against these files and the code lists (see below) |
 | `package.py` | Packs filled tables into zip files ready to upload on the Reportnet 3 portal (see below) |
+| `review.py` | Writes and reads the review workbook of the workflow in `AGENTS.md` (see below) |
 
 Tables:
 
@@ -162,11 +163,16 @@ field and rows:
   point); a code not in its code list, for each value of a field with several values; two rows with
   the same key; a `measureCode`, `documentCode` or `referenceCode` that is not the key of a row of
   its table; with `--spatial`, a treatment plant or agglomeration code of Article 23 that is not in
-  the spatial points tables given; with `--country`, an identifier of another country; a
+  the spatial points tables given (a `thematicIdIdentifier` column in `Agglomeration.csv` and
+  `UWWTP.csv` is enough); with `--country`, an identifier of another country; a
   MeasureFinancing row without an amount above 0 in either expenditure field (check R18); a measure
-  without a row in MeasureFinancing (check RF04);
+  without a row in MeasureFinancing (check RF04); a table with another number of rows than its page
+  says: one row of MSSummary, SelfAssessment and dcMetadata, at least one of Contact (a file with
+  only its header counts as no rows);
 * warnings: a column renamed for its case, a link or check that cannot be done because its table is
-  not given, a value in an `Attachment` field (files are added on the portal), a value given twice;
+  not given, a value in an `Attachment` field (files are added on the portal), a value given twice,
+  a table of fixed rows that is not given, a Derogation table without the three rows of the first
+  programme;
 * the Conditional fields that have a value, to check by hand: the conditions are text and are not
   checked, nor are the ISO 639-2 and ZoneType vocabularies beyond the form of their codes.
 
@@ -186,7 +192,9 @@ python reference/schema/package.py SpatialPoints <input> <out-dir> --srid 4258
 database with its tables filled. `<out-dir>` receives:
 
 * one zip per Reportnet 3 dataset that has a filled table: `Article23_DescriptiveDataset.zip`,
-  `Article23_DocumentsDataset.zip`, `Article23_PrivateDataset.zip`, `SpatialPoints.zip`;
+  `Article23_DocumentsDataset.zip`, `Article23_PrivateDataset.zip`, `SpatialPoints.zip`. A table
+  without rows, such as a CSV file with only its header, is left out and listed in the manifest
+  under `tablesNotIncluded`;
 * `manifest.json`: the tables and rows packed, the version of the specification, the warnings, and
   what is left to check.
 
@@ -201,6 +209,26 @@ that carries none. `--delimiter` and `--multi-separator` change the separators.
 On an error it writes nothing and exits with status 1. It does not check code values, keys or
 conditions: run `validate.py` first; the portal's validation checks the conditions.
 `package.py --check`, run by the workflow, packs every table and reads the zips back.
+
+## Review workbook
+
+```sh
+python reference/schema/review.py write <rows.json> <workbook.xlsx> --csv <dir> \
+  --validation <report.json>
+python reference/schema/review.py read <workbook.xlsx> Article23 <dir>
+```
+
+`review.py` makes and reads the Excel workbook in which the person who reports checks the tables
+an agent has filled (`AGENTS.md`, "The standard workflow: a review workbook"). `write` takes a JSON
+file with the rows, the agent's rating of each row, its extra columns and the sources of the
+values, and writes the workbook in the layout `AGENTS.md` describes; `--csv` also writes the tables
+as CSV, for `validate.py`, and `--validation` lists the `--json` report of `validate.py` on the
+`ReadMe` sheet. The layout of the JSON file is in the script's help. `read` turns the reviewed
+workbook back into one CSV per table, the input of `validate.py` and `package.py`. It drops the
+columns starting with `_`, reports a header that is not a field, and undoes what Excel may have
+changed: a date stored as a serial number, a number in scientific notation.
+`review.py --check`, run by the workflow, writes a workbook with a row of every table, reads it
+back and compares, and reads a sheet as Excel saves it.
 
 ## Adding a table
 

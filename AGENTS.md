@@ -24,6 +24,7 @@ to it. Its paths are relative to the repository,
 | `reference/versions.csv` | The version of each dataflow specification. See [reference/README.md](reference/README.md) |
 | `docs/` | The documentation (Sphinx, MyST Markdown). `docs/rUWWTD2024/` for the rUWWTD |
 | `docs/_ext/` | Sphinx extensions that render the field tables and code lists from `reference/` |
+| `agents/` | Fill guides: how to fill the tables of a dataflow from a source, field by field. See [agents/Article23.md](agents/Article23.md) |
 | `explorer/` | The data explorer (Observable Framework). See its [README](explorer/README.md) |
 | `temp/`, `prefill/` | Ignored by git. Working files, and any Member State data |
 
@@ -69,6 +70,11 @@ An agent can turn data from a source, such as a national website, a report or a 
 files ready to upload. It prepares the files only. A person uploads them on the Reportnet 3 portal
 (<https://reportnet.europa.eu>), checks the result of the portal's validation, and releases the
 data. Do not upload through the Reportnet 3 API.
+
+**For Article 23, also follow the fill guide, [agents/Article23.md](agents/Article23.md), and its
+rules per field, [agents/Article23-fill.csv](agents/Article23-fill.csv).** They settle what this
+section leaves open (what one measure is, the codes, the order of the rows, the ratings, the agent
+columns, the sources), so that agents given the same source produce the same workbook.
 
 ### The structure of the files
 
@@ -233,6 +239,10 @@ Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xls
   and the sources (its help gives the layout), and the tables as CSV for `validate.py`; run it again
   with `--validation <report.json>`, the `--json` report of `validate.py`, to list the errors on
   `ReadMe`. `review.py read` is step 3. Both use the standard library only.
+* **Lint the workbook** before handing it over:
+  `python reference/schema/review.py lint <workbook.xlsx> <dataflow> --country XX`. It checks this
+  layout and, where the dataflow has a fill guide in `agents/`, the rules of that guide. Fix its
+  errors in the rows, and say on `ReadMe` what remains.
 
 #### Step 2: what the person may change
 

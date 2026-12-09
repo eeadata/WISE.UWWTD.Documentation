@@ -2,6 +2,7 @@
 
     python reference/schema/review.py write <rows.json> <workbook.xlsx> [--csv DIR] [--validation FILE]
     python reference/schema/review.py read <workbook.xlsx> <dataflow> <out-dir>
+    python reference/schema/review.py lint <workbook.xlsx> <dataflow> [--country XX] [--json FILE]
     python reference/schema/review.py --check
 
 write (step 1) makes the workbook from <rows.json>:
@@ -39,8 +40,16 @@ digits, and writes one CSV per table to <out-dir>, and those of the <Table>Spati
 then the table is not written and the exit status is 1. It reads workbooks saved by Excel (shared
 strings, numbers) as well as those written here.
 
+lint checks a review workbook against the layout of AGENTS.md: the sheets and their order, the
+headers, a rating in _review on every row with values, and that the Sources sheet points to cells
+that exist. Where the dataflow has a fill guide (agents/<dataflow>.md and agents/<dataflow>-fill.csv),
+it also checks its rules: every value of a source field has a Sources row, person fields are empty,
+the agent columns are those of the guide, and, for Article23, the rows, codes and order of the
+guide. Exit status 1 if there is an error.
+
 --check writes a workbook with one row of every table, reads it back and compares, and reads a
-sheet as Excel would save it.
+sheet as Excel would save it. It checks that agents/Article23-fill.csv has a rule for every field,
+and lints a small conforming workbook and a broken one.
 
 Standard library only.
 """
@@ -466,6 +475,255 @@ def read_back(xlsx, dataflow, out_dir):
     return problems, notes
 
 
+# --- Lint -----------------------------------------------------------------------------------------
+
+FILL = REPO / 'agents'
+RATING = re.compile(r'(Good|Check|Weak) - \S.*', re.S)
+FILL_KINDS = ('source', 'agent', 'derived', 'person', 'column')
+DEROGATION_ROWS = ['article3_2', 'article6_3', 'article7_4']
+ONE_ROW = ('MSSummary', 'SelfAssessment', 'dcMetadata')
+
+
+def fill_rules(flow):
+    """{(table, field): rule} of agents/<flow>-fill.csv, or None if the dataflow has no fill guide."""
+    path = FILL / f'{flow}-fill.csv'
+    return {(r['table'], r['field']): r for r in read(path)} if path.exists() else None
+
+
+def check_fill_rules(flow):
+    """The problems of agents/<flow>-fill.csv: every field of every table once, the columns known."""
+    rules, problems = fill_rules(flow), []
+    seen = [(r['table'], r['field']) for r in read(FILL / f'{flow}-fill.csv')]
+    problems += [f'{t}.{f}: given twice' for t, f in sorted({k for k in seen if seen.count(k) > 1})]
+    sheets = {t: (flow, t) for t in tables_of(flow)}
+    if flow == 'Article23':
+        sheets.update({t + SPATIAL: ('SpatialPoints', t) for t in tables_of('SpatialPoints')})
+    for t in tables_of(flow):
+        for f in fields_of(flow, t):
+            r = rules.get((t, f['notation']))
+            if not r:
+                problems.append(f"{t}.{f['notation']}: no rule")
+            elif r['fill'] not in FILL_KINDS[:4]:
+                problems.append(f"{t}.{f['notation']}: fill {r['fill']!r} is not one of {FILL_KINDS[:4]}")
+            elif r['default'] and r['default'] not in (codes(f['type']) or [r['default']]):
+                problems.append(f"{t}.{f['notation']}: default {r['default']!r} is not a code of {f['type']}")
+    for (t, f), r in rules.items():
+        if t not in sheets:
+            problems.append(f'{t}: not a sheet of the {flow} workbook')
+        elif f.startswith('_'):
+            names = [x['notation'] for x in fields_of(*sheets[t])]
+            if r['fill'] != 'column' or r['default'] not in names:
+                problems.append(f'{t}.{f}: an agent column needs fill column and the field it follows')
+        elif f not in [x['notation'] for x in fields_of(*sheets[t])]:
+            problems.append(f'{t}.{f}: not a field of the table')
+    return problems
+
+
+def cell_text(v):
+    return v[1] if isinstance(v, tuple) else str(v).strip()
+
+
+def lint(xlsx, flow, country=None):
+    """Check a review workbook against AGENTS.md and agents/<flow>.md; return (errors, warnings)."""
+    errors, warnings = [], []
+    book = read_workbook(xlsx)
+    order = list(book)
+    tables = tables_of(flow)
+    spatial = [t + SPATIAL for t in tables_of('SpatialPoints')] if flow == 'Article23' else []
+    rules = fill_rules(flow)
+    cc = re.escape(country) if country else '[A-Z]{2}'
+
+    # Sheets
+    if not order or order[0] != 'ReadMe':
+        errors.append('ReadMe is not the first sheet')
+    if 'Sources' not in book:
+        errors.append('sheet Sources missing')
+    elif any(not n.startswith('_') for n in order[order.index('Sources') + 1:]):
+        errors.append('Sources is not the last sheet, but for sheets starting with _')
+    errors += [f'sheet {t} missing' for t in tables if t not in book]
+    if [n for n in order if n in tables] != [t for t in tables if t in book]:
+        errors.append('the table sheets are not in the order of datasets.csv')
+    errors += [f'sheet {n}: not a table of {flow}, and its name does not start with _' for n in order
+               if n not in tables + spatial + ['ReadMe', 'Sources'] and not n.startswith('_')]
+    if rules and 'ReadMe' in book:
+        heads = {cell_text(r[0]) for r in book['ReadMe'] if r}
+        warnings += [f'ReadMe: no line {h}' for h in ('Source', 'Guide', 'Candidates', 'Lint') if h not in heads]
+
+    # Table sheets: headers, ratings, agent columns; the rows as {header: value}
+    data = {}
+    for s in [n for n in order if n in tables + spatial]:
+        flow_t, t = (flow, s) if s in tables else ('SpatialPoints', s[:-len(SPATIAL)])
+        names = [f['notation'] for f in fields_of(flow_t, t)]
+        grid = book[s]
+        head = [cell_text(h) for h in (grid[0] if grid else [])]
+        if not head or head[0] != '_review':
+            errors.append(f'{s}: the first column is not _review')
+        if [h for h in head if h and not h.startswith('_')] != names:
+            errors.append(f'{s}: the headers are not the fields of the table, in order')
+            continue
+        last = None
+        for h in head:
+            if not h.startswith('_'):
+                last = h
+            elif h != '_review' and rules is not None:
+                r = rules.get((s, h))
+                if not r:
+                    warnings.append(f'{s}: agent column {h} is not in agents/{flow}-fill.csv')
+                elif r['default'] != last:
+                    warnings.append(f"{s}: agent column {h} is not after {r['default']}")
+        rows = []
+        for i, vals in enumerate(grid[1:], 2):
+            rec = {h: cell_text(vals[c]) if c < len(vals) else '' for c, h in enumerate(head) if h}
+            if not any(rec.values()):
+                continue
+            if any(rec[n] for n in names) and not RATING.fullmatch(rec.get('_review', '')):
+                errors.append(f"{s} row {i}: _review is not 'Good|Check|Weak - reasons'")
+            rows.append((i, rec))
+        data[s] = rows
+
+    # Sources
+    cited = set()
+    if 'Sources' in book:
+        grid = book['Sources']
+        if not grid or [cell_text(h) for h in grid[0][:6]] != ['sheet', 'row', 'field', 'source', 'quote', 'note']:
+            errors.append('Sources: the headers are not sheet, row, field, source, quote, note')
+        else:
+            for i, vals in enumerate(grid[1:], 2):
+                v = [cell_text(x) for x in vals] + [''] * 6
+                if not any(v):
+                    continue
+                s, r, f = v[0], v[1], v[2]
+                rows = dict(data.get(s, []))
+                if s not in data or not r.isdigit() or int(r) not in rows or f not in rows[int(r)]:
+                    errors.append(f'Sources row {i}: no cell {s} row {r} {f}')
+                if not v[3]:
+                    errors.append(f'Sources row {i}: no source')
+                if not v[4]:
+                    warnings.append(f'Sources row {i}: no quote')
+                cited.add((s, r, f))
+
+    # The fill rules
+    if rules:
+        for s in tables:
+            for i, rec in data.get(s, []):
+                for f in [f['notation'] for f in fields_of(flow, s)]:
+                    v, r = rec.get(f, ''), rules.get((s, f), {})
+                    if not v:
+                        continue
+                    if r.get('fill') == 'person':
+                        errors.append(f'{s} row {i}: {f} is left to the person who reports')
+                    elif r.get('fill') == 'source' and v != r['default'] and (s, str(i), f) not in cited:
+                        errors.append(f'{s} row {i}: {f} has no Sources row')
+    if rules and flow == 'Article23':
+        lint_article23(data, cc, errors, warnings)
+    return errors, warnings
+
+
+def lint_article23(data, cc, errors, warnings):
+    """The rules of agents/Article23.md on rows, codes and order."""
+    def rows(t):
+        return [rec for _, rec in data.get(t, [])]
+
+    def split(v):
+        return [x.strip() for x in v.split(',') if x.strip()]
+
+    for t in ONE_ROW:
+        if t in data and len(rows(t)) != 1:
+            errors.append(f'{t}: {len(rows(t))} rows, not one')
+    if 'Derogation' in data and [r['derogationType'] for r in rows('Derogation')] != DEROGATION_ROWS:
+        errors.append(f'Derogation: the rows are not {", ".join(DEROGATION_ROWS)}, in that order')
+
+    # Measures: codes, coverage, order
+    types = codes('UWWTDMeasureType')
+    measures = data.get('Measure', [])
+    numbered = []
+    for i, r in measures:
+        code = r['measureCode']
+        if not re.fullmatch(cc + r'M-[A-Z0-9]+([_-][A-Z0-9]+)*', code):
+            errors.append(f'Measure row {i}: measureCode {code!r} is not <CC>M-<id>')
+        m = re.fullmatch(cc + r'M-(\d{4})', code)
+        if m:
+            numbered.append(int(m.group(1)))
+        cover = 'listedObjects' if r['euAgglomerationCode'] else 'national'
+        if r['geographicalCoverage'] != cover:
+            errors.append(f'Measure row {i}: geographicalCoverage should be {cover}')
+        if r.get('_rule') and r['_review'].startswith('Good'):
+            warnings.append(f'Measure row {i}: a candidate measure rated Good')
+        mt = split(r['uwwtdMeasureType'])
+        if mt != sorted(mt, key=lambda x: types.index(x) if x in types else len(types)):
+            warnings.append(f'Measure row {i}: uwwtdMeasureType not in the order of its code list')
+        for f in ('euUWWTPCode', 'euAgglomerationCode'):
+            if split(r[f]) != sorted(split(r[f])):
+                warnings.append(f'Measure row {i}: {f} not sorted')
+    if numbered and numbered != list(range(1, len(numbered) + 1)):
+        warnings.append('Measure: the <NNNN> codes are not numbered from 0001 in the order of the sheet')
+
+    def key(r):
+        mt = split(r['uwwtdMeasureType'])
+        first = lambda f: (split(r[f]) or ['￿'])[0]  # noqa: E731 - empty last
+        return (r['geographicalCoverage'] != 'national',
+                types.index(mt[0]) if mt and mt[0] in types else len(types),
+                first('euUWWTPCode'), first('euAgglomerationCode'), r['measureName'])
+    recs = [r for _, r in measures]
+    if recs != sorted(recs, key=key):
+        warnings.append('Measure: the rows are not in the order of agents/Article23.md')
+
+    # UWWTP and Agglomeration: the objects of the measures
+    for t, f in (('UWWTP', 'euUWWTPCode'), ('Agglomeration', 'euAgglomerationCode')):
+        if t not in data:
+            continue
+        named = {c for r in recs for c in split(r[f])}
+        have = [r[f] for r in rows(t)]
+        if set(have) - named:
+            warnings.append(f'{t}: rows for objects no measure names: {sorted(set(have) - named)[:5]}')
+        if named - set(have):
+            warnings.append(f'{t}: objects of measures without a row: {sorted(named - set(have))[:5]}')
+        if have != sorted(have):
+            warnings.append(f'{t}: rows not sorted by code')
+
+    # References and documents: codes and the order of first citation
+    citations = []
+    for s in tables_of('Article23'):
+        if s == 'Reference':
+            break
+        ref_fields = [f['notation'] for f in fields_of('Article23', s) if f['type'] == 'referenceCode']
+        for r in rows(s):
+            citations += [c for f in ref_fields for c in split(r.get(f, ''))]
+    citations = list(dict.fromkeys(citations))
+    refs = rows('Reference')
+    for code, kind, field in [(r['referenceCode'], 'R', 'referenceCode') for r in refs] + \
+                             [(r['documentCode'], 'D', 'documentCode') for r in rows('Document')]:
+        if not re.fullmatch(cc + kind + r'-\d{3}', code):
+            errors.append(f'{field} {code!r} is not <CC>{kind}-<NNN>')
+    uncited = [r['referenceCode'] for r in refs if r['referenceCode'] not in citations]
+    if uncited:
+        warnings.append(f'Reference: not cited by any field: {uncited[:5]}')
+    want = [f'{c[:2]}R-{n:03d}' for n, c in enumerate(citations, 1)]
+    if citations and citations != want:
+        warnings.append('Reference: the codes are not numbered in the order of first citation')
+    if [r['referenceCode'] for r in refs] != sorted(r['referenceCode'] for r in refs):
+        warnings.append('Reference: rows not sorted by code')
+    docs = list(dict.fromkeys(r['documentCode'] for r in sorted(refs, key=lambda r: r['referenceCode'])))
+    docs += [r['documentCode'] for r in rows('Document') if r['documentCode'] not in docs]
+    if docs and docs != [f'{c[:2]}D-{n:03d}' for n, c in enumerate(docs, 1)]:
+        warnings.append('Document: the codes are not numbered in the order of first citation by Reference')
+    have = [r['documentCode'] for r in rows('Document')]
+    if have != sorted(have):
+        warnings.append('Document: rows not sorted by code')
+
+
+def report(messages, label, limit=20):
+    """Print the messages, at most <limit> of each kind."""
+    kinds = {}
+    for m in messages:
+        kinds.setdefault(re.sub(r"'[^']*'|\[[^]]*\]| row \d+", '', m), []).append(m)
+    for ms in kinds.values():
+        for m in ms[:limit]:
+            print(f'{label}: {m}')
+        if len(ms) > limit:
+            print(f'{label}: ... and {len(ms) - limit} more of this kind')
+
+
 # --- Self-check -----------------------------------------------------------------------------------
 
 def check():
@@ -535,6 +793,80 @@ def check():
             problems, _ = read_back(tmp / 'renamed.xlsx', 'Article23', tmp / 'renamed')
         assert any('MSSummary' in p and 'riskAssessment' in p for p in problems), problems
         print('Article23: a sheet saved by Excel is read; a renamed header is reported')
+        check_lint(tmp)
+
+
+def lint_sample():
+    """A small Article23 delivery of country XX that follows agents/Article23.md."""
+    t = {
+        'MSSummary': [{'programmeObligation': 'yes', 'programmeReference': 'XXR-001',
+                       'riskAssessment': 'no', 'producerResponsibilityEstimateBasedOn': 'notAvailable'}],
+        'SelfAssessment': [{}],
+        'Derogation': [{'derogationType': d} for d in DEROGATION_ROWS],
+        'Measure': [{'measureCode': 'XXM-0001', 'measureName': 'Register of individual systems',
+                     'measureNameLanguage': 'eng', 'uwwtdMeasureType': 'individualSystemsArticle4',
+                     'geographicalCoverage': 'national', 'implementationStatus': 'planned',
+                     'implementationPeriod': '[,2030]'},
+                    {'measureCode': 'XXM-0002', 'measureName': 'Town A: phosphorus removal',
+                     'measureNameLanguage': 'eng', 'measureReference': 'XXR-002',
+                     'uwwtdMeasureType': 'upgradeTertiaryPhosphorus', 'geographicalCoverage': 'listedObjects',
+                     'euUWWTPCode': 'XX1', 'euAgglomerationCode': 'XXA1', 'implementationStatus': 'planned',
+                     'implementationPeriod': '[,2039]'}],
+        'MeasureFinancing': [{'measureCode': c, 'fundingSource': 'notIdentified', 'fundingStatus': 'notIdentified'}
+                             for c in ('XXM-0001', 'XXM-0002')],
+        'UWWTP': [{'euUWWTPCode': 'XX1', 'expectedLoad': '12000'}],
+        'Agglomeration': [{'euAgglomerationCode': 'XXA1', 'expectedLoad': '11000'}],
+        'dcMetadata': [{'title': 'National implementation programme', 'language': 'eng'}],
+        'Reference': [{'referenceCode': 'XXR-001', 'documentCode': 'XXD-001'},
+                      {'referenceCode': 'XXR-002', 'documentCode': 'XXD-001', 'bookmark': 'Chapter 3'}],
+        'Document': [{'documentCode': 'XXD-001', 'documentName': 'Programme (draft)',
+                      'hyperlink': 'https://example.org/nip.pdf'},
+                     {'documentCode': 'XXD-002', 'documentName': 'Annex', 'hyperlink': 'https://example.org/a.pdf'}],
+    }
+    rules = fill_rules('Article23')
+    data = {'dataflow': 'Article23', 'country': 'XX', 'tables': {}, 'sources': [],
+            'readme': [['Source', 'https://example.org'], ['Guide', 'agents/Article23.md'],
+                       ['Candidates', 'XXM-0002'], ['Lint', 'no errors']],
+            'extra_after': {'Measure': {'_rule': 'measureReference', '_uwwtpName': 'euUWWTPCode'}}}
+    for table, rows in t.items():
+        data['tables'][table] = []
+        for i, fields in enumerate(rows, 2):
+            row = {'fields': fields, 'review': 'Check - test'}
+            if table == 'Measure' and fields.get('euUWWTPCode'):
+                row['extra'] = {'_rule': 'P removal at 10 000 p.e. and more by 2039', '_uwwtpName': 'Town A'}
+            data['tables'][table].append(row)
+            data['sources'] += [{'sheet': table, 'row': i, 'field': f, 'source': 'https://example.org',
+                                 'quote': v} for f, v in fields.items()
+                                if v and rules[(table, f)]['fill'] == 'source' and v != rules[(table, f)]['default']]
+    return data
+
+
+def check_lint(tmp):
+    problems = check_fill_rules('Article23')
+    if problems:
+        raise SystemExit('agents/Article23-fill.csv: ' + '; '.join(problems))
+    data = lint_sample()
+    write(data, tmp / 'lint.xlsx')
+    errors, warnings = lint(tmp / 'lint.xlsx', 'Article23', 'XX')
+    if errors or warnings:
+        raise SystemExit('lint of a conforming workbook: ' + '; '.join(errors + warnings))
+    bad = json.loads(json.dumps(data))
+    m = bad['tables']['Measure']
+    m[0]['fields']['measureCode'] = 'XXMEASURE7'
+    m[1]['review'] = 'Good - all from the source'
+    m[1]['extra']['_foo'] = 'x'
+    bad['tables']['Derogation'].pop()
+    bad['tables']['dcMetadata'][0]['fields']['license'] = 'x'
+    bad['sources'] = [s for s in bad['sources'] if (s['sheet'], s['field']) != ('UWWTP', 'expectedLoad')]
+    write(bad, tmp / 'bad.xlsx')
+    errors, warnings = lint(tmp / 'bad.xlsx', 'Article23', 'XX')
+    expect = [(errors, "measureCode 'XXMEASURE7'"), (errors, 'Derogation: the rows'), (errors, 'license is left'),
+              (errors, 'UWWTP row 2: expectedLoad has no Sources'), (warnings, 'candidate measure rated Good'),
+              (warnings, 'agent column _foo')]
+    missed = [s for got, s in expect if not any(s in m for m in got)]
+    if missed:
+        raise SystemExit(f'lint did not report: {missed}; it gave {errors + warnings}')
+    print('Article23: the fill rules cover every field; lint passes a conforming workbook and reports a broken one')
 
 
 def main():
@@ -556,6 +888,18 @@ def main():
         for p in problems:
             print('problem:', p, file=sys.stderr)
         return 1 if problems else 0
+    if len(a) >= 3 and a[0] == 'lint' and a[2] in ('Article23', 'SpatialPoints'):
+        opts = dict(zip(a[3::2], a[4::2]))
+        if set(opts) - {'--country', '--json'} or len(a[3:]) % 2:
+            raise SystemExit(__doc__)
+        errors, warnings = lint(a[1], a[2], opts.get('--country'))
+        report(errors, 'error')
+        report(warnings, 'warning')
+        print(f'{len(errors)} error(s), {len(warnings)} warning(s)')
+        if '--json' in opts:
+            Path(opts['--json']).write_text(json.dumps({'errors': errors, 'warnings': warnings}, indent=1,
+                                                       ensure_ascii=False), encoding='utf-8')
+        return 1 if errors else 0
     raise SystemExit(__doc__)
 
 

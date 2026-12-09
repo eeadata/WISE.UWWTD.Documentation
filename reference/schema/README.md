@@ -216,7 +216,7 @@ conditions: run `validate.py` first; the portal's validation checks the conditio
 python reference/schema/review.py write <rows.json> <workbook.xlsx> --csv <dir> \
   --validation <report.json>
 python reference/schema/review.py read <workbook.xlsx> Article23 <dir>
-python reference/schema/review.py lint <workbook.xlsx> Article23 --country XX
+python reference/schema/review.py lint <workbook.xlsx> Article23 --country XX --json <lint.json>
 ```
 
 `review.py` makes and reads the Excel workbook in which the person who reports checks the tables
@@ -234,7 +234,12 @@ not have yet. With `"spatial"` in the JSON file, `write` adds a sheet `<Table>Sp
 (`AgglomerationSpatial`, `UWWTPSpatial`) for each spatial points table given, after the Article 23
 tables, and `--csv` writes them to `<dir>/SpatialPoints/`. `read` writes those sheets to
 `<dir>/SpatialPoints/`, to be checked and packed as `SpatialPoints`.
-`lint` checks a workbook before it is handed over: the layout of `AGENTS.md` and, for a dataflow
+`ReadMe` has a fixed structure: `write` takes its sections (source, scope, candidates,
+assumptions, open questions) from the `readme` object of the JSON file and refuses the file when
+one is missing, and `--lint` lists the report of `lint` there.
+
+`lint` checks a workbook before it is handed over: the layout of `AGENTS.md`, the sections of
+`ReadMe` and, for a dataflow
 with a fill guide in `agents/` (`Article23`), the rules of that guide: a `Sources` row for every
 value from the source, the codes, the rows and their order, the agent columns.
 

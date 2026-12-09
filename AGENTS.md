@@ -196,8 +196,22 @@ Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xls
 
 #### Step 1: the layout of the review workbook
 
-* **A first sheet `ReadMe`:** the source, the date, the specification version
-  (`reference/versions.csv`), what the colours mean, what is left to fill in, and the three steps.
+* **A first sheet `ReadMe`,** in a fixed structure:
+  - the dataflow and country, the date, the specification version (`reference/versions.csv`) and
+    the guide followed, with the commit of the repository;
+  - `About this workbook`, with these sections, in this order, none empty:
+    - `Source`: what the agent was given, and when it read it;
+    - `Scope`: what the source covers and what it does not, such as "no costs or financing";
+    - `Candidates` (Article 23 only): whether candidate measures were made, from which rules, and
+      which may not be needed;
+    - `Assumptions`: the mappings and substitutions used throughout, such as a current load used
+      as the expected load;
+    - `Open questions`: what only the person who reports can decide;
+  - any further notes, then what the colours mean, the three steps, what is left to fill in, and
+    the results of `validate.py` and of the lint check.
+
+  Keep each section to a few lines: the detail of a row goes in `_review` and on `Sources`.
+  `review.py write` writes this structure from the `readme` sections of its JSON file.
 * **One sheet per table** of the dataflow, named exactly as the table in `datasets.csv`
   (`Measure`, `MeasureFinancing`). Include every table, even one with no rows, so the person sees
   what is expected.
@@ -237,12 +251,14 @@ Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xls
 * **Tools:** `python reference/schema/review.py write <rows.json> <workbook.xlsx> --csv <dir>`
   writes the workbook in this layout from a JSON file of the rows, their ratings, the agent columns
   and the sources (its help gives the layout), and the tables as CSV for `validate.py`; run it again
-  with `--validation <report.json>`, the `--json` report of `validate.py`, to list the errors on
-  `ReadMe`. `review.py read` is step 3. Both use the standard library only.
+  with `--validation <report.json>`, the `--json` report of `validate.py`, and `--lint
+  <lint.json>`, the `--json` report of the lint check, to list them on `ReadMe`. Write the
+  workbook with `review.py write` only. `review.py read` is step 3. Both use the standard library only.
 * **Lint the workbook** before handing it over:
-  `python reference/schema/review.py lint <workbook.xlsx> <dataflow> --country XX`. It checks this
-  layout and, where the dataflow has a fill guide in `agents/`, the rules of that guide. Fix its
-  errors in the rows, and say on `ReadMe` what remains.
+  `python reference/schema/review.py lint <workbook.xlsx> <dataflow> --country XX --json
+  <lint.json>`. It checks this layout, the sections of `ReadMe` and, where the dataflow has a fill
+  guide in `agents/`, the rules of that guide. Fix its errors in the rows, then write the workbook
+  again with `--lint <lint.json>`, so that `ReadMe` shows what remains.
 
 #### Step 2: what the person may change
 

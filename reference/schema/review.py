@@ -1,6 +1,7 @@
 """Write and read the review workbook of AGENTS.md ("The standard workflow: a review workbook").
 
     python reference/schema/review.py write <rows.json> <workbook.xlsx> [--csv DIR] [--validation FILE]
+                                            [--lint FILE]
     python reference/schema/review.py read <workbook.xlsx> <dataflow> <out-dir>
     python reference/schema/review.py lint <workbook.xlsx> <dataflow> [--country XX] [--json FILE]
     python reference/schema/review.py --check
@@ -8,7 +9,9 @@
 write (step 1) makes the workbook from <rows.json>:
 
     {"dataflow": "Article23", "country": "XX",
-     "readme": [["heading", "text"], ...],              # added to the ReadMe sheet
+     "readme": {"source": "...", "scope": "...", "candidates": "...",    # the fixed sections of
+                "assumptions": "...", "questions": "...",               # ReadMe; a value is a
+                "notes": [["heading", "text"], ...]},                   # text or a list of lines
      "tables": {"<Table>": [{"fields": {"<notation>": "<value>"},
                              "review": "Good|Check|Weak - why",
                              "extra": {"_name": "..."},          # agent columns, start with _
@@ -30,7 +33,16 @@ UWWTPSpatial) for each spatial points table given, after the Article23 tables, i
 the objects an Article 23 delivery refers to that the spatial points dataflow does not have yet.
 --csv also writes the tables as CSV (the fields only; a row without values is left out), the input
 of validate.py and package.py, and the <Table>Spatial sheets to <dir>/SpatialPoints/.
---validation lists the --json report of validate.py on ReadMe, one line per kind of message.
+--validation lists the --json report of validate.py on ReadMe, one line per kind of message, and
+--lint the --json report of lint.
+
+The ReadMe sheet has a fixed structure. review.py writes the dataflow, date, specification and
+guide; then "About this workbook", the sections of "readme" in this order, each required and not
+empty: Source (what the agent was given, and when it read it), Scope (what the source covers and
+does not), Candidates (Article23 only: whether candidate measures were made, from which rules,
+and which may not be needed), Assumptions (the mappings and substitutions used throughout) and
+Open questions (what only the person who reports can decide); then any "notes"; then the colours,
+the three steps, what is left to fill in, and the checks.
 
 read (step 3) reads the sheets named after the tables of <dataflow>, drops the columns whose
 header starts with _, checks that the other headers are the table's fields in order, drops empty
@@ -41,7 +53,7 @@ then the table is not written and the exit status is 1. It reads workbooks saved
 strings, numbers) as well as those written here.
 
 lint checks a review workbook against the layout of AGENTS.md: the sheets and their order, the
-headers, a rating in _review on every row with values, and that the Sources sheet points to cells
+sections of ReadMe, the headers, a rating in _review on every row with values, and that the Sources sheet points to cells
 that exist. Where the dataflow has a fill guide (agents/<dataflow>.md and agents/<dataflow>-fill.csv),
 it also checks its rules: every value of a source field has a Sources row, person fields are empty,
 the agent columns are those of the guide, and, for Article23, the rows, codes and order of the
@@ -230,7 +242,35 @@ def table_sheet(dataflow, table, rows, after, lists):
     return sheet_xml(grid, style_grid, widths, validations=validations), left
 
 
-def write(data, xlsx, csv_dir=None, validation=None):
+# The sections of ReadMe that the agent writes: (key of "readme", heading, dataflows or None for all)
+README_SECTIONS = [('source', 'Source', None), ('scope', 'Scope', None),
+                   ('candidates', 'Candidates', ('Article23',)), ('assumptions', 'Assumptions', None),
+                   ('questions', 'Open questions', None)]
+README_ABOUT = 'About this workbook'
+README_LINT = 'Checks (lint)'
+
+
+def readme_sections(flow):
+    return [(k, h) for k, h, flows in README_SECTIONS if flows is None or flow in flows]
+
+
+def guide_line(flow):
+    """The fill guide of the dataflow, or AGENTS.md, with the commit of the repository."""
+    import subprocess
+    guide = f'agents/{flow}.md' if (FILL / f'{flow}.md').exists() else 'AGENTS.md'
+    try:
+        commit = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], capture_output=True,
+                                text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit = ''
+    return guide + (f' at commit {commit}' if commit else '')
+
+
+def readme_text(v):
+    return '\n'.join(map(str, v)) if isinstance(v, list) else str(v)
+
+
+def write(data, xlsx, csv_dir=None, validation=None, lint_report=None):
     flow = data['dataflow']
     tables = tables_of(flow)
     unknown = set(data.get('tables', {})) - set(tables)
@@ -272,11 +312,25 @@ def write(data, xlsx, csv_dir=None, validation=None):
                             if any(r['fields'].get(n, '') for n in names))
 
     version = next((r for r in read(REPO / 'reference' / 'versions.csv') if r['dataflow'] == flow), {})
+    given = data.get('readme', {})
+    if not isinstance(given, dict):
+        raise SystemExit('"readme" is an object with the sections of ReadMe; see the help')
+    keys = [k for k, _ in readme_sections(flow)]
+    unknown = set(given) - set(keys) - {'notes'}
+    if unknown:
+        raise SystemExit(f'"readme": not sections of a {flow} workbook: {sorted(unknown)}')
+    missing = [k for k in keys if not readme_text(given.get(k, '')).strip()]
+    if missing:
+        raise SystemExit(f'"readme": sections missing or empty: {missing}')
     readme = [['Review workbook', f"{flow}, {data.get('country', '')}"],
               ['Made', datetime.date.today().isoformat()],
               ['Specification', f"{flow} {version.get('version', '')} ({version.get('status', '')}, "
                                 f"{version.get('date', '')})"],
-              ['', ''], ['What the colours mean', ''],
+              ['Guide', guide_line(flow)],
+              ['', ''], [README_ABOUT, '']]
+    readme += [[h, readme_text(given[k])] for k, h in readme_sections(flow)]
+    readme += [[str(h), readme_text(t)] for h, t in given.get('notes', [])]
+    readme += [['', ''], ['What the colours mean', ''],
               ['Yellow column _review', "The agent's rating of the row (Good, Check, Weak) and why."],
               ['Grey columns (_...)', 'Information for the review. Not reported; they may be deleted.'],
               ['Red cell', 'Required, or required by its condition, and not given by the source. Fill it in.'],
@@ -288,14 +342,19 @@ def write(data, xlsx, csv_dir=None, validation=None):
               ['3', 'The agent reads the reviewed workbook back, checks it and packs zip files for '
                     'Reportnet 3. A person uploads them on the portal.'],
               ['', '']]
-    readme += data.get('readme', [])
-    readme += [['', ''], ['Left to fill in', 'Table.field: number of rows with an empty Required, or '
+    readme += [['Left to fill in', 'Table.field: number of rows with an empty Required, or '
                                                'conditionally required, value']]
     readme += [[f'{t}.{n}', str(k)] for t, n, k in left] or [['', 'Nothing']]
     if validation:
         rep = json.loads(Path(validation).read_text(encoding='utf-8'))
         readme += [['', ''], ['Checks (validate.py)', f"{len(rep.get('errors', []))} error(s), "
                                                       f"{len(rep.get('warnings', []))} warning(s)"]]
+        readme += [['error', m] for m in grouped(rep.get('errors', []))]
+        readme += [['warning', m] for m in grouped(rep.get('warnings', []))]
+    if lint_report:
+        rep = json.loads(Path(lint_report).read_text(encoding='utf-8'))
+        readme += [['', ''], [README_LINT, f"{len(rep.get('errors', []))} error(s), "
+                                           f"{len(rep.get('warnings', []))} warning(s)"]]
         readme += [['error', m] for m in grouped(rep.get('errors', []))]
         readme += [['warning', m] for m in grouped(rep.get('warnings', []))]
     sheets.insert(0, ('ReadMe', sheet_xml(readme, [[BOLD, WRAP]] * len(readme), [28, 110],
@@ -545,9 +604,8 @@ def lint(xlsx, flow, country=None):
         errors.append('the table sheets are not in the order of datasets.csv')
     errors += [f'sheet {n}: not a table of {flow}, and its name does not start with _' for n in order
                if n not in tables + spatial + ['ReadMe', 'Sources'] and not n.startswith('_')]
-    if rules and 'ReadMe' in book:
-        heads = {cell_text(r[0]) for r in book['ReadMe'] if r}
-        warnings += [f'ReadMe: no line {h}' for h in ('Source', 'Guide', 'Candidates', 'Lint') if h not in heads]
+    if 'ReadMe' in book:
+        lint_readme(book['ReadMe'], flow, errors, warnings)
 
     # Table sheets: headers, ratings, agent columns; the rows as {header: value}
     data = {}
@@ -617,6 +675,28 @@ def lint(xlsx, flow, country=None):
     if rules and flow == 'Article23':
         lint_article23(data, cc, errors, warnings)
     return errors, warnings
+
+
+def lint_readme(grid, flow, errors, warnings):
+    """The fixed sections of ReadMe: present, in order, after README_ABOUT, and not empty."""
+    lines = [(cell_text(r[0]) if r else '', cell_text(r[1]) if len(r) > 1 else '') for r in grid]
+    heads = [h for h, _ in lines]
+    if 'Guide' not in heads:
+        errors.append('ReadMe: no line Guide')
+    if README_ABOUT not in heads:
+        errors.append(f'ReadMe: no heading {README_ABOUT}')
+        return
+    start = heads.index(README_ABOUT) + 1
+    want = [h for _, h in readme_sections(flow)]
+    for n, h in enumerate(want):
+        if h not in heads:
+            errors.append(f'ReadMe: no section {h}')
+        elif not lines[heads.index(h)][1].strip():
+            errors.append(f'ReadMe: section {h} is empty')
+    if all(h in heads for h in want) and heads[start:start + len(want)] != want:
+        errors.append(f'ReadMe: the sections after {README_ABOUT} are not {", ".join(want)}, in that order')
+    if README_LINT not in heads:
+        warnings.append(f'ReadMe: no line {README_LINT}; write the workbook again with --lint')
 
 
 def lint_article23(data, cc, errors, warnings):
@@ -732,7 +812,8 @@ def check():
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         for flow in ('Article23', 'SpatialPoints'):
-            data = {'dataflow': flow, 'country': 'XX', 'tables': {}}
+            data = {'dataflow': flow, 'country': 'XX', 'tables': {},
+                    'readme': {k: 'test' for k, _ in readme_sections(flow)}}
             for t in tables_of(flow):
                 fields = {f['notation']: sample(f, lists) for f in fields_of(flow, t)}
                 fields[next(iter(fields))] = ''          # an empty Required field: a red cell
@@ -825,8 +906,11 @@ def lint_sample():
     }
     rules = fill_rules('Article23')
     data = {'dataflow': 'Article23', 'country': 'XX', 'tables': {}, 'sources': [],
-            'readme': [['Source', 'https://example.org'], ['Guide', 'agents/Article23.md'],
-                       ['Candidates', 'XXM-0002'], ['Lint', 'no errors']],
+            'readme': {'source': 'https://example.org, read on 2026-01-01',
+                       'scope': ['Measures and plants.', 'No costs or financing.'],
+                       'candidates': 'XXM-0002, from the rule on phosphorus removal',
+                       'assumptions': 'Current loads used as expected loads.',
+                       'questions': 'Whether an extension is requested under Article 3(2).'},
             'extra_after': {'Measure': {'_rule': 'measureReference', '_uwwtpName': 'euUWWTPCode'}}}
     for table, rows in t.items():
         data['tables'][table] = []
@@ -848,6 +932,11 @@ def check_lint(tmp):
     data = lint_sample()
     write(data, tmp / 'lint.xlsx')
     errors, warnings = lint(tmp / 'lint.xlsx', 'Article23', 'XX')
+    if errors or warnings != [f'ReadMe: no line {README_LINT}; write the workbook again with --lint']:
+        raise SystemExit('lint of a conforming workbook: ' + '; '.join(errors + warnings))
+    (tmp / 'lint.json').write_text(json.dumps({'errors': errors, 'warnings': warnings}), encoding='utf-8')
+    write(data, tmp / 'lint.xlsx', lint_report=tmp / 'lint.json')
+    errors, warnings = lint(tmp / 'lint.xlsx', 'Article23', 'XX')
     if errors or warnings:
         raise SystemExit('lint of a conforming workbook: ' + '; '.join(errors + warnings))
     bad = json.loads(json.dumps(data))
@@ -857,12 +946,27 @@ def check_lint(tmp):
     m[1]['extra']['_foo'] = 'x'
     bad['tables']['Derogation'].pop()
     bad['tables']['dcMetadata'][0]['fields']['license'] = 'x'
+    del bad['readme']['questions']
+    try:
+        write(bad, tmp / 'bad.xlsx')
+        raise SystemExit('write accepted a readme without a section')
+    except SystemExit as e:
+        if 'questions' not in str(e):
+            raise
+    bad['readme']['questions'] = 'x'
     bad['sources'] = [s for s in bad['sources'] if (s['sheet'], s['field']) != ('UWWTP', 'expectedLoad')]
     write(bad, tmp / 'bad.xlsx')
+    with zipfile.ZipFile(tmp / 'bad.xlsx') as z:     # a section renamed by hand, as in Excel
+        parts = {n: z.read(n) for n in z.namelist()}
+    parts['xl/worksheets/sheet1.xml'] = parts['xl/worksheets/sheet1.xml'].replace(b'>Open questions<', b'>Questions<')
+    with zipfile.ZipFile(tmp / 'bad.xlsx', 'w') as z:
+        for n, b in parts.items():
+            z.writestr(n, b)
     errors, warnings = lint(tmp / 'bad.xlsx', 'Article23', 'XX')
     expect = [(errors, "measureCode 'XXMEASURE7'"), (errors, 'Derogation: the rows'), (errors, 'license is left'),
               (errors, 'UWWTP row 2: expectedLoad has no Sources'), (warnings, 'candidate measure rated Good'),
-              (warnings, 'agent column _foo')]
+              (warnings, 'agent column _foo'),
+              (errors, 'ReadMe: no section Open questions')]
     missed = [s for got, s in expect if not any(s in m for m in got)]
     if missed:
         raise SystemExit(f'lint did not report: {missed}; it gave {errors + warnings}')
@@ -876,9 +980,10 @@ def main():
         return 0
     if len(a) >= 3 and a[0] == 'write':
         opts = dict(zip(a[3::2], a[4::2]))
-        if set(opts) - {'--csv', '--validation'} or len(a[3:]) % 2:
+        if set(opts) - {'--csv', '--validation', '--lint'} or len(a[3:]) % 2:
             raise SystemExit(__doc__)
-        write(json.loads(Path(a[1]).read_text(encoding='utf-8')), a[2], opts.get('--csv'), opts.get('--validation'))
+        write(json.loads(Path(a[1]).read_text(encoding='utf-8')), a[2], opts.get('--csv'), opts.get('--validation'),
+              opts.get('--lint'))
         print('written', a[2])
         return 0
     if len(a) == 4 and a[0] == 'read' and a[2] in ('Article23', 'SpatialPoints'):

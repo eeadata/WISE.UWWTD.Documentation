@@ -149,13 +149,18 @@ get one row each.
 
 ## The ReadMe sheet
 
-Besides what `review.py write` puts there, add:
+`ReadMe` has the fixed structure of AGENTS.md ("Step 1: the layout of the review workbook").
+Give its five sections in the `readme` object of the JSON file of `review.py write`: `source`,
+`scope`, `candidates`, `assumptions` and `questions`. `review.py write` refuses the file when one
+is missing or empty, and writes the guide and its commit itself. For Article 23:
 
-* `Source`: the address or files the agent was given;
-* `Guide`: `agents/Article23.md`, with the commit of the repository used;
-* `Candidates`: whether candidate measures were made, from which rules, and which may not be
-  needed;
-* `Lint`: the result of the lint check.
+* `scope`: the tables the source fills and those it leaves empty, and its date or version;
+* `candidates`: `None` when no candidate measures were made; otherwise the rules, with the number
+  of measures each makes, and those whose objects may already comply;
+* `assumptions`: each assumption once, with the fields and roughly how many rows it touches;
+* `questions`: one line per decision, naming the sheet and field.
+
+Anything else goes in `notes`, after the five sections.
 
 ## The steps
 
@@ -164,9 +169,11 @@ Besides what `review.py write` puts there, add:
 2. `python reference/schema/review.py write <rows.json> <workbook.xlsx> --csv <dir>`
 3. `python reference/schema/validate.py Article23 <dir> --country XX --spatial <spatial> --json
    <report.json>`, then `review.py write` again with `--validation <report.json>`.
-4. `python reference/schema/review.py lint <workbook.xlsx> Article23 --country XX`, and fix what
-   it reports in the rows, not in the workbook.
-5. Check the round trip with `review.py read` (AGENTS.md).
+4. `python reference/schema/review.py lint <workbook.xlsx> Article23 --country XX --json
+   <lint.json>`, and fix what it reports in the rows, not in the workbook.
+5. `review.py write` again with `--validation <report.json> --lint <lint.json>`, so that `ReadMe`
+   shows the results of both checks.
+6. Check the round trip with `review.py read` (AGENTS.md).
 
 ## The lint check
 
@@ -176,6 +183,8 @@ AGENTS.md or a rule of this guide; warnings are departures to look at.
 Errors:
 
 * a sheet missing or misnamed, `ReadMe` not first, `Sources` not last but for `_` sheets;
+* `ReadMe` without its `Guide` line, or without the five sections of `About this workbook`, in
+  order and not empty;
 * a table sheet whose first column is not `_review`, or whose other headers are not the fields of
   the table in order, with agent columns starting with `_`;
 * a row with values and without a `_review` of the form `Good|Check|Weak - reasons`;
@@ -198,6 +207,7 @@ Warnings:
 * a `Reference` that no field cites;
 * values of one field not in the order of their code list, or object codes not sorted;
 * a candidate measure (with `_rule`) rated `Good`;
-* a `Sources` row without `quote`.
+* a `Sources` row without `quote`;
+* `ReadMe` without the results of the lint check (`--lint`).
 
 The check does not judge whether a value is right. That is the person's review.

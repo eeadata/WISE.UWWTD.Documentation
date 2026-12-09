@@ -111,7 +111,8 @@ html_sidebars = {
 
 
 html_static_path = ['_static']
-# Copied to the root of the site: llms.txt, which points AI agents to AGENTS.md, and AGENTS.md
+# Copied to the root of the site: llms.txt, which points AI agents to AGENTS.md, and AGENTS.md.
+# The fill guides of agents/ are copied to agents/ by copy_agent_guides.
 html_extra_path = ['_extra', '../AGENTS.md']
 html_css_files = [
     'customTable.css',
@@ -154,5 +155,14 @@ def add_draft_banner(app, pagename, templatename, context, doctree):
         context["body"] = DRAFT_BANNER + context.get("body", "")
 
 
+def copy_agent_guides(app, exception):
+    """Publish the fill guides of agents/ at agents/ of the site, next to AGENTS.md."""
+    import shutil
+    if exception is None and app.builder.format == "html":
+        shutil.copytree(os.path.join(app.confdir, "..", "agents"), os.path.join(app.outdir, "agents"),
+                        dirs_exist_ok=True)
+
+
 def setup(app):
     app.connect("html-page-context", add_draft_banner)
+    app.connect("build-finished", copy_agent_guides)

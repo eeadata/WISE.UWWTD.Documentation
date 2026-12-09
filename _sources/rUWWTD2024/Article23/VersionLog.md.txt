@@ -38,6 +38,11 @@ collection tanks emptied by truck are individual systems.
     to the new term. A text change only
 :::
 
+### 7 December 2026: Terminology page
+
+The defined terms are in bold. The entry on codelist names under the data types, and the sentence
+saying the draft does not explain the status values, are removed.
+
 ### 4 December 2026: codes named after their scheme
 
 The key of {ref}`art23-agglomeration` is `euAgglomerationCode` and the key of {ref}`art23-uwwtp`

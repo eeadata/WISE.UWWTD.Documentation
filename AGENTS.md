@@ -24,6 +24,7 @@ to it. Its paths are relative to the repository,
 | `reference/versions.csv` | The version of each dataflow specification. See [reference/README.md](reference/README.md) |
 | `docs/` | The documentation (Sphinx, MyST Markdown). `docs/rUWWTD2024/` for the rUWWTD |
 | `docs/_ext/` | Sphinx extensions that render the field tables and code lists from `reference/` |
+| `agents/` | Fill guides: how to fill the tables of a dataflow from a source, field by field. See [agents/Article23.md](agents/Article23.md) |
 | `explorer/` | The data explorer (Observable Framework). See its [README](explorer/README.md) |
 | `temp/`, `prefill/` | Ignored by git. Working files, and any Member State data |
 
@@ -69,6 +70,11 @@ An agent can turn data from a source, such as a national website, a report or a 
 files ready to upload. It prepares the files only. A person uploads them on the Reportnet 3 portal
 (<https://reportnet.europa.eu>), checks the result of the portal's validation, and releases the
 data. Do not upload through the Reportnet 3 API.
+
+**For Article 23, also follow the fill guide, [agents/Article23.md](agents/Article23.md), and its
+rules per field, [agents/Article23-fill.csv](agents/Article23-fill.csv).** They settle what this
+section leaves open (what one measure is, the codes, the order of the rows, the ratings, the agent
+columns, the sources), so that agents given the same source produce the same workbook.
 
 ### The structure of the files
 
@@ -190,8 +196,22 @@ Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xls
 
 #### Step 1: the layout of the review workbook
 
-* **A first sheet `ReadMe`:** the source, the date, the specification version
-  (`reference/versions.csv`), what the colours mean, what is left to fill in, and the three steps.
+* **A first sheet `ReadMe`,** in a fixed structure:
+  - the dataflow and country, the date, the specification version (`reference/versions.csv`) and
+    the guide followed, with the commit of the repository;
+  - `About this workbook`, with these sections, in this order, none empty:
+    - `Source`: what the agent was given, and when it read it;
+    - `Scope`: what the source covers and what it does not, such as "no costs or financing";
+    - `Candidates` (Article 23 only): whether candidate measures were made, from which rules, and
+      which may not be needed;
+    - `Assumptions`: the mappings and substitutions used throughout, such as a current load used
+      as the expected load;
+    - `Open questions`: what only the person who reports can decide;
+  - any further notes, then what the colours mean, the three steps, what is left to fill in, and
+    the results of `validate.py` and of the lint check.
+
+  Keep each section to a few lines: the detail of a row goes in `_review` and on `Sources`.
+  `review.py write` writes this structure from the `readme` sections of its JSON file.
 * **One sheet per table** of the dataflow, named exactly as the table in `datasets.csv`
   (`Measure`, `MeasureFinancing`). Include every table, even one with no rows, so the person sees
   what is expected.
@@ -231,8 +251,14 @@ Name it `<dataflow>_<country>_review.xlsx`, for example `Article23_XX_review.xls
 * **Tools:** `python reference/schema/review.py write <rows.json> <workbook.xlsx> --csv <dir>`
   writes the workbook in this layout from a JSON file of the rows, their ratings, the agent columns
   and the sources (its help gives the layout), and the tables as CSV for `validate.py`; run it again
-  with `--validation <report.json>`, the `--json` report of `validate.py`, to list the errors on
-  `ReadMe`. `review.py read` is step 3. Both use the standard library only.
+  with `--validation <report.json>`, the `--json` report of `validate.py`, and `--lint
+  <lint.json>`, the `--json` report of the lint check, to list them on `ReadMe`. Write the
+  workbook with `review.py write` only. `review.py read` is step 3. Both use the standard library only.
+* **Lint the workbook** before handing it over:
+  `python reference/schema/review.py lint <workbook.xlsx> <dataflow> --country XX --json
+  <lint.json>`. It checks this layout, the sections of `ReadMe` and, where the dataflow has a fill
+  guide in `agents/`, the rules of that guide. Fix its errors in the rows, then write the workbook
+  again with `--lint <lint.json>`, so that `ReadMe` shows what remains.
 
 #### Step 2: what the person may change
 

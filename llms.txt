@@ -13,6 +13,8 @@ uploads. The paths in AGENTS.md are relative to the repository. Its scripts need
 ## For agents
 
 - [AGENTS.md](AGENTS.md): notes for AI agents
+- [agents/Article23.md](agents/Article23.md): the fill guide for the Article 23 tables, with its
+  rules per field in [agents/Article23-fill.csv](agents/Article23-fill.csv)
 - [Repository](https://github.com/eeadata/WISE.UWWTD.Documentation): the source of this site,
   with the scripts in reference/schema/ (standard-library Python)
 

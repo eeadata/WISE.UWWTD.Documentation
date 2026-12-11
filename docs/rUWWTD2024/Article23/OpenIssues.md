@@ -205,6 +205,22 @@ under Article 4, and
 separate renewal values for collecting systems and treatment plants
 ({ref}`art23-cl-measure-type`).
 
+**Removed in 0.4.0, 11 December 2026: `stormWaterOverflowReduction`.** Experts commenting on the
+published draft found the value redundant: reducing storm water overflows is the main content of
+an integrated urban wastewater management plan (Annex V), so it is a subset of
+`managementPlanMeasures`. The value is removed, and the definition of `managementPlanMeasures`
+now includes the storm water overflow measures of a plan.
+
+* History: the May 2026 consultation draft listed both values for agglomerations, "3(4) measures
+  to reduce SWO" and "5 measures resulting from IUWMP". No consultation comment asked to remove
+  either. A comment on the same field asked what compliance with Article 5 means at agglomeration
+  level; the answer pointed to Article 5 and Annex V.
+* Kept in view: plans are required only for agglomerations of 100 000 p.e. and above, by 31
+  December 2033, and for those of 10 000 to 100 000 p.e. on the list of Article 5(2), by 31
+  December 2039. A storm water overflow measure in another agglomeration, or one planned before
+  its plan exists, has no type of its own now. If Member States report such measures, restore
+  the value (a compatible change) or say which type they take.
+
 (art23-oi-derogation)=
 ## OI-15 Derogation details
 

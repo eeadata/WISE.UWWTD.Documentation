@@ -14,6 +14,9 @@ several parts, and renders only the fields of that group.
 
 At the start of the build, the checks of reference/schema/check.py run and report each problem as a
 warning: a Type that is neither a simple type nor a code list, or a table without its CSV.
+
+A Type listed in reference/schema/types.csv for the table's dataflow links to the data types section
+of that dataflow, which defines it (DATA_TYPES).
 """
 
 import csv
@@ -31,6 +34,7 @@ from explorer import explorer_link
 logger = logging.getLogger(__name__)
 
 HEADERS = ['Notation', 'Label', 'Definition', 'Type', 'Status']
+DATA_TYPES = {'Article23': 'art23-data-types', 'SpatialPoints': 'sp-data-types'}  # label per dataflow
 
 
 def schema_dir(srcdir):
@@ -42,9 +46,16 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def type_cell(field):
-    """The Type column as written in the documentation: type, then (unit), then [multiplicity]."""
-    text = field['type']
+def simple_types(root, dataflow):
+    """The types of types.csv used in `dataflow`, other than code lists."""
+    return {r['type'] for r in read_csv(root / 'types.csv') if dataflow in r['dataflows'].split()}
+
+
+def type_cell(field, label=None):
+    """The Type column as written in the documentation: type, then (unit), then [multiplicity].
+
+    With `label`, the type links to the section that defines it."""
+    text = f"{{ref}}`{field['type']} <{label}>`" if label else field['type']
     if field['unit']:
         text += f" ({field['unit']})"
     if field['multiplicity']:
@@ -62,7 +73,7 @@ class FieldtableDirective(SphinxDirective):
         name, group = self.arguments[0], self.options.get('group', '')
         dataflow, _, table = name.partition('/')
         index_path, path = root / 'datasets.csv', root / f'{name}.csv'
-        for p in (index_path, path):
+        for p in (index_path, path, root / 'types.csv'):
             self.env.note_dependency(str(p))
         rows = read_csv(index_path)
         index = {(r['dataflow'], r['table'], r['group']): r for r in rows}
@@ -71,6 +82,7 @@ class FieldtableDirective(SphinxDirective):
         if meta is None or not path.exists():
             raise self.error(f'fieldtable {name!r} group {group!r}: not in {index_path.name} or no {name}.csv')
         fields = [f for f in read_csv(path) if f['group'] == group]
+        types, label = simple_types(root, dataflow), DATA_TYPES.get(dataflow)
         if not fields:
             raise self.error(f'fieldtable {name!r}: no field in group {group!r}')
 
@@ -85,7 +97,7 @@ class FieldtableDirective(SphinxDirective):
 
         add(HEADERS + [meta['conditionHeader']])
         for f in fields:
-            add([f"`{f['notation']}`", f['label'], f['definition'], type_cell(f), f['status'],
+            add([f"`{f['notation']}`", f['label'], f['definition'], type_cell(f, label if f['type'] in types else None), f['status'],
                  f['condition']])
         lines.append(':::')
 

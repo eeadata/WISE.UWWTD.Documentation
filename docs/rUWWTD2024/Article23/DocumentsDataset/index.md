@@ -4,6 +4,10 @@ html_theme.sidebar_secondary.remove: true
 (art23-documents-dataset)=
 # Documents dataset
 
+:::{warning} Draft
+This is a draft. It may still change.
+:::
+
 The documents dataset follows the standard structure used in various WISE dataflows
 ({numref}`Article23_Documents_ClassDiagram`):
 

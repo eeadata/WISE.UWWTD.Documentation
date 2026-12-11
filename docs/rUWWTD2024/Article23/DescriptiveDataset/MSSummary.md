@@ -2,7 +2,7 @@
 # MSSummary
 
 :::{warning} Draft
-Draft baseline. Field names, types and statuses are not final.
+This is a draft. It may still change.
 :::
 
 **Table status:** Required.
@@ -13,12 +13,12 @@ the prioritisation methodology, the Article 18 risk assessment, and the estimate
 from producer responsibility organisations (PROs). The national self-assessment of compliance
 with Articles 3 to 8 is reported in {ref}`art23-selfassessment`.
 
-According to the draft, a Member State that is fully compliant with Articles 3 to 8 does not need
-to report the more detailed tables.
+According to the reporting guidance, a Member State that is fully compliant with Articles 3 to 8
+does not need to report the more detailed tables.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_MSSummary_ClassDiagram.mmd
 :name: Article23_MSSummary_ClassDiagram
-:caption: Article 23 - MSSummary - draft
+:caption: Article 23 - MSSummary
 :align: center
 ```
 

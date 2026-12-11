@@ -2,7 +2,7 @@
 # MeasureFinancing
 
 :::{warning} Draft
-Part of the proposed measure-first model ({ref}`art23-oi-measure-model`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Required. Every measure in {ref}`art23-measure` has at least one row.
@@ -22,7 +22,7 @@ funds instead of per institutional sector.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_MeasureFinancing_ClassDiagram.mmd
 :name: Article23_MeasureFinancing_ClassDiagram
-:caption: Article 23 - MeasureFinancing - draft
+:caption: Article 23 - MeasureFinancing
 :align: center
 ```
 

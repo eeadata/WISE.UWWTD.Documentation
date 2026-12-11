@@ -4,6 +4,10 @@ html_theme.sidebar_secondary.remove: true
 (art23-descriptive-dataset)=
 # Descriptive dataset
 
+:::{warning} Draft
+This is a draft. It may still change.
+:::
+
 The descriptive dataset holds the national implementation programme itself: the national summary
 and self-assessment, the derogations requested, the planned measures with their cost and
 financing, and the state of the plants and agglomerations they concern.

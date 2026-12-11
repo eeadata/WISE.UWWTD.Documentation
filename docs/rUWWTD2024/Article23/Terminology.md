@@ -1,6 +1,10 @@
 (art23-terminology)=
 # Terminology
 
+:::{warning} Draft
+This is a draft. It may still change.
+:::
+
 ## Acronyms
 
 :::{list-table}
@@ -12,7 +16,7 @@
 * - aggl.
   - Agglomeration (Article 2(4))
 * - C, NC, PD
-  - Compliant, non-compliant, pending deadline - status values used in the draft codelists
+  - Compliant, non-compliant, pending deadline - status values used in the codelists
     (see {ref}`art23-status-values`)
 * - EEA
   - European Environment Agency
@@ -83,7 +87,7 @@ See {ref}`art23-version-log`.
 : Discharge of untreated urban wastewater into receiving waters from combined sewers caused by
   precipitation or system failures (Article 2(6)).
 
-## Terms used in the draft reporting format
+## Terms used in the reporting format
 
 **National implementation programme (NIP)**
 : The programme each Member State establishes under Article 23. The reported tables summarise it
@@ -110,7 +114,8 @@ See {ref}`art23-version-log`.
   identified (`fundingStatus`).
 
 **Financing gap**
-: The cost of a measure, the sum of its capital expenditure, minus its secured financing. Calculated, not reported.
+: The cost of a measure, the sum of its capital expenditure, minus its secured financing.
+Calculated, not reported.
 
 **Expected date of compliance**
 : For a treatment plant, the year by which 12 months of compliant samples are expected
@@ -156,7 +161,7 @@ The codelist for plant and agglomeration status uses three main values:
 (art23-requirement-status)=
 ## Requirement status
 
-Each field in the draft has one of three statuses:
+Each field has one of three statuses:
 
 Required
 : Mandatory. The report cannot be completed without it.
@@ -191,7 +196,7 @@ Each field and each codelist value is described with the same three columns:
 * **Definition** - what the field or value means.
 
 Field tables add the data type, the requirement status and any condition or codelist. Codelist
-tables add notes. Notations are proposals and are not final ({ref}`art23-oi-naming`).
+tables add notes.
 
 (art23-data-types)=
 ## Data types
@@ -204,7 +209,7 @@ The field tables use the WISE attribute types, as defined for the other WISE dat
   a load in p.e. or an amount in millions of national currency;
 * **nonNegativeInteger** - a whole number of 0 or more;
 * **Percentage** - a value in the interval [0, 100];
-* **gYear** - a Gregorian year;
+* **gYear** - a year of the Gregorian calendar, written with four digits, for example `2035`;
 * **range** - a range of values, written as in the PostgreSQL range types following
   ISO 80000-2, for example `[2028,2033]` for the years 2028 to 2033 included. A bound left empty
   is open, for example `[,2036]`;
@@ -221,5 +226,4 @@ The field tables use the WISE attribute types, as defined for the other WISE dat
   chapter or a bookmark;
 * **Attachment** - a file uploaded to Reportnet 3, at most 100 MB, as pdf, xlsx or docx.
 
-These types are proposals for aligning Article 23 with the rest of WISE
-({ref}`art23-oi-naming`).
+These types align Article 23 with the rest of WISE.

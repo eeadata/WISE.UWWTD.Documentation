@@ -2,7 +2,7 @@
 # Contact
 
 :::{warning} Draft
-Draft baseline. Field names, types and statuses are not final.
+This is a draft. It may still change.
 :::
 
 **Table status:** Required.
@@ -11,8 +11,8 @@ Draft baseline. Field names, types and statuses are not final.
 The Commission, the EEA and their contractors use these details to contact national Reporters
 about the report.
 
-The table holds personal data. According to the draft, it is kept in a private dataset and is
-available only on a need-to-know basis to users with access to the Member State's dataflow, a
+The table holds personal data. According to the reporting guidance, it is kept in a private dataset
+and is available only on a need-to-know basis to users with access to the Member State's dataflow, a
 limited number of external consultants, EEA staff working with the dataflow and DG ENV staff.
 See the Reportnet 3 privacy policy.
 
@@ -20,7 +20,7 @@ See the Reportnet 3 privacy policy.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Contact_ClassDiagram.mmd
 :name: Article23_Contact_ClassDiagram
-:caption: Article 23 - Contact - draft
+:caption: Article 23 - Contact
 :align: center
 ```
 

@@ -784,10 +784,7 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Draft baseline. Which agglomerations must be listed and the status codelist are still under
-discussion (see the open issues linked below). In the proposed measure-first model, measures,
-dates, investment costs and funding are reported in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a> and its related tables,
-not here.</p>
+This is a draft. It may still change.</p>
 </div>
 <p><strong>Table status:</strong> Conditional. Required for each agglomeration listed in the
 <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code> of a measure in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>.
@@ -799,11 +796,12 @@ code: <code class="docutils literal notranslate"><span class="pre">euAgglomerati
 location are reported there, not here. An agglomeration reported for the first time is reported
 there first, and its code must have been accepted before this table can refer to it
 (<a class="reference internal" href="../../SpatialPoints/index.html#sp-references"><span class="std std-ref">Use by Article 22 and Article 23 reporting</span></a>).</p>
-<p>The draft lists agglomerations that are currently non-compliant, face upcoming deadlines, or are
-at risk of future non-compliance, for example because of load increases, insufficient collecting
-system capacity or the need to manage urban runoff. Whether compliant agglomerations with planned
-renewal must also be listed is open. The measures planned for collecting
-systems, individual systems and integrated urban wastewater management plans are reported in
+<p>The reporting guidance lists agglomerations that are currently non-compliant, face upcoming
+deadlines, or are at risk of future non-compliance, for example because of load increases,
+insufficient collecting system capacity or the need to manage urban runoff. Whether compliant
+agglomerations with planned renewal must also be listed is open. The
+measures planned for collecting systems, individual systems and integrated urban wastewater
+management plans are reported in
 <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>, with the agglomeration’s code in <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code>.</p>
 <figure class="align-center" id="article23-agglomeration-classdiagram">
 <pre  class="mermaid">
@@ -830,7 +828,7 @@ classDef default fill:white,stroke:#000;
 classDef forFixing fill:white,stroke:#f00;
 
     </pre><figcaption>
-<p><span class="caption-number">Figure 15 </span><span class="caption-text">Article 23 - Agglomeration - draft</span><a class="headerlink" href="#article23-agglomeration-classdiagram" title="Link to this image">#</a></p>
+<p><span class="caption-number">Figure 15 </span><span class="caption-text">Article 23 - Agglomeration</span><a class="headerlink" href="#article23-agglomeration-classdiagram" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In <a class="reference internal" href="#article23-agglomeration-classdiagram"><span class="std std-numref">Figure 15</span></a>, <code class="docutils literal notranslate"><span class="pre">[1]</span></code> marks the Required fields and <code class="docutils literal notranslate"><span class="pre">[0..1]</span></code> the
@@ -860,7 +858,7 @@ Optional ones (<a class="reference internal" href="../Terminology.html#art23-req
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code></p></td>
 <td><p>Agglomeration code</p></td>
 <td><p>Code of the agglomeration. Primary key. It matches the <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> of the agglomeration in the spatial points dataflow, whose scheme is <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code>: the field is named after the scheme, as in the Water Framework Directive reporting.</p></td>
-<td><p>wiseIdentifier</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">wiseIdentifier</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>Accepted code of an agglomeration of the country in <a class="reference internal" href="../../SpatialPoints/Agglomeration.html#sp-agglomeration"><span class="std std-ref">Agglomeration</span></a></p></td>
 </tr>
@@ -874,28 +872,28 @@ Optional ones (<a class="reference internal" href="../Terminology.html#art23-req
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expectedLoad</span></code></p></td>
 <td><p>Expected load</p></td>
 <td><p>Expected generated load of the agglomeration at the expected date of compliance.</p></td>
-<td><p>nonNegativeValue (p.e.)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (p.e.)</p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expectedLoadCollected</span></code></p></td>
 <td><p>Expected load collected</p></td>
 <td><p>Expected percentage of the generated load collected through collecting systems at the expected date of compliance.</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expectedLoadIndividualSystems</span></code></p></td>
 <td><p>Expected load in individual systems</p></td>
 <td><p>Expected percentage of the generated load addressed through individual systems at the expected date of compliance.</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remarks</span></code></p></td>
 <td><p>Remarks</p></td>
 <td><p>Any relevant comment on the agglomeration.</p></td>
-<td><p>string1000</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string1000</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
@@ -1021,8 +1019,8 @@ in <code class="docutils literal notranslate"><span class="pre">euAgglomerationC
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

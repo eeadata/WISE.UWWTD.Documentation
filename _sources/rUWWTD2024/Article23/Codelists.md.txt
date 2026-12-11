@@ -2,8 +2,7 @@
 # Codelists
 
 :::{warning} Draft
-All codelists on this page are proposals, and several are under review
-({ref}`art23-open-issues`).
+This is a draft. It may still change.
 :::
 
 Every codelist below is named as a WISE enumeration type, given under the heading, and gives for
@@ -98,7 +97,7 @@ Used by the `status` field of the {ref}`art23-uwwtp` and {ref}`art23-agglomerati
 **Type:** `UWWTDMeasureType`
 
 Used by the `uwwtdMeasureType` field of the {ref}`art23-measure` table. One or more values per
-measure, as in the draft format, all for the same kind of object. The
+measure, as in the earlier format, all for the same kind of object. The
 codelist brings together the former treatment plant and agglomeration measure codelists; the
 renewal value, which both had, is split into one value for collecting systems and one for
 treatment plants. The notes give the article and the object type: a measure listing plants lists
@@ -117,8 +116,7 @@ Measures for treatment plants and collecting systems are intended to be reported
 dataflow, and not again in the programme of measures under the Water Framework Directive
 ({ref}`art23-oi-wfd`). So that they can still be used in assessments under that Directive, each
 measure type corresponds to a WFD key type of measure (`mainKeyTypeOfMeasure`) and main pressure
-(`mainPressureType`), derived centrally and not reported. The correspondence below is a proposal,
-to be confirmed.
+(`mainPressureType`), derived centrally and not reported.
 
 :::{codelist} UWWTDMeasureTypeWFD
 :::
@@ -169,8 +167,8 @@ Used by the `prioritisation` field of the {ref}`art23-measure` table.
 :::{codelist} Priority
 :::
 
-The draft does not define the boundaries between the three levels. See {ref}`art23-investments`
-and {ref}`art23-oi-prioritisation`.
+The reporting guidance does not define the boundaries between the three levels. See
+{ref}`art23-investments` and {ref}`art23-oi-prioritisation`.
 
 (art23-cl-eu-funds)=
 ## EU funds
@@ -208,11 +206,11 @@ Used by `fundingStatus` in {ref}`art23-measurefinancing`.
 
 **Type:** `CurrencyCode`
 
-Used by `millionUnitsOfNationalCurrency` in {ref}`art23-measurefinancing` and {ref}`art23-mssummary`. As in
-the Water Framework Directive, amounts are reported in millions of euro by euro area Member States
-and in millions of national currency by the others, which use their own currency code, not a
-generic code for domestic currency. The values are those of the Water Framework Directive
-codelist.
+Used by `millionUnitsOfNationalCurrency` in {ref}`art23-measurefinancing` and
+{ref}`art23-mssummary`. As in the Water Framework Directive, amounts are reported in millions of
+euro by euro area Member States and in millions of national currency by the others, which use their
+own currency code, not a generic code for domestic currency. The values are those of the Water
+Framework Directive codelist.
 
 :::{codelist} CurrencyCode
 :::

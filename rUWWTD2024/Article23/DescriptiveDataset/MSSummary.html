@@ -784,7 +784,7 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Draft baseline. Field names, types and statuses are not final.</p>
+This is a draft. It may still change.</p>
 </div>
 <p><strong>Table status:</strong> Required.
 <strong>Rows:</strong> one row per Member State.</p>
@@ -792,8 +792,8 @@ Draft baseline. Field names, types and statuses are not final.</p>
 the prioritisation methodology, the Article 18 risk assessment, and the estimated contribution
 from producer responsibility organisations (PROs). The national self-assessment of compliance
 with Articles 3 to 8 is reported in <a class="reference internal" href="SelfAssessment.html#art23-selfassessment"><span class="std std-ref">SelfAssessment</span></a>.</p>
-<p>According to the draft, a Member State that is fully compliant with Articles 3 to 8 does not need
-to report the more detailed tables.</p>
+<p>According to the reporting guidance, a Member State that is fully compliant with Articles 3 to 8
+does not need to report the more detailed tables.</p>
 <figure class="align-center" id="article23-mssummary-classdiagram">
 <pre  class="mermaid">
         ---
@@ -830,7 +830,7 @@ classDef default fill:white,stroke:#000;
 classDef forFixing fill:white,stroke:#f00;
 
     </pre><figcaption>
-<p><span class="caption-number">Figure 7 </span><span class="caption-text">Article 23 - MSSummary - draft</span><a class="headerlink" href="#article23-mssummary-classdiagram" title="Link to this image">#</a></p>
+<p><span class="caption-number">Figure 7 </span><span class="caption-text">Article 23 - MSSummary</span><a class="headerlink" href="#article23-mssummary-classdiagram" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In <a class="reference internal" href="#article23-mssummary-classdiagram"><span class="std std-numref">Figure 7</span></a>, <code class="docutils literal notranslate"><span class="pre">[1]</span></code> marks the Required fields and <code class="docutils literal notranslate"><span class="pre">[0..1]</span></code> the
@@ -860,7 +860,7 @@ Optional and Conditional ones (<a class="reference internal" href="../Terminolog
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">situationAt</span></code></p></td>
 <td><p>Situation at</p></td>
 <td><p>Date of the reported situation, for example the date the programme was approved or the date of the decision not to establish one.</p></td>
-<td><p>date</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">date</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>Between 2026 and 2045</p></td>
 </tr>
@@ -874,21 +874,21 @@ Optional and Conditional ones (<a class="reference internal" href="../Terminolog
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">programmeReference</span></code></p></td>
 <td><p>Programme reference</p></td>
 <td><p>Reference to the national implementation programme in the documents dataset.</p></td>
-<td><p>referenceCode</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">referenceCode</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">programmeObligation</span></code> = yes</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prioritisationReference</span></code></p></td>
 <td><p>Prioritisation reference</p></td>
 <td><p>Reference to the methodology used to prioritise investments.</p></td>
-<td><p>referenceCode</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">referenceCode</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">programmeObligation</span></code> = yes</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">article5ManagementPlanReference</span></code></p></td>
 <td><p>Article 5 management plan reference</p></td>
 <td><p>Reference to the document listing the Member State’s integrated urban wastewater management plans.</p></td>
-<td><p>referenceCode</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">referenceCode</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
@@ -933,7 +933,7 @@ the measures adopted to be included in the programme.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">riskDate</span></code></p></td>
 <td><p>Risk assessment date</p></td>
 <td><p>Date of issue of the risk assessment.</p></td>
-<td><p>date</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">date</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">riskAssessment</span></code> = <code class="docutils literal notranslate"><span class="pre">yes</span></code></p></td>
 </tr>
@@ -947,7 +947,7 @@ the measures adopted to be included in the programme.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">riskSummaryReference</span></code></p></td>
 <td><p>Risk summary reference</p></td>
 <td><p>Reference to the relevant section of the river basin management plan, or to another official summary of the identified risks and adopted measures.</p></td>
-<td><p>referenceCode</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">referenceCode</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">riskAssessment</span></code> = <code class="docutils literal notranslate"><span class="pre">yes</span></code></p></td>
 </tr>
@@ -989,7 +989,7 @@ forgotten.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">producerResponsibilityContribution</span></code></p></td>
 <td><p>Producer responsibility contribution</p></td>
 <td><p>Estimated financial contribution from producer responsibility organisations, total at national level.</p></td>
-<td><p>nonNegativeValue (million units of national currency)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (million units of national currency)</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required unless <code class="docutils literal notranslate"><span class="pre">producerResponsibilityEstimateBasedOn</span></code> = <code class="docutils literal notranslate"><span class="pre">notAvailable</span></code>, and empty if it is</p></td>
 </tr>
@@ -1017,14 +1017,14 @@ forgotten.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contributionPeriodOther</span></code></p></td>
 <td><p>Other contribution period</p></td>
 <td><p>Explanation of the period, where <code class="docutils literal notranslate"><span class="pre">contributionPeriod</span></code> includes <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p></td>
-<td><p>string1000</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string1000</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">contributionPeriod</span></code> includes <code class="docutils literal notranslate"><span class="pre">other</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remarks</span></code></p></td>
 <td><p>Remarks</p></td>
 <td><p>Other important information on compliance and its assessment.</p></td>
-<td><p>string1000</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string1000</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
@@ -1143,8 +1143,8 @@ that works to a different budgetary cycle, selects <code class="docutils literal
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

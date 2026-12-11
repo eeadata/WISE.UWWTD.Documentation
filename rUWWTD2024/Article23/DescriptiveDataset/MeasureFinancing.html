@@ -784,7 +784,7 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Part of the proposed measure-first model.</p>
+This is a draft. It may still change.</p>
 </div>
 <p><strong>Table status:</strong> Required. Every measure in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a> has at least one row.
 <strong>Rows:</strong> one row per measure and source of financing. The combination of <code class="docutils literal notranslate"><span class="pre">measureCode</span></code>,
@@ -825,7 +825,7 @@ classDef default fill:white,stroke:#000;
 classDef forFixing fill:white,stroke:#f00;
 
     </pre><figcaption>
-<p><span class="caption-number">Figure 13 </span><span class="caption-text">Article 23 - MeasureFinancing - draft</span><a class="headerlink" href="#article23-measurefinancing-classdiagram" title="Link to this image">#</a></p>
+<p><span class="caption-number">Figure 13 </span><span class="caption-text">Article 23 - MeasureFinancing</span><a class="headerlink" href="#article23-measurefinancing-classdiagram" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <section id="measurefinancing-fields">
@@ -853,7 +853,7 @@ classDef forFixing fill:white,stroke:#f00;
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measureCode</span></code></p></td>
 <td><p>Measure code</p></td>
 <td><p>Code of the measure in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>.</p></td>
-<td><p>wiseIdentifier</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">wiseIdentifier</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>Must exist in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a></p></td>
 </tr>
@@ -874,7 +874,7 @@ classDef forFixing fill:white,stroke:#f00;
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loanName</span></code></p></td>
 <td><p>Loan provider</p></td>
 <td><p>Name of the lender.</p></td>
-<td><p>string255</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string255</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>Only if <code class="docutils literal notranslate"><span class="pre">fundingSource</span></code> = <code class="docutils literal notranslate"><span class="pre">loan</span></code></p></td>
 </tr>
@@ -888,14 +888,14 @@ classDef forFixing fill:white,stroke:#f00;
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">totalCapitalExpenditure1stCycle</span></code></p></td>
 <td><p>Capital expenditure, 1st cycle</p></td>
 <td><p>Capital expenditure of the measure from this source in the 1st cycle, 2028 to 2033, the same period as the 4th cycle of the Water Framework Directive, without operational or maintenance costs. Expenditure before 2028 is not reported. Corresponds to <code class="docutils literal notranslate"><span class="pre">totalCapitalExpenditure4thCycle</span></code> in the Water Framework Directive.</p></td>
-<td><p>nonNegativeValue (million units of national currency)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (million units of national currency)</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if the <code class="docutils literal notranslate"><span class="pre">implementationPeriod</span></code> of the measure overlaps 2028 to 2033; empty otherwise. This field, <code class="docutils literal notranslate"><span class="pre">totalCapitalExpenditureAfter1stCycle</span></code> or both are more than 0</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">totalCapitalExpenditureAfter1stCycle</span></code></p></td>
 <td><p>Capital expenditure after the 1st cycle</p></td>
 <td><p>Capital expenditure of the measure from this source from 2034 until the completion of the measure, without operational or maintenance costs. Covers the 2nd and 3rd cycles together, to 2045.</p></td>
-<td><p>nonNegativeValue (million units of national currency)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (million units of national currency)</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if the <code class="docutils literal notranslate"><span class="pre">implementationPeriod</span></code> of the measure ends after 2033; empty otherwise. This field, <code class="docutils literal notranslate"><span class="pre">totalCapitalExpenditure1stCycle</span></code> or both are more than 0</p></td>
 </tr>
@@ -1043,8 +1043,8 @@ reported in <a class="reference internal" href="MSSummary.html#art23-mssummary">
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

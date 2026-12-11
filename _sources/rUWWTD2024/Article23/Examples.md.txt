@@ -2,10 +2,11 @@
 # Examples
 
 :::{warning} Draft
-The examples follow the proposed measure-first model ({ref}`art23-oi-measure-model`). The
-situations come from questions and objections raised by Member States in the May 2026
-consultation. The names, figures and codes are invented.
+This is a draft. It may still change.
 :::
+
+The situations come from questions and objections raised by Member States in the May 2026
+consultation. The names, figures and codes are invented.
 
 Each example is shown twice: first from the reporter's side, filling in the tables, then from the
 analyst's side, adding the money back up. The last section puts all six together.
@@ -22,7 +23,7 @@ To keep the tables readable:
 ## 1. Two projects at one plant, on different dates
 
 **The question.** A Member State asked what to do when several investments are planned at one
-treatment plant, on different dates. The draft format allowed several measures per plant, but only
+treatment plant, on different dates. The earlier format allowed several measures per plant, but only
 one start date and one completion date.
 
 **Filling it in.** Rivermouth plant must remove nitrogen and phosphorus by 2033, and
@@ -186,7 +187,7 @@ reported once, in the UWWTP and Agglomeration tables, not on either measure.
 
 The cost of each measure is the sum of its financing rows: 11.0 + 7.0 = 18.0, and 14.0 + 8.0 =
 22.0. In the
-draft format, the plant would have been one row of 40.0 with one start and one completion date,
+earlier format, the plant would have been one row of 40.0 with one start and one completion date,
 and the quaternary project of 2035 would not have been visible as a separate commitment.
 
 (art23-example-collecting-individual)=
@@ -319,7 +320,7 @@ gives the expected split of the load between the two.
   - 6.4 − 2.6; of which 3.0 applied for from the European Regional Development Fund
 :::
 
-In the draft format, the agglomeration had one row with one total, and the split between the
+In the earlier format, the agglomeration had one row with one total, and the split between the
 collecting system and individual systems could only be described in remarks.
 
 (art23-example-several-funds)=
@@ -671,7 +672,7 @@ twice.
 ## 6. Renewal of collecting systems nationwide
 
 **The question.** Renewal of existing infrastructure under Article 23(1)(c) is often planned as a
-national programme, without a list of agglomerations. The draft format reported it as a total in
+national programme, without a list of agglomerations. The earlier format reported it as a total in
 the OtherInvestment table.
 
 **Filling it in.** The Member State plans to renew collecting systems across the country. It

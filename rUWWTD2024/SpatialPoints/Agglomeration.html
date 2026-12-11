@@ -885,35 +885,35 @@ management zone, as in WISE; its value is still to be agreed.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geometry</span></code></p></td>
 <td><p>Location</p></td>
 <td><p>Representative point of the agglomeration, as a single point geometry (a latitude and longitude pair) in ETRS89 (EPSG:4258) or WGS 84 (EPSG:4326), with at least four decimal places (<a class="reference internal" href="index.html#sp-location"><span class="std std-ref">Locations</span></a>).</p></td>
-<td><p>point</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">point</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inspireIdLocalId</span></code></p></td>
 <td><p>INSPIRE local identifier</p></td>
 <td><p>Local identifier of the same object in a national INSPIRE dataset.</p></td>
-<td><p>string254</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">string254</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inspireIdNamespace</span></code></p></td>
 <td><p>INSPIRE namespace</p></td>
 <td><p>Namespace of that INSPIRE dataset.</p></td>
-<td><p>string254</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">string254</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inspireIdVersionId</span></code></p></td>
 <td><p>INSPIRE version identifier</p></td>
 <td><p>Version of the object in that INSPIRE dataset, where the source uses versions.</p></td>
-<td><p>string254</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">string254</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code></p></td>
 <td><p>Code</p></td>
 <td><p>Code of the agglomeration. A new agglomeration receives a new code; an existing one keeps its code (<a class="reference internal" href="index.html#sp-reporting"><span class="std std-ref">Reporting</span></a>). A code from the reporting under Directive 91/271/EEC that does not meet the WISE identifier rules is converted (<a class="reference internal" href="index.html#sp-code-conversion"><span class="std std-ref">Converting existing codes into WISE identifiers</span></a>).</p></td>
-<td><p>wiseIdentifier</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">wiseIdentifier</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
@@ -927,42 +927,42 @@ management zone, as in WISE; its value is still to be agreed.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nameTextInternational</span></code></p></td>
 <td><p>English name</p></td>
 <td><p>Existing English version of the name, if available. No translation is required.</p></td>
-<td><p>string254</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">string254</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nameText</span></code></p></td>
 <td><p>Name</p></td>
 <td><p>Official name of the agglomeration.</p></td>
-<td><p>string254</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">string254</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nameLanguage</span></code></p></td>
 <td><p>Name language</p></td>
 <td><p>Language of <code class="docutils literal notranslate"><span class="pre">nameText</span></code>.</p></td>
-<td><p>Language</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">Language</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">beginLifespanVersion</span></code></p></td>
 <td><p>Version start</p></td>
 <td><p>Date on which this version of the agglomeration was inserted or changed.</p></td>
-<td><p>date</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">date</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">endLifespanVersion</span></code></p></td>
 <td><p>Version end</p></td>
 <td><p>Date on which the agglomeration was retired.</p></td>
-<td><p>date</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">date</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required with <code class="docutils literal notranslate"><span class="pre">deletion</span></code>; otherwise empty</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">predecessorsIdentifier</span></code></p></td>
 <td><p>Predecessors</p></td>
 <td><p>Codes of the agglomerations this one replaces, given once, in the delivery in which the change happens. Several codes are separated by commas.</p></td>
-<td><p>wiseIdentifier [0..n]</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">wiseIdentifier</span></a> [0..n]</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required with <code class="docutils literal notranslate"><span class="pre">aggregation</span></code> and <code class="docutils literal notranslate"><span class="pre">splitting</span></code>, and with <code class="docutils literal notranslate"><span class="pre">change</span></code> for an absorption</p></td>
 </tr>
@@ -983,28 +983,28 @@ management zone, as in WISE; its value is still to be agreed.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">designationPeriodBegin</span></code></p></td>
 <td><p>Designation start</p></td>
 <td><p>Date from which the agglomeration is in the scope of the Directive.</p></td>
-<td><p>date</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">date</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">designationPeriodEnd</span></code></p></td>
 <td><p>Designation end</p></td>
 <td><p>Date on which the agglomeration left the scope of the Directive.</p></td>
-<td><p>date</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">date</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required when the agglomeration leaves the scope of the Directive</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zoneType</span></code></p></td>
 <td><p>Zone type</p></td>
 <td><p>Type of management zone, from the INSPIRE zone type codelist. The same value for every agglomeration.</p></td>
-<td><p>ZoneType</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">ZoneType</span></a></p></td>
 <td><p>Required</p></td>
 <td><p><a class="reference internal" href="Codelists.html#sp-cl-zonetype"><span class="std std-ref">Zone type</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
 <td><p>Link</p></td>
 <td><p>Web address of a page with more information on the agglomeration, such as a national register.</p></td>
-<td><p>url</p></td>
+<td><p><a class="reference internal" href="index.html#sp-data-types"><span class="std std-ref">url</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
@@ -1118,8 +1118,8 @@ management zone, as in WISE; its value is still to be agreed.</p>
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../AGENTS.md">AGENTS.md</a> first. It says where the

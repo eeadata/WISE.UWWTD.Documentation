@@ -1,6 +1,10 @@
 (art23-version-log)=
 # Version log
 
+:::{warning} Draft
+This is a draft. It may still change.
+:::
+
 The changes to the Article 23 documentation and specification, version by version, newest first.
 The full list of changes to the tables, fields and code lists of each released version is in its
 [release](https://github.com/eeadata/WISE.UWWTD.Documentation/releases) ({ref}`spec-versions`).
@@ -13,7 +17,29 @@ Text added as a proposal that is not yet confirmed is shown in a box like this o
 Not yet confirmed.
 :::
 
-## 0.3.0 - not yet released
+## 0.4.0 - not yet released
+
+### 11 December 2026: storm water overflow measures under management plans
+
+The measure type `stormWaterOverflowReduction` is removed: reducing storm water overflows is part
+of an integrated urban wastewater management plan (Annex V). The definition of
+`managementPlanMeasures` now includes the storm water overflow measures of a plan
+({ref}`art23-cl-measure-type`). A breaking change: a delivery with the removed value is no longer
+valid.
+
+### 11 December 2026: data types linked, capital expenditure by cycle
+
+In the field tables, each data type links to its definition in {ref}`art23-data-types`, and
+`gYear` is defined as a four-digit year. The table of cycles in {ref}`art23-cycles` says that the
+2nd and 3rd cycles share `totalCapitalExpenditureAfter1stCycle`. A text change only.
+
+### 9 December 2026: one draft notice per page
+
+Each page has the same short Draft box, and the text no longer repeats that the format is a draft.
+The codelist captions lose "Proposed", and the definition of `uwwtdMeasureType` no longer refers to
+the earlier format. A text change only.
+
+## 0.3.0 - 8 December 2026
 
 ### Proposed, 7 December 2026: complete collecting system
 

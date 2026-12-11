@@ -426,8 +426,7 @@
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Proposal. The draft reporting guidance does not describe a documents dataset; this table follows
-the WISE convention used in the other dataflows.</p>
+This is a draft. It may still change.</p>
 </div>
 <p><strong>Table status:</strong> Required.
 <strong>Rows:</strong> one record per delivery, that is per country.</p>
@@ -459,42 +458,42 @@ when, under which licence, and the rights held over it. See
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code></p></td>
 <td><p>Title</p></td>
 <td><p>Title of the delivery.</p></td>
-<td><p>string</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">creatorOrganisationName</span></code></p></td>
 <td><p>Creator organisation</p></td>
 <td><p>Name of the organisation that produced the delivery.</p></td>
-<td><p>string</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">creatorElectronicMailAddress</span></code></p></td>
 <td><p>Creator e-mail address</p></td>
 <td><p>Contact address of the creator organisation.</p></td>
-<td><p>Email</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Email</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
 <td><p>Description</p></td>
 <td><p>Free text describing the delivery.</p></td>
-<td><p>string</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">created</span></code></p></td>
 <td><p>Created</p></td>
 <td><p>Date the delivery was produced.</p></td>
-<td><p>date</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">date</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">language</span></code></p></td>
 <td><p>Language</p></td>
 <td><p>Language or languages of the delivery.</p></td>
-<td><p>Language [1..n]</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Language</span></a> [1..n]</p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
@@ -508,28 +507,28 @@ when, under which licence, and the rights held over it. See
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rights</span></code></p></td>
 <td><p>Rights</p></td>
 <td><p>Statement of the rights held over the delivery.</p></td>
-<td><p>string</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rightsHolder</span></code></p></td>
 <td><p>Rights holder</p></td>
 <td><p>Organisation holding those rights.</p></td>
-<td><p>string</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">licenseDocument</span></code></p></td>
 <td><p>Licence document</p></td>
 <td><p>Document stating the licence, where it is not one of the standard licences.</p></td>
-<td><p>documentCode [0..n]</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">documentCode</span></a> [0..n]</p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">metadataDocument</span></code></p></td>
 <td><p>Metadata document</p></td>
 <td><p>Document holding further metadata about the delivery.</p></td>
-<td><p>documentCode [0..n]</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">documentCode</span></a> [0..n]</p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
@@ -642,8 +641,8 @@ when, under which licence, and the rights held over it. See
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

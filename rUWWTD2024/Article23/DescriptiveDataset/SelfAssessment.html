@@ -784,15 +784,14 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Draft baseline. The self-assessment fields were revised after the country consultation and are
-still under review.</p>
+This is a draft. It may still change.</p>
 </div>
 <p><strong>Table status:</strong> Required.
 <strong>Rows:</strong> one row per Member State.</p>
 <p>The table records the Member State’s own assessment, at national level, of compliance with
-Articles 3 to 8 at the time of the first programme. According to the draft, a Member State that
-is fully compliant with those Articles does not need to report the more detailed investment
-tables.</p>
+Articles 3 to 8 at the time of the first programme. According to the reporting guidance, a Member
+State that is fully compliant with those Articles does not need to report the more detailed
+investment tables.</p>
 <figure class="align-center" id="article23-selfassessment-classdiagram">
 <pre  class="mermaid">
         ---
@@ -820,7 +819,7 @@ classDef default fill:white,stroke:#000;
 classDef forFixing fill:white,stroke:#f00;
 
     </pre><figcaption>
-<p><span class="caption-number">Figure 8 </span><span class="caption-text">Article 23 - SelfAssessment - draft</span><a class="headerlink" href="#article23-selfassessment-classdiagram" title="Link to this image">#</a></p>
+<p><span class="caption-number">Figure 8 </span><span class="caption-text">Article 23 - SelfAssessment</span><a class="headerlink" href="#article23-selfassessment-classdiagram" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In <a class="reference internal" href="#article23-selfassessment-classdiagram"><span class="std std-numref">Figure 8</span></a>, <code class="docutils literal notranslate"><span class="pre">[1]</span></code> marks the Required fields
@@ -829,9 +828,9 @@ classDef forFixing fill:white,stroke:#f00;
 <section id="self-assessment-fields">
 <h2>Self-assessment fields<a class="headerlink" href="#self-assessment-fields" title="Link to this heading">#</a></h2>
 <p>Each field records the Member State’s own assessment, at national level, of compliance with one
-Article in the first programme. The draft notes that detailed information may not yet be
-available, so Articles 3 and 6 are assessed as the share of compliant agglomerations, Article 4 as
-a yes or no answer, Article 5 as a count of agglomerations, and Articles 7 and 8 as the share of
+Article in the first programme. The reporting guidance notes that detailed information may not yet
+be available, so Articles 3 and 6 are assessed as the share of compliant agglomerations, Article 4
+as a yes or no answer, Article 5 as a count of agglomerations, and Articles 7 and 8 as the share of
 compliant treatment plants of 150 000 p.e. and above.</p>
 <p>Each share is a percentage, a whole number from 0 to 100 (<code class="docutils literal notranslate"><span class="pre">Percentage</span></code>, <a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Data types</span></a>):
 for example <code class="docutils literal notranslate"><span class="pre">85</span></code> when 85 % comply, or <code class="docutils literal notranslate"><span class="pre">100</span></code> when all comply.</p>
@@ -867,14 +866,14 @@ agglomerations of 2 000 p.e. and above, and agglomerations of 1 000 to 1 999 p.e
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">article3Compliance2000andAbove</span></code></p></td>
 <td><p>Article 3 compliance, 2 000 p.e. and above</p></td>
 <td><p>Share of agglomerations of 2 000 p.e. and above that comply with Article 3, that is, that have a <a class="reference internal" href="../Terminology.html#art23-complete-collecting-system"><span class="std std-ref">complete collecting system</span></a>.</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">article3Compliance1000to1999</span></code></p></td>
 <td><p>Article 3 compliance, 1 000 to 1 999 p.e.</p></td>
 <td><p>Estimated share of agglomerations of 1 000 to 1 999 p.e. that comply with Article 3, that is, that have a <a class="reference internal" href="../Terminology.html#art23-complete-collecting-system"><span class="std std-ref">complete collecting system</span></a>.</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
 </tr>
@@ -888,35 +887,35 @@ agglomerations of 2 000 p.e. and above, and agglomerations of 1 000 to 1 999 p.e
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">article5ManagementPlanCount</span></code></p></td>
 <td><p>Article 5 management plans</p></td>
 <td><p>Number of agglomerations of 100 000 p.e. and above that already have an integrated urban wastewater management plan.</p></td>
-<td><p>nonNegativeValue</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">article6Compliance2000andAbove</span></code></p></td>
 <td><p>Article 6 compliance, 2 000 p.e. and above</p></td>
 <td><p>Share of agglomerations of 2 000 p.e. and above that comply with Article 6 (secondary treatment).</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">article6Compliance1000to1999</span></code></p></td>
 <td><p>Article 6 compliance, 1 000 to 1 999 p.e.</p></td>
 <td><p>Estimated share of agglomerations of 1 000 to 1 999 p.e. that comply with Article 6.</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">article7Compliance</span></code></p></td>
 <td><p>Article 7 compliance</p></td>
 <td><p>Share of treatment plants of 150 000 p.e. and above that meet the Article 7 tertiary treatment requirements.</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">article8Compliance</span></code></p></td>
 <td><p>Article 8 compliance</p></td>
 <td><p>Share of treatment plants of 150 000 p.e. and above that meet the Article 8 quaternary treatment requirements.</p></td>
-<td><p>Percentage</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Percentage</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>A whole number</p></td>
 </tr>
@@ -1035,8 +1034,8 @@ agglomeration data is not stated.</p>
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

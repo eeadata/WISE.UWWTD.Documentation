@@ -781,9 +781,7 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-This page describes the proposed measure-first model, which replaces the investment and funding
-fields of the UWWTP and Agglomeration tables and the OtherInvestment table
-. Nothing here is decided.</p>
+This is a draft. It may still change.</p>
 </div>
 <section id="measures-first">
 <h2>Measures first<a class="headerlink" href="#measures-first" title="Link to this heading">#</a></h2>
@@ -800,7 +798,8 @@ by source, and how far each part is secured.</p></li>
 <p>The <a class="reference internal" href="DescriptiveDataset/UWWTP.html#art23-uwwtp"><span class="std std-ref">UWWTP</span></a> and <a class="reference internal" href="DescriptiveDataset/Agglomeration.html#art23-agglomeration"><span class="std std-ref">Agglomeration</span></a> tables keep only the state of each listed
 plant or agglomeration: status, expected load and capacity. This follows the structure of the Water
 Framework Directive 4th cycle, where a <code class="docutils literal notranslate"><span class="pre">Measure</span></code> table is the main table and the capital
-expenditure of each measure is reported per cycle in a separate table, <code class="docutils literal notranslate"><span class="pre">ExpenditurePerMeasurePerSector</span></code>.</p>
+expenditure of each measure is reported per cycle in a separate table,
+<code class="docutils literal notranslate"><span class="pre">ExpenditurePerMeasurePerSector</span></code>.</p>
 <pre  class="mermaid">
         flowchart LR
   Measure[&quot;Measure&lt;br/&gt;types, plants or agglomerations,&lt;br/&gt;priority, dates, cost status&quot;]
@@ -835,8 +834,8 @@ codes in <code class="docutils literal notranslate"><span class="pre">euUWWTPCod
 <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>A measure in the collecting systems or individual systems of one or more identified
-agglomerations: new collecting systems, storm water overflow reduction, individual systems,
-measures resulting from an IUWMP, or renewal</p></td>
+agglomerations: new collecting systems, individual systems, measures resulting from an IUWMP
+(including storm water overflow reduction), or renewal</p></td>
 <td><p>A row in <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a> with <code class="docutils literal notranslate"><span class="pre">geographicalCoverage</span></code> = <code class="docutils literal notranslate"><span class="pre">listedObjects</span></code>, and the
 agglomerations’ codes in <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code></p></td>
 </tr>
@@ -948,13 +947,13 @@ with the Water Framework Directive reporting.</p>
 <li><p>the level of environmental impact of discharges of untreated urban wastewater and the related
 risks for the environment or human health.</p></li>
 </ul>
-<p>The Directive does not link priority to the timing of completion. In the proposed model each
+<p>The Directive does not link priority to the timing of completion. In the measure model each
 measure has its own <code class="docutils literal notranslate"><span class="pre">prioritisation</span></code>, High, Medium or Low, and <code class="docutils literal notranslate"><span class="pre">prioritisationReference</span></code> in
 <a class="reference internal" href="DescriptiveDataset/MSSummary.html#art23-mssummary"><span class="std std-ref">MSSummary</span></a> points to the national prioritisation methodology.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>The draft description adds that “‘High’ should be used for projects that are scheduled for
-earlier completion relative to others”. A proposal to remove this link is under consideration,
+<p>The reporting guidance adds that “‘High’ should be used for projects that are scheduled for
+earlier completion relative to others”. This link may not suit every case,
 because high-priority projects can be complex and take longer to complete
 .</p>
 </div>
@@ -985,8 +984,8 @@ individual systems.</p></li>
 </ul>
 <p>Articles 3(3) and 6(5) set out how the load of an agglomeration and the load entering a plant are
 calculated: from the maximum average weekly load during the year, excluding unusual weather
-situations. The draft does not say whether projected loads should be estimated on the same basis
-.</p>
+situations. The reporting guidance does not say whether projected loads should be estimated on the
+same basis.</p>
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
@@ -995,22 +994,22 @@ the tables to adding the money back up: several measures at one plant, a collect
 individual systems in one agglomeration, several funds for one project, a cost not yet known, part
 of the money still to be found, and a national renewal programme.</p>
 </section>
-<section id="from-the-draft-fields-to-the-measure-model">
-<h2>From the draft fields to the measure model<a class="headerlink" href="#from-the-draft-fields-to-the-measure-model" title="Link to this heading">#</a></h2>
+<section id="from-the-earlier-fields-to-the-measure-model">
+<h2>From the earlier fields to the measure model<a class="headerlink" href="#from-the-earlier-fields-to-the-measure-model" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table" id="id2">
-<caption><span class="caption-number">Table 54 </span><span class="caption-text">Where the draft investment fields go</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 54 </span><span class="caption-text">Where the earlier investment fields go</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 45.0%" />
 <col style="width: 55.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Draft fields</p></th>
+<tr class="row-odd"><th class="head"><p>Earlier fields</p></th>
 <th class="head"><p>In the measure model</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">treatmentPlantMeasure</span></code>, <code class="docutils literal notranslate"><span class="pre">agglomerationMeasure</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">uwwtdMeasureType</span></code> in <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>, one or more types per measure, as in the draft</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uwwtdMeasureType</span></code> in <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>, one or more types per measure, as before</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measureText</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">measureText</span></code> in <a class="reference internal" href="DescriptiveDataset/Measure.html#art23-measure"><span class="std std-ref">Measure</span></a></p></td>
@@ -1063,7 +1062,7 @@ of the money still to be found, and a national renewal programme.</p>
 <section id="art23-quality-checks">
 <span id="quality-checks"></span><h2>Quality checks<a class="headerlink" href="#art23-quality-checks" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-number">Table 55 </span><span class="caption-text">Proposed quality checks for the measure tables</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 55 </span><span class="caption-text">Quality checks for the measure tables</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 10.0%" />
 <col style="width: 22.0%" />
@@ -1254,7 +1253,7 @@ than 0; neither is negative</p></td>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dates">Dates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#projected-loads-and-capacity">Projected loads and capacity</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-draft-fields-to-the-measure-model">From the draft fields to the measure model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-earlier-fields-to-the-measure-model">From the earlier fields to the measure model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#art23-quality-checks">Quality checks</a></li>
 </ul>
   </nav></div>
@@ -1310,8 +1309,8 @@ than 0; neither is negative</p></td>
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../AGENTS.md">AGENTS.md</a> first. It says where the

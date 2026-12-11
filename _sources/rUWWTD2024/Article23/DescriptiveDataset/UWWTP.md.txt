@@ -2,10 +2,7 @@
 # UWWTP
 
 :::{warning} Draft
-Draft baseline. Which plants must be listed and the status codelist are still under discussion
-(see the open issues linked below). In the proposed measure-first model, measures, dates,
-investment costs and funding are reported in {ref}`art23-measure` and its related tables, not
-here ({ref}`art23-oi-measure-model`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Conditional. Required for each treatment plant listed in the `euUWWTPCode` of a
@@ -19,15 +16,15 @@ The plant's name and location are reported there, not here. A plant reported for
 reported there first, and its code must have been accepted before this table can refer to it
 ({ref}`sp-references`).
 
-The draft lists plants that are currently non-compliant, face upcoming deadlines, or are at risk
-of future non-compliance, for example because of capacity constraints, more stringent
+The reporting guidance lists plants that are currently non-compliant, face upcoming deadlines, or
+are at risk of future non-compliance, for example because of capacity constraints, more stringent
 requirements from the risk assessment or urban development. Whether compliant plants with planned
 renewal must also be listed is open ({ref}`art23-oi-scope`). The measures planned at a plant are
 reported in {ref}`art23-measure`, with the plant's code in `euUWWTPCode`.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_UWWTP_ClassDiagram.mmd
 :name: Article23_UWWTP_ClassDiagram
-:caption: Article 23 - UWWTP - draft
+:caption: Article 23 - UWWTP
 :align: center
 ```
 
@@ -44,7 +41,7 @@ Optional ones ({ref}`art23-requirement-status`).
 * **Measures at the plant.** Report each measure in {ref}`art23-measure`, with the plant's code in
   `euUWWTPCode`. Several measures at one plant are several rows there, each with its own dates and
   cost.
-* **Reference year.** The draft does not define the reference year of `status`
+* **Reference year.** The reporting guidance does not define the reference year of `status`
   ({ref}`art23-oi-reference-dates`).
 
 ## Related open issues

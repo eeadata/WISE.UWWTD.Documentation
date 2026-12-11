@@ -2,8 +2,7 @@
 # Tables and fields
 
 :::{warning} Draft
-The tables follow the draft baseline and the proposed measure-first model
-({ref}`art23-oi-measure-model`). They are not final.
+This is a draft. It may still change.
 :::
 
 This page shows every table and field of the dataflow on one page: the private dataset and the
@@ -39,19 +38,19 @@ gives the definition, condition and codelist of every field.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Tables_Programme_ClassDiagram.mmd
 :name: Article23_Tables_Programme_ClassDiagram
-:caption: Article 23 - programme and self-assessment - draft
+:caption: Article 23 - programme and self-assessment
 :align: center
 ```
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Tables_Derogations_ClassDiagram.mmd
 :name: Article23_Tables_Derogations_ClassDiagram
-:caption: Article 23 - derogations, with the link to the spatial points - draft
+:caption: Article 23 - derogations, with the link to the spatial points
 :align: center
 ```
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Tables_Measures_ClassDiagram.mmd
 :name: Article23_Tables_Measures_ClassDiagram
-:caption: Article 23 - measures, costs, plants and agglomerations - draft
+:caption: Article 23 - measures, costs, plants and agglomerations
 :align: center
 ```
 

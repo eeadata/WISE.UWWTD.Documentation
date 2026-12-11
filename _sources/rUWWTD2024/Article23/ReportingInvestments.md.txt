@@ -2,9 +2,7 @@
 # Reporting measures and costs
 
 :::{warning} Draft
-This page describes the proposed measure-first model, which replaces the investment and funding
-fields of the UWWTP and Agglomeration tables and the OtherInvestment table
-({ref}`art23-oi-measure-model`). Nothing here is decided.
+This is a draft. It may still change.
 :::
 
 ## Measures first
@@ -22,7 +20,8 @@ is financed from one or more sources:
 The {ref}`art23-uwwtp` and {ref}`art23-agglomeration` tables keep only the state of each listed
 plant or agglomeration: status, expected load and capacity. This follows the structure of the Water
 Framework Directive 4th cycle, where a `Measure` table is the main table and the capital
-expenditure of each measure is reported per cycle in a separate table, `ExpenditurePerMeasurePerSector`.
+expenditure of each measure is reported per cycle in a separate table,
+`ExpenditurePerMeasurePerSector`.
 
 ```{mermaid}
 flowchart LR
@@ -52,8 +51,8 @@ flowchart LR
     codes in `euUWWTPCode`, and the codes of the agglomerations they serve in
     `euAgglomerationCode`
 * - A measure in the collecting systems or individual systems of one or more identified
-    agglomerations: new collecting systems, storm water overflow reduction, individual systems,
-    measures resulting from an IUWMP, or renewal
+    agglomerations: new collecting systems, individual systems, measures resulting from an IUWMP
+    (including storm water overflow reduction), or renewal
   - A row in {ref}`art23-measure` with `geographicalCoverage` = `listedObjects`, and the
     agglomerations' codes in `euAgglomerationCode`
 * - Renewal for the whole Member State, such as the nationwide renewal of collecting systems
@@ -159,13 +158,13 @@ Article 23(1)(b) requires a prioritisation of investments related to:
 * the level of environmental impact of discharges of untreated urban wastewater and the related
   risks for the environment or human health.
 
-The Directive does not link priority to the timing of completion. In the proposed model each
+The Directive does not link priority to the timing of completion. In the measure model each
 measure has its own `prioritisation`, High, Medium or Low, and `prioritisationReference` in
 {ref}`art23-mssummary` points to the national prioritisation methodology.
 
 :::{important}
-The draft description adds that "'High' should be used for projects that are scheduled for
-earlier completion relative to others". A proposal to remove this link is under consideration,
+The reporting guidance adds that "'High' should be used for projects that are scheduled for
+earlier completion relative to others". This link may not suit every case,
 because high-priority projects can be complex and take longer to complete
 ({ref}`art23-oi-prioritisation`).
 :::
@@ -193,8 +192,8 @@ because high-priority projects can be complex and take longer to complete
 
 Articles 3(3) and 6(5) set out how the load of an agglomeration and the load entering a plant are
 calculated: from the maximum average weekly load during the year, excluding unusual weather
-situations. The draft does not say whether projected loads should be estimated on the same basis
-({ref}`art23-oi-loads`).
+situations. The reporting guidance does not say whether projected loads should be estimated on the
+same basis ({ref}`art23-oi-loads`).
 
 ## Examples
 
@@ -203,16 +202,16 @@ the tables to adding the money back up: several measures at one plant, a collect
 individual systems in one agglomeration, several funds for one project, a cost not yet known, part
 of the money still to be found, and a national renewal programme.
 
-## From the draft fields to the measure model
+## From the earlier fields to the measure model
 
-:::{list-table} Where the draft investment fields go
+:::{list-table} Where the earlier investment fields go
 :header-rows: 1
 :widths: 45 55
 
-* - Draft fields
+* - Earlier fields
   - In the measure model
 * - `treatmentPlantMeasure`, `agglomerationMeasure`
-  - `uwwtdMeasureType` in {ref}`art23-measure`, one or more types per measure, as in the draft
+  - `uwwtdMeasureType` in {ref}`art23-measure`, one or more types per measure, as before
 * - `measureText`
   - `measureText` in {ref}`art23-measure`
 * - `prioritisation` of plants and agglomerations
@@ -249,7 +248,7 @@ of the money still to be found, and a national renewal programme.
 (art23-quality-checks)=
 ## Quality checks
 
-:::{list-table} Proposed quality checks for the measure tables
+:::{list-table} Quality checks for the measure tables
 :header-rows: 1
 :widths: 10 22 54 14
 

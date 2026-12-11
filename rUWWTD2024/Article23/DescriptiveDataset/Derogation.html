@@ -784,10 +784,10 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Legal conditions on this page are taken from Directive (EU) 2024/3019. The one-row-per-provision
-structure is a proposal, and field design is not final.</p>
+This is a draft. It may still change.</p>
 </div>
-<p><strong>Table status:</strong> Required in the first programme. After that, the draft asks for the table only
+<p><strong>Table status:</strong> Required in the first programme. After that, the reporting guidance asks for the
+table only
 if derogation requests change.
 <strong>Rows:</strong> one row per extension provision, three rows per Member State: Articles 3(2), 6(3) and
 7(4). <code class="docutils literal notranslate"><span class="pre">derogationType</span></code> is the primary key. A provision under which no extension is requested has a
@@ -806,7 +806,7 @@ programme and are listed per agglomeration, in <a class="reference internal" hre
 <li><p>less stringent treatment under Article 6(4), which is not a deadline extension, in
 <a class="reference internal" href="LessStringentTreatment.html#art23-lessstringenttreatment"><span class="std std-ref">LessStringentTreatment</span></a>.</p></li>
 </ul>
-<p>Other derogations in the Directive, such as Article 7(8), are not part of the draft.</p>
+<p>Other derogations in the Directive, such as Article 7(8), are not part of the reporting format.</p>
 <figure class="align-center" id="article23-derogation-classdiagram">
 <pre  class="mermaid">
         ---
@@ -837,7 +837,7 @@ classDef default fill:white,stroke:#000;
 classDef forFixing fill:white,stroke:#f00;
 
     </pre><figcaption>
-<p><span class="caption-number">Figure 9 </span><span class="caption-text">Article 23 - Derogation - draft</span><a class="headerlink" href="#article23-derogation-classdiagram" title="Link to this image">#</a></p>
+<p><span class="caption-number">Figure 9 </span><span class="caption-text">Article 23 - Derogation</span><a class="headerlink" href="#article23-derogation-classdiagram" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In <a class="reference internal" href="#article23-derogation-classdiagram"><span class="std std-numref">Figure 9</span></a>, <code class="docutils literal notranslate"><span class="pre">[1]</span></code> marks the Required fields and <code class="docutils literal notranslate"><span class="pre">[0..1]</span></code> the
@@ -969,7 +969,7 @@ Plants treating 150 000 p.e. and above must still meet the deadlines of Article 
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extendedDeadlineYear</span></code></p></td>
 <td><p>Extended deadline</p></td>
 <td><p>The year by the end of which the requirement will be met, under the extension.</p></td>
-<td><p>gYear</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">gYear</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">derogationStatus</span></code> = <code class="docutils literal notranslate"><span class="pre">requested</span></code></p></td>
 </tr>
@@ -983,28 +983,28 @@ Plants treating 150 000 p.e. and above must still meet the deadlines of Article 
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">agglomerationsNotMeeting</span></code></p></td>
 <td><p>Agglomerations not meeting the requirement</p></td>
 <td><p>Number of agglomerations concerned not meeting the requirement on 1 January 2025.</p></td>
-<td><p>nonNegativeValue</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">derogationStatus</span></code> = <code class="docutils literal notranslate"><span class="pre">requested</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">agglomerationsMeeting</span></code></p></td>
 <td><p>Agglomerations meeting the requirement</p></td>
 <td><p>Number of agglomerations concerned meeting the requirement on 1 January 2025.</p></td>
-<td><p>nonNegativeValue</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">eligibilityCriterion</span></code> = <code class="docutils literal notranslate"><span class="pre">shareOfAgglomerations</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loadNotMeeting</span></code></p></td>
 <td><p>Load not meeting the requirement</p></td>
 <td><p>Generated load of the agglomerations concerned not meeting the requirement on 1 January 2025.</p></td>
-<td><p>nonNegativeValue (p.e.)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (p.e.)</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">eligibilityCriterion</span></code> = <code class="docutils literal notranslate"><span class="pre">shareOfLoad</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loadMeeting</span></code></p></td>
 <td><p>Load meeting the requirement</p></td>
 <td><p>Generated load of the agglomerations concerned meeting the requirement on 1 January 2025.</p></td>
-<td><p>nonNegativeValue (p.e.)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (p.e.)</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">eligibilityCriterion</span></code> = <code class="docutils literal notranslate"><span class="pre">shareOfLoad</span></code></p></td>
 </tr>
@@ -1018,14 +1018,14 @@ Plants treating 150 000 p.e. and above must still meet the deadlines of Article 
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reasonReference</span></code></p></td>
 <td><p>Reason reference</p></td>
 <td><p>Reference to the technical or economic reasons justifying the extension.</p></td>
-<td><p>referenceCode</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">referenceCode</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">derogationStatus</span></code> = <code class="docutils literal notranslate"><span class="pre">requested</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">investmentPlanReference</span></code></p></td>
 <td><p>Investment plan reference</p></td>
 <td><p>Reference to the plan detailing the investments needed to meet the requirement within the extended deadline.</p></td>
-<td><p>referenceCode</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">referenceCode</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">derogationStatus</span></code> = <code class="docutils literal notranslate"><span class="pre">requested</span></code></p></td>
 </tr>
@@ -1056,7 +1056,7 @@ allows them to be counted across Member States.</p>
 <section id="quality-checks">
 <h2>Quality checks<a class="headerlink" href="#quality-checks" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table" id="id4">
-<caption><span class="caption-number">Table 18 </span><span class="caption-text">Proposed quality checks for the Derogation table</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 18 </span><span class="caption-text">Quality checks for the Derogation table</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 10.0%" />
 <col style="width: 70.0%" />
@@ -1105,14 +1105,14 @@ calculated share and the Member State</p></td>
 <p>The previous design had one row per Member State, with the same questions repeated for each
 provision under prefixed names.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id5">
-<caption><span class="caption-number">Table 19 </span><span class="caption-text">Previous fields and their place in the proposal</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 19 </span><span class="caption-text">Previous fields and their place in the current design</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 55.0%" />
 <col style="width: 45.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Previous</p></th>
-<th class="head"><p>Proposal</p></th>
+<th class="head"><p>Current design</p></th>
 </tr>
 </thead>
 <tbody>
@@ -1154,7 +1154,7 @@ as a number of whole years</p></td>
 </div>
 <p>The previous design allowed, for Article 3(2), either the numbers of agglomerations or the loads,
 so the number not meeting the requirement could be left out; for Article 6(3) it required all four
-numbers. The proposal always requires the number not meeting the requirement, and the other
+numbers. The current design always requires the number not meeting the requirement, and the other
 numbers only for the chosen criterion.</p>
 </section>
 </section>
@@ -1264,8 +1264,8 @@ numbers only for the chosen criterion.</p>
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

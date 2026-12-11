@@ -2,8 +2,7 @@
 # CulturalHeritageExtension
 
 :::{warning} Draft
-Legal conditions on this page are taken from Directive (EU) 2024/3019. The table is a proposal,
-and field design is not final ({ref}`art23-oi-derogation`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Conditional. Required in a programme update where a Member State establishes
@@ -25,7 +24,7 @@ implementation, the first programme does not ask about it.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_CulturalHeritageExtension_ClassDiagram.mmd
 :name: Article23_CulturalHeritageExtension_ClassDiagram
-:caption: Article 23 - CulturalHeritageExtension - draft
+:caption: Article 23 - CulturalHeritageExtension
 :align: center
 ```
 
@@ -39,7 +38,7 @@ and `[1..n]` a Required field that accepts several values ({ref}`art23-requireme
 
 ## Quality checks
 
-:::{list-table} Proposed quality checks for the CulturalHeritageExtension table
+:::{list-table} Quality checks for the CulturalHeritageExtension table
 :header-rows: 1
 :widths: 10 70 20
 

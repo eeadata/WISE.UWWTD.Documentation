@@ -2,19 +2,19 @@
 # Data model overview
 
 :::{warning} Draft
-The table structure below is the draft baseline. It is not final.
+This is a draft. It may still change.
 :::
 
 The dataflow is delivered as three datasets, following the WISE convention used in the other
 dataflows: a private dataset for the contact details, the descriptive dataset with the tables of
-the draft reporting format, and a documents dataset holding the delivery metadata and every
+the reporting format, and a documents dataset holding the delivery metadata and every
 document the programme refers to.
 
 ## Datasets and tables
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Datasets_Flowchart.mmd
 :name: Article23_Datasets_Flowchart
-:caption: Article 23 - the three datasets and their tables - draft
+:caption: Article 23 - the three datasets and their tables
 :align: center
 ```
 
@@ -27,7 +27,7 @@ where the licence or further metadata is delivered as one.
 
 Measures are the main object of the programme: each measure has one row in Measure, lists the
 plants or agglomerations it concerns, and gives its sources of financing in MeasureFinancing
-({ref}`art23-investments`). This is a proposal ({ref}`art23-oi-measure-model`).
+({ref}`art23-investments`).
 
 (art23-spatial-links)=
 ## Links to the spatial points
@@ -44,7 +44,7 @@ a spatial points object of the expected scheme.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_SpatialLinks_Flowchart.mmd
 :name: Article23_SpatialLinks_Flowchart
-:caption: Article 23 - links to the spatial points, by thematicIdIdentifier and scheme - draft
+:caption: Article 23 - links to the spatial points, by thematicIdIdentifier and scheme
 :align: center
 ```
 

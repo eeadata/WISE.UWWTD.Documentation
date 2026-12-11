@@ -2,9 +2,7 @@
 # Measure
 
 :::{warning} Draft
-Proposal for a measure-first model, replacing the investment and funding fields of the UWWTP and
-Agglomeration tables and the OtherInvestment table. It follows the structure of the Water
-Framework Directive 4th-cycle `Measure` table where that makes sense ({ref}`art23-oi-measure-model`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Conditional. Required where the programme plans measures in collecting systems,
@@ -30,7 +28,7 @@ plant serves.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Measure_ClassDiagram.mmd
 :name: Article23_Measure_ClassDiagram
-:caption: Article 23 - Measure - draft
+:caption: Article 23 - Measure
 :align: center
 ```
 

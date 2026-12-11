@@ -784,10 +784,7 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Draft baseline. Which plants must be listed and the status codelist are still under discussion
-(see the open issues linked below). In the proposed measure-first model, measures, dates,
-investment costs and funding are reported in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a> and its related tables, not
-here.</p>
+This is a draft. It may still change.</p>
 </div>
 <p><strong>Table status:</strong> Conditional. Required for each treatment plant listed in the <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code> of a
 measure in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>.
@@ -798,8 +795,8 @@ capacity. Each row refers to a treatment plant in the <a class="reference intern
 The plant’s name and location are reported there, not here. A plant reported for the first time is
 reported there first, and its code must have been accepted before this table can refer to it
 (<a class="reference internal" href="../../SpatialPoints/index.html#sp-references"><span class="std std-ref">Use by Article 22 and Article 23 reporting</span></a>).</p>
-<p>The draft lists plants that are currently non-compliant, face upcoming deadlines, or are at risk
-of future non-compliance, for example because of capacity constraints, more stringent
+<p>The reporting guidance lists plants that are currently non-compliant, face upcoming deadlines, or
+are at risk of future non-compliance, for example because of capacity constraints, more stringent
 requirements from the risk assessment or urban development. Whether compliant plants with planned
 renewal must also be listed is open. The measures planned at a plant are
 reported in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>, with the plant’s code in <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code>.</p>
@@ -827,7 +824,7 @@ classDef default fill:white,stroke:#000;
 classDef forFixing fill:white,stroke:#f00;
 
     </pre><figcaption>
-<p><span class="caption-number">Figure 14 </span><span class="caption-text">Article 23 - UWWTP - draft</span><a class="headerlink" href="#article23-uwwtp-classdiagram" title="Link to this image">#</a></p>
+<p><span class="caption-number">Figure 14 </span><span class="caption-text">Article 23 - UWWTP</span><a class="headerlink" href="#article23-uwwtp-classdiagram" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In <a class="reference internal" href="#article23-uwwtp-classdiagram"><span class="std std-numref">Figure 14</span></a>, <code class="docutils literal notranslate"><span class="pre">[1]</span></code> marks the Required fields and <code class="docutils literal notranslate"><span class="pre">[0..1]</span></code> the
@@ -857,7 +854,7 @@ Optional ones (<a class="reference internal" href="../Terminology.html#art23-req
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code></p></td>
 <td><p>Plant code</p></td>
 <td><p>Code of the treatment plant. Primary key. It matches the <code class="docutils literal notranslate"><span class="pre">thematicIdIdentifier</span></code> of the treatment plant in the spatial points dataflow, whose scheme is <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code>: the field is named after the scheme, as in the Water Framework Directive reporting.</p></td>
-<td><p>wiseIdentifier</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">wiseIdentifier</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>Accepted code of a treatment plant of the country in <a class="reference internal" href="../../SpatialPoints/UWWTP.html#sp-uwwtp"><span class="std std-ref">UWWTP</span></a></p></td>
 </tr>
@@ -871,21 +868,21 @@ Optional ones (<a class="reference internal" href="../Terminology.html#art23-req
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expectedLoad</span></code></p></td>
 <td><p>Expected load</p></td>
 <td><p>Planned load entering the plant at the expected date of compliance.</p></td>
-<td><p>nonNegativeValue (p.e.)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (p.e.)</p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expectedCapacity</span></code></p></td>
 <td><p>Expected capacity</p></td>
 <td><p>Planned organic design capacity of the plant.</p></td>
-<td><p>nonNegativeValue (p.e.)</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">nonNegativeValue</span></a> (p.e.)</p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remarks</span></code></p></td>
 <td><p>Remarks</p></td>
 <td><p>Any relevant comment on the plant.</p></td>
-<td><p>string1000</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string1000</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
@@ -900,7 +897,7 @@ Optional ones (<a class="reference internal" href="../Terminology.html#art23-req
 <li><p><strong>Measures at the plant.</strong> Report each measure in <a class="reference internal" href="Measure.html#art23-measure"><span class="std std-ref">Measure</span></a>, with the plant’s code in
 <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code>. Several measures at one plant are several rows there, each with its own dates and
 cost.</p></li>
-<li><p><strong>Reference year.</strong> The draft does not define the reference year of <code class="docutils literal notranslate"><span class="pre">status</span></code>
+<li><p><strong>Reference year.</strong> The reporting guidance does not define the reference year of <code class="docutils literal notranslate"><span class="pre">status</span></code>
 .</p></li>
 </ul>
 </section>
@@ -1009,8 +1006,8 @@ cost.</p></li>
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

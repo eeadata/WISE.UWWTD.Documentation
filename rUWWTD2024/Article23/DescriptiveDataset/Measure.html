@@ -784,9 +784,7 @@ window.runMermaid = runMermaid;</script>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Draft
-Proposal for a measure-first model, replacing the investment and funding fields of the UWWTP and
-Agglomeration tables and the OtherInvestment table. It follows the structure of the Water
-Framework Directive 4th-cycle <code class="docutils literal notranslate"><span class="pre">Measure</span></code> table where that makes sense.</p>
+This is a draft. It may still change.</p>
 </div>
 <p><strong>Table status:</strong> Conditional. Required where the programme plans measures in collecting systems,
 individual systems or treatment plants, or the renewal of existing infrastructure.
@@ -844,7 +842,7 @@ classDef default fill:white,stroke:#000;
 classDef forFixing fill:white,stroke:#f00;
 
     </pre><figcaption>
-<p><span class="caption-number">Figure 12 </span><span class="caption-text">Article 23 - Measure - draft</span><a class="headerlink" href="#article23-measure-classdiagram" title="Link to this image">#</a></p>
+<p><span class="caption-number">Figure 12 </span><span class="caption-text">Article 23 - Measure</span><a class="headerlink" href="#article23-measure-classdiagram" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In <a class="reference internal" href="#article23-measure-classdiagram"><span class="std std-numref">Figure 12</span></a>, <code class="docutils literal notranslate"><span class="pre">[1]</span></code> marks the Required fields and <code class="docutils literal notranslate"><span class="pre">[0..1]</span></code> the
@@ -874,34 +872,34 @@ Optional and Conditional ones (<a class="reference internal" href="../Terminolog
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measureCode</span></code></p></td>
 <td><p>Measure code</p></td>
 <td><p>Unique, persistent code of the measure. The same measure keeps the same code in later updates of the programme, so that its progress can be followed. Primary key.</p></td>
-<td><p>wiseIdentifier</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">wiseIdentifier</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measureName</span></code></p></td>
 <td><p>Measure name</p></td>
 <td><p>The original descriptive name of the measure, or an English translation of it.</p></td>
-<td><p>string255</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string255</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measureNameLanguage</span></code></p></td>
 <td><p>Measure name language</p></td>
 <td><p>Language of <code class="docutils literal notranslate"><span class="pre">measureName</span></code>, as a code from the ISO 639-2 vocabulary.</p></td>
-<td><p>Language</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">Language</span></a></p></td>
 <td><p>Required</p></td>
 <td><p><a class="reference internal" href="../../SpatialPoints/Codelists.html#sp-cl-language"><span class="std std-ref">Language</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measureReference</span></code></p></td>
 <td><p>Measure reference</p></td>
 <td><p>Place in a document that describes the measure, where there is one.</p></td>
-<td><p>referenceCode</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">referenceCode</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uwwtdMeasureType</span></code></p></td>
 <td><p>Measure type</p></td>
-<td><p>Type or types of the measure, by the article of the Directive they implement. Select one or more, as in the draft format. All the types of a measure concern the same kind of object: treatment plants, or agglomerations.</p></td>
+<td><p>Type or types of the measure, by the article of the Directive they implement. Select one or more. All the types of a measure concern the same kind of object: treatment plants, or agglomerations.</p></td>
 <td><p>UWWTDMeasureType [1..n]</p></td>
 <td><p>Required</p></td>
 <td><p><a class="reference internal" href="../Codelists.html#art23-cl-measure-type"><span class="std std-ref">Measure type</span></a></p></td>
@@ -909,7 +907,7 @@ Optional and Conditional ones (<a class="reference internal" href="../Terminolog
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measureText</span></code></p></td>
 <td><p>Other measure description</p></td>
 <td><p>Description of another appropriate measure under Article 18(2).</p></td>
-<td><p>string1000</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string1000</span></a></p></td>
 <td><p>Conditional</p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">uwwtdMeasureType</span></code> includes <code class="docutils literal notranslate"><span class="pre">otherMeasureArticle18_2</span></code></p></td>
 </tr>
@@ -923,14 +921,14 @@ Optional and Conditional ones (<a class="reference internal" href="../Terminolog
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code></p></td>
 <td><p>Treatment plants</p></td>
 <td><p>Codes of the treatment plants the measure concerns, as in the spatial points dataflow. Several codes are separated by commas. The identifier scheme is always <code class="docutils literal notranslate"><span class="pre">euUWWTPCode</span></code>.</p></td>
-<td><p>wiseIdentifier [0..n]</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">wiseIdentifier</span></a> [0..n]</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">geographicalCoverage</span></code> = <code class="docutils literal notranslate"><span class="pre">listedObjects</span></code> and the measure types concern treatment plants; empty otherwise. Accepted codes in <a class="reference internal" href="../../SpatialPoints/UWWTP.html#sp-uwwtp"><span class="std std-ref">UWWTP</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code></p></td>
 <td><p>Agglomerations</p></td>
 <td><p>Codes of the agglomerations the measure concerns, as in the spatial points dataflow. For a measure at treatment plants, the agglomerations those plants serve. Several codes are separated by commas. The identifier scheme is always <code class="docutils literal notranslate"><span class="pre">euAgglomerationCode</span></code>.</p></td>
-<td><p>wiseIdentifier [0..n]</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">wiseIdentifier</span></a> [0..n]</p></td>
 <td><p>Conditional</p></td>
 <td><p>Required if <code class="docutils literal notranslate"><span class="pre">geographicalCoverage</span></code> = <code class="docutils literal notranslate"><span class="pre">listedObjects</span></code>, for every measure type; empty otherwise. Accepted codes in <a class="reference internal" href="../../SpatialPoints/Agglomeration.html#sp-agglomeration"><span class="std std-ref">Agglomeration</span></a></p></td>
 </tr>
@@ -977,7 +975,7 @@ Optional and Conditional ones (<a class="reference internal" href="../Terminolog
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">implementationPeriod</span></code></p></td>
 <td><p>Implementation period</p></td>
 <td><p>Range of years from the year in which the works start, or are expected to start, to the year in which the measure is expected to be completed, both included, for example <code class="docutils literal notranslate"><span class="pre">[2028,2033]</span></code>. For a measure at a treatment plant, the completion year is the year of expected compliance, meaning 12 months of compliant samples. Where the start year is not known, the lower bound is left open: <code class="docutils literal notranslate"><span class="pre">[,2036]</span></code>.</p></td>
-<td><p>range</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">range</span></a></p></td>
 <td><p>Required</p></td>
 <td><p>Upper bound always given</p></td>
 </tr>
@@ -1018,7 +1016,7 @@ Optional and Conditional ones (<a class="reference internal" href="../Terminolog
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remarks</span></code></p></td>
 <td><p>Remarks</p></td>
 <td><p>Any relevant comment on the measure.</p></td>
-<td><p>string1000</p></td>
+<td><p><a class="reference internal" href="../Terminology.html#art23-data-types"><span class="std std-ref">string1000</span></a></p></td>
 <td><p>Optional</p></td>
 <td><p>–</p></td>
 </tr>
@@ -1164,8 +1162,8 @@ measure is the sum of both expenditure fields over its rows.</p></li>
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../../AGENTS.md">AGENTS.md</a> first. It says where the

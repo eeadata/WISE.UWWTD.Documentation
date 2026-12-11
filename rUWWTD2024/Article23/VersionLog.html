@@ -420,6 +420,11 @@
                   
   <aside class="draft-banner" role="note">Draft – under review &amp; revision</aside><section class="tex2jax_ignore mathjax_ignore" id="art23-version-log">
 <span id="version-log"></span><h1>Version log<a class="headerlink" href="#art23-version-log" title="Link to this heading">#</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Draft
+This is a draft. It may still change.</p>
+</div>
 <p>The changes to the Article 23 documentation and specification, version by version, newest first.
 The full list of changes to the tables, fields and code lists of each released version is in its
 <a class="reference external" href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases">release</a> (<a class="reference internal" href="../index.html#spec-versions"><span class="std std-ref">Versions</span></a>).</p>
@@ -429,7 +434,30 @@ The full list of changes to the tables, fields and code lists of each released v
 <p>Not yet confirmed.</p>
 </div>
 <section id="not-yet-released">
-<h2>0.3.0 - not yet released<a class="headerlink" href="#not-yet-released" title="Link to this heading">#</a></h2>
+<h2>0.4.0 - not yet released<a class="headerlink" href="#not-yet-released" title="Link to this heading">#</a></h2>
+<section id="december-2026-storm-water-overflow-measures-under-management-plans">
+<h3>11 December 2026: storm water overflow measures under management plans<a class="headerlink" href="#december-2026-storm-water-overflow-measures-under-management-plans" title="Link to this heading">#</a></h3>
+<p>The measure type <code class="docutils literal notranslate"><span class="pre">stormWaterOverflowReduction</span></code> is removed: reducing storm water overflows is part
+of an integrated urban wastewater management plan (Annex V). The definition of
+<code class="docutils literal notranslate"><span class="pre">managementPlanMeasures</span></code> now includes the storm water overflow measures of a plan
+(<a class="reference internal" href="Codelists.html#art23-cl-measure-type"><span class="std std-ref">Measure type</span></a>). A breaking change: a delivery with the removed value is no longer
+valid.</p>
+</section>
+<section id="december-2026-data-types-linked-capital-expenditure-by-cycle">
+<h3>11 December 2026: data types linked, capital expenditure by cycle<a class="headerlink" href="#december-2026-data-types-linked-capital-expenditure-by-cycle" title="Link to this heading">#</a></h3>
+<p>In the field tables, each data type links to its definition in <a class="reference internal" href="Terminology.html#art23-data-types"><span class="std std-ref">Data types</span></a>, and
+<code class="docutils literal notranslate"><span class="pre">gYear</span></code> is defined as a four-digit year. The table of cycles in <a class="reference internal" href="Timing.html#art23-cycles"><span class="std std-ref">Cycles</span></a> says that the
+2nd and 3rd cycles share <code class="docutils literal notranslate"><span class="pre">totalCapitalExpenditureAfter1stCycle</span></code>. A text change only.</p>
+</section>
+<section id="december-2026-one-draft-notice-per-page">
+<h3>9 December 2026: one draft notice per page<a class="headerlink" href="#december-2026-one-draft-notice-per-page" title="Link to this heading">#</a></h3>
+<p>Each page has the same short Draft box, and the text no longer repeats that the format is a draft.
+The codelist captions lose “Proposed”, and the definition of <code class="docutils literal notranslate"><span class="pre">uwwtdMeasureType</span></code> no longer refers to
+the earlier format. A text change only.</p>
+</section>
+</section>
+<section id="december-2026">
+<h2>0.3.0 - 8 December 2026<a class="headerlink" href="#december-2026" title="Link to this heading">#</a></h2>
 <section id="proposed-7-december-2026-complete-collecting-system">
 <h3>Proposed, 7 December 2026: complete collecting system<a class="headerlink" href="#proposed-7-december-2026-complete-collecting-system" title="Link to this heading">#</a></h3>
 <p>Proposed in reply to the comments of DE and SK in the May 2026 consultation, on what counts as a
@@ -534,7 +562,13 @@ columns.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-yet-released">0.3.0 - not yet released</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-yet-released">0.4.0 - not yet released</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026-storm-water-overflow-measures-under-management-plans">11 December 2026: storm water overflow measures under management plans</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026-data-types-linked-capital-expenditure-by-cycle">11 December 2026: data types linked, capital expenditure by cycle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026-one-draft-notice-per-page">9 December 2026: one draft notice per page</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026">0.3.0 - 8 December 2026</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-7-december-2026-complete-collecting-system">Proposed, 7 December 2026: complete collecting system</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026-terminology-page">7 December 2026: Terminology page</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026-codes-named-after-their-scheme">4 December 2026: codes named after their scheme</a></li>
@@ -596,8 +630,8 @@ columns.</p>
   Specification versions:
   <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/spatialpoints-v0.1.1">Spatial points 0.1.1</a>
   (draft, 2026-12-04) ·
-  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.3.0">Article 23 0.3.0</a>
-  (draft, 2026-12-07)
+  <a href="https://github.com/eeadata/WISE.UWWTD.Documentation/releases/tag/article23-v0.4.0">Article 23 0.4.0</a>
+  (draft, 2026-12-11)
 </p>
 <p class="spec-versions-footer">
   AI agents: read <a href="../../AGENTS.md">AGENTS.md</a> first. It says where the

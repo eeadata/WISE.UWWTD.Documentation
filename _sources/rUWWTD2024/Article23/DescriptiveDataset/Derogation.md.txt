@@ -2,11 +2,11 @@
 # Derogation
 
 :::{warning} Draft
-Legal conditions on this page are taken from Directive (EU) 2024/3019. The one-row-per-provision
-structure is a proposal, and field design is not final ({ref}`art23-oi-derogation`).
+This is a draft. It may still change.
 :::
 
-**Table status:** Required in the first programme. After that, the draft asks for the table only
+**Table status:** Required in the first programme. After that, the reporting guidance asks for the
+table only
 if derogation requests change.
 **Rows:** one row per extension provision, three rows per Member State: Articles 3(2), 6(3) and
 7(4). `derogationType` is the primary key. A provision under which no extension is requested has a
@@ -28,11 +28,11 @@ Two other derogations are reported in their own tables:
 * less stringent treatment under Article 6(4), which is not a deadline extension, in
   {ref}`art23-lessstringenttreatment`.
 
-Other derogations in the Directive, such as Article 7(8), are not part of the draft.
+Other derogations in the Directive, such as Article 7(8), are not part of the reporting format.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Derogation_ClassDiagram.mmd
 :name: Article23_Derogation_ClassDiagram
-:caption: Article 23 - Derogation - draft
+:caption: Article 23 - Derogation
 :align: center
 ```
 
@@ -135,7 +135,7 @@ The reference fields may point to a chapter of the programme.
 
 ## Quality checks
 
-:::{list-table} Proposed quality checks for the Derogation table
+:::{list-table} Quality checks for the Derogation table
 :header-rows: 1
 :widths: 10 70 20
 
@@ -170,12 +170,12 @@ The reference fields may point to a chapter of the programme.
 The previous design had one row per Member State, with the same questions repeated for each
 provision under prefixed names.
 
-:::{list-table} Previous fields and their place in the proposal
+:::{list-table} Previous fields and their place in the current design
 :header-rows: 1
 :widths: 55 45
 
 * - Previous
-  - Proposal
+  - Current design
 * - `article3_2DeadlineExtension`, `article6_3DeadlineExtension`, `article7_4DeadlineExtension`,
     as a number of whole years
   - `derogationStatus` and `extendedDeadlineYear`, one row each
@@ -204,7 +204,7 @@ provision under prefixed names.
 
 The previous design allowed, for Article 3(2), either the numbers of agglomerations or the loads,
 so the number not meeting the requirement could be left out; for Article 6(3) it required all four
-numbers. The proposal always requires the number not meeting the requirement, and the other
+numbers. The current design always requires the number not meeting the requirement, and the other
 numbers only for the chosen criterion.
 
 ## Related open issues

@@ -2,21 +2,20 @@
 # SelfAssessment
 
 :::{warning} Draft
-Draft baseline. The self-assessment fields were revised after the country consultation and are
-still under review ({ref}`art23-oi-self-assessment`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Required.
 **Rows:** one row per Member State.
 
 The table records the Member State's own assessment, at national level, of compliance with
-Articles 3 to 8 at the time of the first programme. According to the draft, a Member State that
-is fully compliant with those Articles does not need to report the more detailed investment
-tables.
+Articles 3 to 8 at the time of the first programme. According to the reporting guidance, a Member
+State that is fully compliant with those Articles does not need to report the more detailed
+investment tables.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_SelfAssessment_ClassDiagram.mmd
 :name: Article23_SelfAssessment_ClassDiagram
-:caption: Article 23 - SelfAssessment - draft
+:caption: Article 23 - SelfAssessment
 :align: center
 ```
 
@@ -27,9 +26,9 @@ In {numref}`Article23_SelfAssessment_ClassDiagram`, `[1]` marks the Required fie
 ## Self-assessment fields
 
 Each field records the Member State's own assessment, at national level, of compliance with one
-Article in the first programme. The draft notes that detailed information may not yet be
-available, so Articles 3 and 6 are assessed as the share of compliant agglomerations, Article 4 as
-a yes or no answer, Article 5 as a count of agglomerations, and Articles 7 and 8 as the share of
+Article in the first programme. The reporting guidance notes that detailed information may not yet
+be available, so Articles 3 and 6 are assessed as the share of compliant agglomerations, Article 4
+as a yes or no answer, Article 5 as a count of agglomerations, and Articles 7 and 8 as the share of
 compliant treatment plants of 150 000 p.e. and above.
 
 Each share is a percentage, a whole number from 0 to 100 (`Percentage`, {ref}`art23-data-types`):

@@ -2,8 +2,7 @@
 # LessStringentTreatment
 
 :::{warning} Draft
-Legal conditions on this page are taken from Directive (EU) 2024/3019. Whether this table belongs
-in the Article 23 dataflow is open ({ref}`art23-oi-derogation`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Optional.
@@ -22,7 +21,7 @@ provide the studies through this dataflow.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_LessStringentTreatment_ClassDiagram.mmd
 :name: Article23_LessStringentTreatment_ClassDiagram
-:caption: Article 23 - LessStringentTreatment - draft
+:caption: Article 23 - LessStringentTreatment
 :align: center
 ```
 
@@ -34,8 +33,8 @@ In {numref}`Article23_LessStringentTreatment_ClassDiagram`, `[1]` marks the Requ
 :::{fieldtable} Article23/LessStringentTreatment
 :::
 
-The draft had a Required yes/no for the whole Member State and one link to a study. Listing the
-agglomerations makes it possible to see which discharges are concerned and on which ground. An
+The earlier design had a Required yes/no for the whole Member State and one link to a study. Listing
+the agglomerations makes it possible to see which discharges are concerned and on which ground. An
 agglomeration that discharges into several waters, of which only some qualify, cannot be described
 fully this way; reporting at the level of the discharge point is an alternative
 ({ref}`art23-oi-less-sensitive`).

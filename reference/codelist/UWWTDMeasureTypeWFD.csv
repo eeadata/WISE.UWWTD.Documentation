@@ -1,7 +1,6 @@
 measureType,wfdKeyTypeOfMeasure,wfdMainPressure,notes
 newCollectingSystemArticle3_1,G,P1-1,Measure to control point source discharges.
 newCollectingSystemArticle3_2,G,P1-1,Measure to control point source discharges.
-stormWaterOverflowReduction,G,P1-2,Measure to control point source discharges.
 individualSystemsArticle4,G,P1-1,Measure to control point source discharges.
 managementPlanMeasures,G,P1-2,Measure to control point source discharges.
 newCollectingSystemRiskBased,G,P1-1,Measure to control point source discharges.

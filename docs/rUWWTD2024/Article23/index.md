@@ -4,15 +4,13 @@ html_theme.sidebar_secondary.remove: true
 (art23)=
 # Article 23 - National implementation programmes
 
-:::{warning} Draft after consultation comments
-This section describes the proposed reporting format from the draft reporting guidance.
-Nothing here is final: table names, field names, data types, codelists and conditions may
-still change.
+:::{warning} Draft
+This is a draft. It may still change.
 :::
 
 **Specification version:** {specversion}`Article23`. Each version is a release of the repository,
 with its changes, the template database and the CSV files; see {ref}`spec-versions`. The
-{ref}`art23-version-log` lists the changes, and the proposals not yet confirmed.
+{ref}`art23-version-log` lists the changes.
 
 Article 23 of the revised Urban Wastewater Treatment Directive
 {footcite:p}`urbanWastewaterTreatmentDirectiveRecast` requires each Member State to establish a
@@ -47,7 +45,7 @@ VersionLog
 What the programme must contain, who reports, and which plants and agglomerations to include.
 :::
 :::{grid-item-card} {ref}`art23-timing`
-Article 23 deadlines and the reference dates used in the draft reporting format.
+Article 23 deadlines and the reference dates used in the reporting format.
 :::
 :::{grid-item-card} {ref}`art23-terminology`
 Acronyms, legal definitions, requirement status and data types.
@@ -121,7 +119,7 @@ checks.
 Six worked examples, from filling in the tables to adding the money back up.
 :::
 :::{grid-item-card} {ref}`art23-codelists`
-All proposed codelists in one place.
+All codelists in one place.
 :::
 :::{grid-item-card} {ref}`art23-open-issues`
 Questions and proposed changes that are still to be decided.

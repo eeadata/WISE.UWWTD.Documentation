@@ -2,8 +2,7 @@
 # Purpose and scope
 
 :::{warning} Draft
-Legal requirements on this page are taken from Directive (EU) 2024/3019. Everything described
-as "the draft" is proposed reporting design and is not final.
+This is a draft. It may still change.
 :::
 
 ## Legal basis
@@ -43,7 +42,7 @@ required investments accompanied by a financing strategy, and the Commission sho
 when preparing future multiannual financial frameworks.
 
 The Commission may adopt implementing acts on the methods and formats for submitting programmes
-(Article 23(4)). The format described in this section is draft reporting guidance.
+(Article 23(4)). The format described in this section follows the reporting guidance.
 
 ## Who reports
 
@@ -52,17 +51,17 @@ have to submit a programme if it demonstrates, on the basis of the monitoring re
 in Article 21, that it complies with Articles 3 to 8 (Article 23(2)). Programmes are updated at
 least every six years (Article 23(3)). See {ref}`art23-timing`.
 
-In the draft, the field `programmeObligation` in {ref}`art23-mssummary` records whether a programme
+The field `programmeObligation` in {ref}`art23-mssummary` records whether a programme
 is required, and `situationAt` records the date of the reported situation.
 
 ## Where each part of the programme is reported
 
-:::{list-table} Legal content of the programme and the draft tables that carry it
+:::{list-table} Legal content of the programme and the tables that carry it
 :header-rows: 1
 :widths: 35 65
 
 * - Legal content
-  - Draft tables and fields
+  - Tables and fields
 * - Article 23(1)(a) - level of implementation of Articles 3 to 8
   - {ref}`art23-selfassessment`: the Article 3 to 8 self-assessment fields.
     {ref}`art23-uwwtp` and {ref}`art23-agglomeration`: the `status` field of each.
@@ -95,8 +94,8 @@ is required, and `situationAt` records the date of the reported situation.
 
 ## Which plants and agglomerations to list
 
-The draft lists, in the {ref}`art23-uwwtp` and {ref}`art23-agglomeration` tables, only plants and
-agglomerations that:
+The reporting guidance lists, in the {ref}`art23-uwwtp` and {ref}`art23-agglomeration` tables, only
+plants and agglomerations that:
 
 * are currently non-compliant;
 * face upcoming implementation deadlines; or
@@ -104,13 +103,14 @@ agglomerations that:
   load increases, more stringent requirements from the risk assessment, urban development or
   the need to manage urban runoff.
 
-The same draft also makes the UWWTP table mandatory where investments are planned to renew,
+The same guidance also makes the UWWTP table mandatory where investments are planned to renew,
 upgrade or replace existing infrastructure, which can concern compliant plants. Whether compliant
 plants and agglomerations with planned renewal investments must be listed individually is not
 yet decided ({ref}`art23-oi-scope`).
 
 Either way, renewal is part of the programme under Article 23(1)(c). Measures that are not
-reported against listed plants or agglomerations are reported as national measures. See {ref}`art23-investments`.
+reported against listed plants or agglomerations are reported as national measures. See
+{ref}`art23-investments`.
 
 ## Level of detail
 
@@ -123,7 +123,7 @@ estimate, for which a rough figure is enough ({ref}`art23-investments`).
 
 ## Formats and tools
 
-According to the draft guidance, data will be requested through
+According to the reporting guidance, data will be requested through
 [Reportnet 3](https://reportnet.europa.eu/). Reporters will be able to enter data in the web
 interface or upload CSV or Microsoft Excel files, and an Excel template will be provided. An API is
 also available. The [Reportnet 3 help pages](https://help.reportnet.europa.eu/) describe the

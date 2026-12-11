@@ -327,6 +327,7 @@ and treatment plants. For discharge points they are given together where an INSP
 already been assigned to the same object, and left empty otherwise. `inspireIdVersionId` is
 optional for all three ({ref}`sp-oi-uml-2026-11`).
 
+(sp-data-types)=
 ## Data types
 
 | Type | Meaning |

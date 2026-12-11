@@ -2,8 +2,7 @@
 # Document
 
 :::{warning} Draft
-Proposal. The draft reporting guidance does not describe a documents dataset; this table follows
-the WISE convention used in the other dataflows ({ref}`art23-oi-documents`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Conditional. Required where a field of the {ref}`art23-descriptive-dataset`

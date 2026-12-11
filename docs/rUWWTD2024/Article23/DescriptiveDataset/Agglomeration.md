@@ -2,10 +2,7 @@
 # Agglomeration
 
 :::{warning} Draft
-Draft baseline. Which agglomerations must be listed and the status codelist are still under
-discussion (see the open issues linked below). In the proposed measure-first model, measures,
-dates, investment costs and funding are reported in {ref}`art23-measure` and its related tables,
-not here ({ref}`art23-oi-measure-model`).
+This is a draft. It may still change.
 :::
 
 **Table status:** Conditional. Required for each agglomeration listed in the
@@ -20,16 +17,17 @@ location are reported there, not here. An agglomeration reported for the first t
 there first, and its code must have been accepted before this table can refer to it
 ({ref}`sp-references`).
 
-The draft lists agglomerations that are currently non-compliant, face upcoming deadlines, or are
-at risk of future non-compliance, for example because of load increases, insufficient collecting
-system capacity or the need to manage urban runoff. Whether compliant agglomerations with planned
-renewal must also be listed is open ({ref}`art23-oi-scope`). The measures planned for collecting
-systems, individual systems and integrated urban wastewater management plans are reported in
+The reporting guidance lists agglomerations that are currently non-compliant, face upcoming
+deadlines, or are at risk of future non-compliance, for example because of load increases,
+insufficient collecting system capacity or the need to manage urban runoff. Whether compliant
+agglomerations with planned renewal must also be listed is open ({ref}`art23-oi-scope`). The
+measures planned for collecting systems, individual systems and integrated urban wastewater
+management plans are reported in
 {ref}`art23-measure`, with the agglomeration's code in `euAgglomerationCode`.
 
 ```{mermaid} /rUWWTD2024/Article23/mmd/Article23_Agglomeration_ClassDiagram.mmd
 :name: Article23_Agglomeration_ClassDiagram
-:caption: Article 23 - Agglomeration - draft
+:caption: Article 23 - Agglomeration
 :align: center
 ```
 

@@ -2,9 +2,7 @@
 # Reporting timing and reference dates
 
 :::{warning} Draft
-The legal deadlines below are taken from Directive (EU) 2024/3019
-{footcite:p}`urbanWastewaterTreatmentDirectiveRecast`. The reference dates used in the reporting
-tables are draft design and may change.
+This is a draft. It may still change.
 :::
 
 ## Article 23 deadlines
@@ -99,21 +97,26 @@ Directive. The third cycle ends with the final deadlines of the Directive in 204
 * - 2nd cycle
   - 2034 to 2039
   - 5th cycle
-  - `totalCapitalExpenditureAfter1stCycle`
+  - `totalCapitalExpenditureAfter1stCycle`, for the 2nd and 3rd cycles together
 * - 3rd cycle
   - 2040 to 2045
   - 6th cycle
-  - `totalCapitalExpenditureAfter1stCycle`
+  - (included in `totalCapitalExpenditureAfter1stCycle`)
 :::
 
+The first programme splits the capital expenditure of a measure in two: the 1st cycle, and
+everything after it, from 2034 to 2045. The 2nd and 3rd cycles share one field,
+`totalCapitalExpenditureAfter1stCycle`.
+
 As in the Water Framework Directive, the fields are named after the cycle of the programme, and
-the field names of later programmes follow the cycle they report on. Only capital expenditure is
-reported; the current expenditure of the Water Framework Directive has no equivalent here.
+the field names of later programmes follow the cycle they report on: the second programme reports
+the 2nd cycle and the expenditure after it. Only capital expenditure is reported; the current
+expenditure of the Water Framework Directive has no equivalent here.
 
 (art23-reference-dates)=
-## Reference dates in the draft reporting format
+## Reference dates in the reporting format
 
-:::{list-table} Reference dates used in the draft tables
+:::{list-table} Reference dates used in the tables
 :header-rows: 1
 :widths: 28 44 28
 
@@ -125,13 +128,14 @@ reported; the current expenditure of the Water Framework Directive has no equiva
     of the decision not to establish one.
   - {ref}`art23-mssummary`
 * - 1 January 2028
-  - The draft states that compliance is self-reported "as at" this date in the first programme.
+  - The reporting guidance states that compliance is self-reported "as at" this date in the first
+    programme.
   - {ref}`art23-selfassessment`: the Article 3 to 8 self-assessment fields
 * - 1 January 2025
   - Numbers and loads justifying deadline extensions (set by the Directive).
   - {ref}`art23-derogation`
 * - "Reference year"
-  - Status of plants and agglomerations. Not defined in the draft.
+  - Status of plants and agglomerations. Not defined in the reporting guidance.
   - `status` in {ref}`art23-uwwtp` and {ref}`art23-agglomeration`
 * - Expected date of compliance
   - Projected loads and shares.
@@ -151,9 +155,9 @@ period to 2045, are open questions ({ref}`art23-oi-reference-dates`).
 
 ## After the first programme
 
-According to the draft, the {ref}`art23-derogation` table is reported in the first programme and
-afterwards only if derogation requests change. The Directive requires the programme itself to be
-updated at least every six years.
+According to the reporting guidance, the {ref}`art23-derogation` table is reported in the first
+programme and afterwards only if derogation requests change. The Directive requires the programme
+itself to be updated at least every six years.
 
 Extensions to preserve cultural heritage are not part of the first programme. A Member State that
 establishes during implementation that cultural heritage makes the deadline of Article 3(2) or

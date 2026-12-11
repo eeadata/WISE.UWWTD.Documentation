@@ -1,0 +1,34 @@
+# Urban Waste Water Treatment Directive: reporting documentation
+
+> The documentation of the reporting under the Urban Waste Water Treatment Directive, published
+> by the European Environment Agency: the compliance algorithm of Directive 91/271/EEC, and the
+> draft electronic reporting of the revised Directive (EU) 2024/3019, with its two Reportnet 3
+> dataflows, SpatialPoints and Article23. The specifications are drafts and can still change.
+
+AI agents: read AGENTS.md first. It says where the definitions are, the rules for changing them,
+and how to prepare a Member State's data for Reportnet 3 from a source such as a website or a
+set of files: a review workbook for the person who reports, then zip files that the person
+uploads. The paths in AGENTS.md are relative to the repository. Its scripts need a clone.
+
+## For agents
+
+- [AGENTS.md](AGENTS.md): notes for AI agents
+- [agents/Article23.md](agents/Article23.md): the fill guide for the Article 23 tables, with its
+  rules per field in [agents/Article23-fill.csv](agents/Article23-fill.csv)
+- [Repository](https://github.com/eeadata/WISE.UWWTD.Documentation): the source of this site,
+  with the scripts in reference/schema/ (standard-library Python)
+
+## Definitions (the single source)
+
+- [Tables and fields](https://github.com/eeadata/WISE.UWWTD.Documentation/tree/main/reference/schema):
+  one CSV per table; datasets.csv lists the tables of each dataflow
+- [Code lists](https://github.com/eeadata/WISE.UWWTD.Documentation/tree/main/reference/codelist):
+  one CSV per code list
+- [Versions](https://raw.githubusercontent.com/eeadata/WISE.UWWTD.Documentation/main/reference/versions.csv):
+  the version of each dataflow specification
+
+## Documentation
+
+- [rUWWTD reporting](rUWWTD2024/index.html):
+  the revised Directive, the spatial points and Article 23 dataflows
+- [Data explorer](explorer/index.html)

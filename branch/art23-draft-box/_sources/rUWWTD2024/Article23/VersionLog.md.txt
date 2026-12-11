@@ -39,7 +39,7 @@ Each page has the same short Draft box, and the text no longer repeats that the 
 The codelist captions lose "Proposed", and the definition of `uwwtdMeasureType` no longer refers to
 the earlier format. A text change only.
 
-## 0.3.0 - not yet released
+## 0.3.0 - 8 December 2026
 
 ### Proposed, 7 December 2026: complete collecting system
 
